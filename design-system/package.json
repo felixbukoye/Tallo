@@ -4,13 +4,17 @@
   "private": true,
   "description": "Tallo mobile fintech wallet & payments UI design system: tokens, components and documentation.",
   "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:icons": "node scripts/build-icons.mjs",
-    "build": "npm run build:tokens && npm run build:icons",
-    "serve": "python3 -m http.server 8080 --bind 0.0.0.0"
+    "build": "npm run build:tokens && npm run build:icons"
   },
   "devDependencies": {
     "lucide-static": "1.85.0"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  }
 }

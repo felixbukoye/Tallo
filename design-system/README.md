@@ -2,7 +2,18 @@
 
 A mobile-first fintech design system: design philosophy, tokens, foundations and a reusable component library, documented in one page.
 
-Open `index.html` (served locally with `npm run serve`, then http://localhost:8080) to browse all 18 sections.
+## Run the prototype
+
+```bash
+cd design-system
+npm start          # Node.js server, no dependencies
+```
+
+Then open:
+- http://localhost:8080/play — the welcome screen (start here)
+- http://localhost:8080/docs — the design system documentation (sections 01–18)
+
+Set `PORT` to change the port (`PORT=3000 npm start`).
 
 ## What's here
 
