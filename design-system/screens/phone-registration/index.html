@@ -3,33 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
   <title>Enter your phone number · Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
-  <link rel="stylesheet" href="../welcome/welcome.css">
+  <link rel="stylesheet" href="phone-registration.css">
 </head>
-<body class="ds-root wlc-body">
-<main class="wlc">
-  <header class="ds-topbar" style="padding:0;margin:0 -4px">
-    <div class="ds-topbar__start">
-      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="../welcome/index.html" aria-label="Back">
+<body class="ds-root prg-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation: back + subtle onboarding progress -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back prg-nav__back" href="../welcome/index.html" aria-label="Back to welcome">
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
       </a>
+      <div class="prg-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4">
+        <span class="ds-progress ds-progress--solid"><span class="ds-progress__bar" style="--value:25%"></span></span>
+      </div>
+    </header>
+
+    <div class="prg-intro">
+      <h1 class="prg-title">Let’s get you started.</h1>
+      <p class="prg-lede">Enter your phone number to create your account.</p>
     </div>
-    <h1 class="ds-topbar__title">Tallo</h1>
-    <div class="ds-topbar__end"></div>
-  </header>
-  <div class="wlc__copy" style="margin-top:var(--space-32)">
-    <h2 class="wlc__title" style="font-size:var(--type-heading-page-size);line-height:var(--type-heading-page-line);font-weight:var(--type-heading-page-weight);letter-spacing:var(--type-heading-page-tracking)">Enter your phone number</h2>
-    <p class="wlc__lede" style="font-size:var(--type-body-size);line-height:var(--type-body-line)">Placeholder screen. The full design comes next.</p>
+
+    <form class="prg-form" id="phone-form" novalidate>
+      <div class="prg-row">
+
+        <!-- Country code selector -->
+        <div class="ds-field prg-cc">
+          <span class="ds-field__label" id="cc-label">Country code</span>
+          <button class="ds-control prg-cc__trigger" type="button" id="cc-trigger"
+                  aria-haspopup="dialog" aria-expanded="false" aria-controls="cc-sheet" aria-labelledby="cc-label cc-value">
+            <span class="prg-cc__flag" id="cc-flag" aria-hidden="true">🇳🇬</span>
+            <span class="prg-cc__value" id="cc-value">+234</span>
+            <svg class="ds-icon ds-icon--20 prg-cc__chev" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <!-- Phone number -->
+        <div class="ds-field prg-phone">
+          <label class="ds-field__label" for="phone">Phone number</label>
+          <div class="ds-control" id="phone-control">
+            <input class="ds-input" id="phone" name="phone" type="tel" inputmode="numeric"
+                   autocomplete="tel-national" enterkeyhint="done"
+                   placeholder="801 234 5678" aria-describedby="phone-hint" aria-invalid="false">
+            <svg class="ds-icon ds-icon--20 prg-phone__ok" id="phone-ok" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-check"/></svg>
+          </div>
+          <p class="ds-field__hint" id="phone-hint" aria-live="polite">
+            <svg class="ds-icon ds-icon--16 prg-hint__icon" id="hint-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
+            <span id="hint-text">We’ll send a verification code to this number.</span>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="prg-actions">
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="submit" id="continue" disabled>
+          <span class="ds-btn__label">Continue</span>
+        </button>
+        <p class="prg-privacy">
+          <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-lock"/></svg>
+          <span>Your number is only used to verify your account and keep it secure.</span>
+        </p>
+      </div>
+    </form>
+
   </div>
-  <div class="ds-field" style="margin-top:var(--space-32)">
-    <label class="ds-field__label" for="f">Phone number</label>
-    <div class="ds-control"><input class="ds-input" id="f" type="tel" inputmode="text" placeholder=" "></div>
-  </div>
-  <div style="margin-top:auto">
-    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" disabled><span class="ds-btn__label">Continue</span></button>
-  </div>
-</main>
+
+  <!-- Country code bottom sheet -->
+  <div class="prg-scrim" id="cc-scrim" hidden></div>
+  <section class="ds-sheet prg-sheet" id="cc-sheet" role="dialog" aria-modal="true" aria-labelledby="cc-sheet-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="prg-sheet__head">
+      <h2 class="ds-sheet__title" id="cc-sheet-title">Country code</h2>
+      <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="cc-close" aria-label="Close">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-x"/></svg>
+      </button>
+    </div>
+    <div class="ds-search prg-sheet__search">
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-search"/></svg>
+      <label class="ds-visually-hidden" for="cc-search">Search countries or codes</label>
+      <input class="ds-input" id="cc-search" type="search" role="combobox" autocomplete="off" spellcheck="false"
+             enterkeyhint="done" placeholder="Search country or code"
+             aria-autocomplete="list" aria-expanded="true" aria-controls="cc-list" aria-activedescendant="">
+    </div>
+    <ul class="prg-list" id="cc-list" role="listbox" aria-labelledby="cc-sheet-title"></ul>
+    <p class="prg-empty" id="cc-empty" hidden></p>
+  </section>
+
+</div>
+
+<script src="phone-registration.js" defer></script>
 </body>
 </html>

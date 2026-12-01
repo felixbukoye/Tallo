@@ -1,0 +1,205 @@
+/* Phone registration screen — layout, states and motion only.
+   Colour, type, spacing and radius come from the design system tokens. */
+
+[hidden] { display: none !important; }
+
+.prg-body { margin: 0; background: var(--color-surface-canvas); min-height: 100vh; }
+
+/* Screen frame (mobile: full height; desktop preview: phone-sized card) */
+.prg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--color-surface-default);
+  overflow: hidden;
+}
+.prg__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100%;
+  padding:
+    max(var(--space-8), env(safe-area-inset-top))
+    var(--space-screen-x)
+    max(var(--space-24), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 600px) {
+  .prg-body { display: grid; place-items: center; padding: var(--space-40) 0; }
+  .prg {
+    width: 390px;
+    height: 844px;
+    min-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Top navigation */
+.prg-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--size-topbar);
+  margin: 0 calc(-1 * var(--space-8));
+}
+.prg-nav__back { flex: none; }
+.prg-progress { flex: 1; min-width: 0; padding-right: var(--space-8); }
+.prg-progress .ds-progress { height: 4px; }
+
+/* Intro */
+.prg-intro { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-32); }
+.prg-title {
+  margin: 0;
+  font-size: var(--type-heading-page-size);
+  line-height: var(--type-heading-page-line);
+  font-weight: var(--type-heading-page-weight);
+  letter-spacing: var(--type-heading-page-tracking);
+  color: var(--color-text-primary);
+}
+.prg-lede {
+  margin: 0;
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+  color: var(--color-text-secondary);
+}
+
+/* Form */
+.prg-form { display: flex; flex-direction: column; margin-top: var(--space-40); }
+.prg-row {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+.prg-row .ds-field { min-width: 0; }
+
+/* Country code trigger — a .ds-control rendered as a button */
+.prg-cc__trigger {
+  appearance: none;
+  font: inherit;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  padding: 0 var(--space-12) 0 var(--space-12);
+  gap: var(--space-8);
+}
+.prg-cc__flag { font-size: 20px; line-height: 1; }
+.prg-cc__value {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-input-size);
+  line-height: var(--type-input-line);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.prg-cc__chev { color: var(--color-neutral-500); }
+.prg-cc__trigger[aria-expanded="true"] { border-color: var(--color-pink-600); }
+
+/* Phone field */
+.prg-phone .ds-input { font-variant-numeric: tabular-nums; }
+.prg-phone__ok { color: var(--color-success-600); }
+
+/* Hint / inline error */
+.prg-hint__icon { margin-top: 2px; }
+#phone-hint.ds-field__hint--error { color: var(--color-error-600); }
+#phone-hint:not(.ds-field__hint--error) .prg-hint__icon { display: none; }
+
+/* Error state on the control */
+/* Higher specificity than the shared hover rule, so the error border holds while the pointer is over the field */
+.prg-phone .ds-control.is-error,
+.prg-phone .ds-control.is-error:hover:not(:focus-within),
+.prg-phone .ds-control.is-error:focus-within { border-color: var(--color-error-600); box-shadow: 0 0 0 3px var(--color-error-100); }
+
+/* Actions */
+.prg-actions { display: flex; flex-direction: column; gap: var(--space-16); margin-top: var(--space-32); }
+.prg-privacy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 var(--space-8);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+.prg-privacy .ds-icon { margin-top: 2px; color: var(--color-text-secondary); }
+
+/* Scrim + bottom sheet (sits inside the screen frame) */
+.prg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-surface-scrim);
+  animation: prg-fade var(--motion-duration-base) var(--motion-easing-standard);
+}
+.prg-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal);
+  max-height: 80%;
+  padding-bottom: max(var(--space-24), env(safe-area-inset-bottom));
+  animation: prg-up var(--motion-duration-base) var(--motion-easing-decelerate);
+}
+.prg-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: calc(-1 * var(--space-4)); }
+.prg-sheet__search { flex: none; }
+.prg-sheet__search .ds-input { color: var(--color-text-primary); }
+
+.prg-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-8));
+  padding: 0 var(--space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.prg-opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--size-touch-recommended);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  cursor: pointer;
+  user-select: none;
+}
+.prg-opt:hover, .prg-opt.is-active { background: var(--color-neutral-100); }
+.prg-opt__flag { font-size: 20px; line-height: 1; width: 28px; text-align: center; flex: none; }
+.prg-opt__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prg-opt__dial { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; flex: none; }
+.prg-opt__check { flex: none; width: var(--icon-size-20); height: var(--icon-size-20); color: var(--color-pink-600); visibility: hidden; }
+.prg-opt[aria-selected="true"] .prg-opt__check { visibility: visible; }
+.prg-opt[aria-selected="true"] .prg-opt__name { font-weight: 600; }
+
+.prg-empty {
+  margin: 0;
+  padding: var(--space-24) var(--space-8);
+  text-align: center;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+}
+
+/* Focus: the DS control ring (pink border + soft halo) is shared with .ds-control */
+.prg-cc__trigger:focus-visible { outline: none; }
+
+@keyframes prg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes prg-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .prg-scrim, .prg-sheet { animation: none; }
+}

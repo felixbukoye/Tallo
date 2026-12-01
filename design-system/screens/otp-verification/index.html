@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Verify your number · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+</head>
+<body class="ds-root prg-body">
+<div class="prg">
+  <div class="prg__content">
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back prg-nav__back" href="../phone-registration/index.html" aria-label="Back to phone number">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="prg-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4">
+        <span class="ds-progress ds-progress--solid"><span class="ds-progress__bar" style="--value:50%"></span></span>
+      </div>
+    </header>
+    <div class="prg-intro">
+      <h1 class="prg-title">Verify your number.</h1>
+      <p class="prg-lede" id="otp-sent">Placeholder screen. The code entry design comes next.</p>
+    </div>
+  </div>
+</div>
+<script>
+  // Show the number that was submitted, masked except the last four digits.
+  (function () {
+    var p = new URLSearchParams(location.search).get('phone');
+    if (!p) return;
+    var last4 = p.replace(/\D/g, '').slice(-4);
+    var el = document.getElementById('otp-sent');
+    if (el) el.textContent = 'Code sent to ' + p.slice(0, 4) + ' ••• ••• ' + last4 + '. Code entry design comes next.';
+  })();
+</script>
+</body>
+</html>
