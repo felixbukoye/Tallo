@@ -120,3 +120,9 @@ Flow: review → **authorize** → **processing** → **receipt**. Nothing bypas
 - Mock outcome rule on the whole-dollar amount: ends in **7** → pending, ends in **9** → failed, anything else → success. Failed transfers are retryable. Pending transfers are never retried automatically.
 - Share receipt opens a native-style sheet. Copy details copies the receipt text. The other options are not connected in this prototype.
 - `screens/shared/secure.css`: styles for authorization, processing and receipt.
+
+## Deploying to Vercel
+
+- The app is static. It needs no build step, and `design-system/` is the site root. The repo-root `vercel.json` sets `outputDirectory` to `design-system`, and `design-system/vercel.json` holds the same redirects for projects whose root directory is set to `design-system`.
+- Pages use root-relative asset paths (`/styles/…`, `/screens/…`, `/icons/…`), so the site must be served from `design-system/`. Open `/screens/home/index.html` or `/play`, not `/design-system/…`.
+- Redirects match `server.mjs`: `/` and `/play` go to the welcome screen, and `/docs` goes to the design-system docs.
