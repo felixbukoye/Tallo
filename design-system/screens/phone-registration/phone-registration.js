@@ -168,7 +168,7 @@
     }
     const digits = normalise(els.phone.value, state.country);
     const e164 = `+${state.country.dial}${digits}`;
-    window.location.href = `../otp-verification/index.html?phone=${encodeURIComponent(e164)}`;
+    window.location.href = `../otp-verification/index.html?phone=${encodeURIComponent(e164)}&iso=${state.country.iso}&dial=${state.country.dial}`;
   }
 
   els.form.addEventListener('submit', (e) => {
@@ -293,5 +293,18 @@
   });
 
   /* ---------- Init ---------- */
-  applyCountry(state.country);
+  // Prefill when returning from verification ("Edit phone number")
+  (function prefill() {
+    const params = new URLSearchParams(window.location.search);
+    const e164Digits = (params.get('phone') || '').replace(/\D/g, '');
+    const isoMatch = COUNTRIES.find((c) => c.iso === params.get('iso'));
+    const dialMatch = COUNTRIES
+      .filter((c) => e164Digits.startsWith(c.dial))
+      .sort((a, b) => b.dial.length - a.dial.length)[0];
+    const match = isoMatch && e164Digits.startsWith(isoMatch.dial) ? isoMatch : dialMatch;
+    if (!match) { applyCountry(state.country); return; }
+    state.country = match;
+    els.phone.value = e164Digits.slice(match.dial.length);
+    applyCountry(match);
+  })();
 })();
