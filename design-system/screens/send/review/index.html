@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Review your transfer · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/send/amount/index.html" aria-label="Back to amount">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Send money</p>
+      <span class="app-top__step">Review</span>
+    </div>
+  </header>
+
+  <main class="app__scroll">
+    <h1 class="app-h1">Review your transfer.</h1>
+
+    <section class="sum" aria-labelledby="sum-to">
+      <div class="sum__to">
+        <span class="av" id="sum-av" aria-hidden="true"></span>
+        <div style="min-width:0">
+          <p class="sum__to-meta" id="sum-to">Sending to</p>
+          <p class="sum__to-name" id="sum-name"></p>
+          <p class="sum__to-meta" id="sum-meta"></p>
+        </div>
+      </div>
+
+      <div class="sum__row"><span>Amount</span><span id="sum-amount"></span></div>
+      <div class="sum__row"><span>Transfer fee</span><span id="sum-fee"></span></div>
+      <div class="sum__row"><span>Narration</span><span id="sum-narr"></span></div>
+      <div class="sum__row"><span>Arrival</span><span id="sum-eta"></span></div>
+
+      <div class="sum__total">
+        <p class="sum__total-label">Total debit from your account</p>
+        <p class="sum__total-value" id="sum-total"></p>
+      </div>
+    </section>
+
+    <p class="ds-field__hint ds-field__hint--error" id="rev-error" role="alert" hidden style="margin-top: var(--space-12)"></p>
+
+    <p class="secure">
+      <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg>
+      Check the details before you confirm.
+    </p>
+  </main>
+
+  <footer class="app__footer">
+    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="confirm" type="button">
+      <span class="ds-btn__label">Confirm transfer</span>
+    </button>
+    <a class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" href="/screens/send/amount/index.html">
+      <span class="ds-btn__label">Edit transfer</span>
+    </a>
+  </footer>
+
+  <!-- Transaction authentication -->
+  <div class="app-scrim" id="auth-scrim" hidden></div>
+  <section class="app-sheet" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="ds-sheet__title" id="auth-title">Authorise transfer</h2>
+      <button class="ds-btn ds-btn--icon ds-btn--ghost" id="auth-close" type="button" aria-label="Close">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg>
+      </button>
+    </div>
+    <p class="app-lede" id="auth-copy" style="font-size: var(--type-body-sm-size)"></p>
+    <form id="auth-form" novalidate style="display:flex;flex-direction:column;gap:var(--space-12)">
+      <div class="ds-field">
+        <label class="ds-field__label" for="pin">Transaction PIN</label>
+        <div class="ds-control" id="pin-control">
+          <input class="ds-input" id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="4 digits" aria-describedby="pin-hint">
+        </div>
+        <p class="ds-field__hint" id="pin-hint">Prototype only. Any 4 digits except 0000 are accepted.</p>
+      </div>
+      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="auth-submit" type="submit" disabled>
+        <span class="ds-btn__label">Send money</span>
+        <span class="ds-spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+  </section>
+
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/send/review/review.js"></script>
+</body>
+</html>

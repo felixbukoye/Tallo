@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Verify your identity · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="identity.css">
+</head>
+<body class="ds-root prg-body idv-body">
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation: back + verification progress (step 3 of 4) -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back prg-nav__back" id="back" href="../otp-verification/index.html" aria-label="Back to code entry">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="prg-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="3" aria-valuetext="Step 3 of 4">
+        <span class="ds-progress ds-progress--solid"><span class="ds-progress__bar" style="--value:75%"></span></span>
+      </div>
+    </header>
+
+    <div class="prg-intro">
+      <p class="idv-step">Step 3 of 4</p>
+      <h1 class="prg-title">Let’s verify it’s you.</h1>
+      <p class="prg-lede">Your details help us protect your account and set up your banking access.</p>
+    </div>
+
+    <form class="idv-form" id="idv-form" novalidate>
+
+      <!-- Verification method: two selectable options -->
+      <fieldset class="idv-methods">
+        <legend class="idv-legend">Choose how to verify</legend>
+
+        <label class="idv-option" data-method="bvn">
+          <input class="ds-visually-hidden" type="radio" name="method" value="bvn">
+          <span class="ds-icon-tile idv-option__icon" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="../../icons/sprite.svg#i-landmark"/></svg></span>
+          <span class="idv-option__body">
+            <span class="idv-option__title">Verify with BVN</span>
+            <span class="idv-option__desc">Your 11-digit Bank Verification Number</span>
+          </span>
+          <span class="idv-option__dot" aria-hidden="true"></span>
+        </label>
+
+        <label class="idv-option" data-method="nin">
+          <input class="ds-visually-hidden" type="radio" name="method" value="nin">
+          <span class="ds-icon-tile idv-option__icon" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="../../icons/sprite.svg#i-user-round"/></svg></span>
+          <span class="idv-option__body">
+            <span class="idv-option__title">Verify with NIN</span>
+            <span class="idv-option__desc">Your 11-digit National Identification Number</span>
+          </span>
+          <span class="idv-option__dot" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+
+      <!-- Secure identity number field: appears after a method is chosen -->
+      <div class="ds-field idv-field" id="id-field" hidden>
+        <label class="ds-field__label" id="id-label" for="id-number">Bank Verification Number (BVN)</label>
+        <div class="ds-control" id="id-control">
+          <input class="ds-input idv-input" id="id-number" name="identity" type="password" inputmode="numeric"
+                 autocomplete="off" enterkeyhint="done" placeholder="11 digits" aria-describedby="id-hint">
+          <button class="ds-btn ds-btn--icon ds-btn--ghost ds-control__trailing" id="id-toggle" type="button"
+                  aria-label="Show number" aria-pressed="false">
+            <svg class="ds-icon ds-icon--20" aria-hidden="true"><use id="id-toggle-icon" href="../../icons/sprite.svg#i-eye"/></svg>
+          </button>
+        </div>
+        <p class="ds-field__hint" id="id-hint" aria-live="polite">
+          <svg class="ds-icon ds-icon--16" id="id-hint-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
+          <span id="id-hint-text">11 digits. It stays masked on screen.</span>
+        </p>
+      </div>
+
+      <!-- Short privacy explanation with link -->
+      <p class="idv-privacy">
+        <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-lock"/></svg>
+        <span>We use this only to confirm it’s you and protect your account. <a class="idv-link" href="../privacy/index.html">How we use your details</a></span>
+      </p>
+
+      <div class="idv-actions">
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="submit" id="continue" disabled>
+          <span class="ds-btn__label">Continue</span>
+          <span class="ds-spinner" aria-hidden="true"></span>
+        </button>
+        <p class="idv-status" id="loading-msg" aria-live="polite" hidden>Checking your details. This usually takes a few seconds.</p>
+      </div>
+    </form>
+
+    <!-- Failure: actionable retry -->
+    <section class="idv-panel idv-panel--error" id="panel-failed" role="alert" hidden>
+      <span class="ds-icon-tile ds-icon-tile--error ds-icon-tile--circle" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="../../icons/sprite.svg#i-circle-x"/></svg></span>
+      <h2 class="idv-panel__title" id="failed-title" tabindex="-1">We couldn’t confirm your number.</h2>
+      <p class="idv-panel__body" id="failed-body"></p>
+      <div class="idv-panel__actions">
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="retry">Try again</button>
+        <button class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" type="button" id="use-other">Verify with NIN instead</button>
+      </div>
+    </section>
+
+    <!-- Pending: clear status and next step -->
+    <section class="idv-panel idv-panel--pending" id="panel-pending" role="status" hidden>
+      <span class="ds-icon-tile ds-icon-tile--warning ds-icon-tile--circle" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="../../icons/sprite.svg#i-clock"/></svg></span>
+      <h2 class="idv-panel__title" id="pending-title" tabindex="-1">Your verification is in progress.</h2>
+      <p class="idv-panel__body">This can take a little while, and there’s nothing else you need to do. We’ll let you know once it’s complete.</p>
+      <p class="idv-panel__next"><strong>Next step:</strong> check the status again in a few minutes.</p>
+      <div class="idv-panel__actions">
+        <button class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" type="button" id="check-status">Check status</button>
+        <p class="idv-status" id="pending-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Success: short confirmation before the next step -->
+    <section class="idv-done" id="panel-success" role="status" hidden>
+      <span class="ds-icon-tile ds-icon-tile--success ds-icon-tile--lg ds-icon-tile--circle" aria-hidden="true"><svg class="ds-icon ds-icon--24"><use href="../../icons/sprite.svg#i-check"/></svg></span>
+      <h2 class="prg-title" id="success-title" tabindex="-1">Identity verified.</h2>
+      <p class="prg-lede">Taking you to the next step.</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="identity.js" defer></script>
+</body>
+</html>

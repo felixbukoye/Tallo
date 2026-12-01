@@ -1,0 +1,150 @@
+/* OTP verification — layout, cell states and motion only.
+   Colour, type, spacing and radius come from the design system tokens.
+   Frame, top bar, intro and buttons come from ../phone-registration/phone-registration.css. */
+
+.otp-phone { font-variant-numeric: tabular-nums; color: var(--color-text-primary); font-weight: 600; white-space: nowrap; }
+.otp-edit { margin-left: calc(-1 * var(--space-12)); }
+
+.otp-form { display: flex; flex-direction: column; gap: var(--space-16); margin-top: var(--space-32); }
+
+/* Code group */
+.otp { margin: 0; padding: 0; border: 0; min-width: 0; }
+.otp__cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-8); }
+
+.otp__cell {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-input);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--color-pink-600);
+  outline: none;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-decelerate);
+}
+.otp__cell:hover:not(:focus):not(:disabled) { border-color: var(--color-neutral-500); }
+
+/* Focused: pink border + soft halo, cell lifts slightly */
+.otp__cell:focus {
+  border-color: var(--color-pink-600);
+  box-shadow: 0 0 0 3px var(--color-pink-100);
+  transform: scale(1.04);
+}
+
+/* Filled: firm border; the pop animation plays once when a digit is entered */
+.otp__cell.is-filled { border-color: var(--color-neutral-700); }
+.otp__cell.is-pop { animation: otp-pop 200ms var(--motion-easing-decelerate); }
+
+/* Incorrect code: error border on every cell, group shakes */
+.otp.is-error .otp__cell {
+  border-color: var(--color-error-600);
+  box-shadow: 0 0 0 3px var(--color-error-100);
+}
+.otp.is-error .otp__cell:focus { transform: none; }
+.otp.is-shake { animation: otp-shake 360ms var(--motion-easing-standard); }
+
+/* Successful verification: success border and tint */
+.otp.is-success .otp__cell {
+  border-color: var(--color-success-600);
+  background: var(--color-success-50);
+  color: var(--color-success-600);
+}
+
+/* Expired or finished: read-only, dimmed */
+.otp__cell:disabled {
+  background: var(--color-neutral-100);
+  border-color: var(--color-interactive-disabled-border);
+  color: var(--color-interactive-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Status line: progress on the left, expiry on the right */
+.otp-status { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); min-height: 24px; }
+.otp-status__msg {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+}
+.otp-status__msg .ds-icon { width: var(--icon-size-16); height: var(--icon-size-16); stroke-width: var(--icon-stroke-16); margin-top: 2px; }
+.otp-status__msg.is-error { color: var(--color-error-600); }
+.otp-status__msg.is-success { color: var(--color-success-600); }
+.otp-status__expiry {
+  flex: none;
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Actions */
+.otp-actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-8); margin-top: var(--space-16); }
+.otp-resend { align-self: center; }
+.otp-resend:disabled { color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+
+/* Confirmation */
+.otp-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  margin-top: var(--space-40);
+  animation: otp-fade 240ms var(--motion-easing-decelerate);
+}
+.otp-done .prg-title:focus { outline: none; }
+
+/* Toast host, pinned inside the screen frame */
+.otp-toast {
+  position: absolute;
+  left: var(--space-16);
+  right: var(--space-16);
+  bottom: max(var(--space-24), env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  pointer-events: none;
+}
+.otp-toast .ds-toast { pointer-events: auto; animation: otp-fade 200ms var(--motion-easing-decelerate); }
+
+@keyframes otp-pop {
+  0%   { transform: scale(0.92); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+@keyframes otp-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp__cell, .otp__cell:focus { transform: none; transition: none; }
+  .otp__cell.is-pop, .otp.is-shake, .otp-done, .otp-toast .ds-toast { animation: none; }
+}

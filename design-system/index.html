@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallo — Wallet &amp; Payments UI Design System</title>
+  <meta name="description" content="Mobile fintech wallet and payments design system: tokens, foundations and reusable UI components.">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/docs.css">
+</head>
+<body class="ds-root">
+
+<div class="doc-shell">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="doc-nav" aria-label="Design system sections">
+    <div class="doc-brand">
+      <div class="doc-brand__mark"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></div>
+      <div>
+        <div class="doc-brand__name">Tallo</div>
+        <div class="doc-brand__meta">Wallet &amp; Payments · v1.0</div>
+      </div>
+    </div>
+
+    <div class="doc-nav__groups">
+      <div class="doc-nav__group">
+        <div class="doc-nav__label">Foundations</div>
+        <a href="#s-01"><span class="num">01</span>Philosophy &amp; direction</a>
+        <a href="#s-02"><span class="num">02</span>Colour</a>
+        <a href="#s-03"><span class="num">03</span>Typography</a>
+        <a href="#s-04"><span class="num">04</span>Spacing</a>
+        <a href="#s-05"><span class="num">05</span>Layout &amp; sizing</a>
+        <a href="#s-06"><span class="num">06</span>Border radius</a>
+        <a href="#s-07"><span class="num">07</span>Shadows &amp; elevation</a>
+        <a href="#s-08"><span class="num">08</span>Iconography</a>
+      </div>
+      <div class="doc-nav__group">
+        <div class="doc-nav__label">Components</div>
+        <a href="#s-09"><span class="num">09</span>Buttons</a>
+        <a href="#s-10"><span class="num">10</span>Inputs &amp; form controls</a>
+        <a href="#s-11"><span class="num">11</span>Cards &amp; containers</a>
+        <a href="#s-12"><span class="num">12</span>Wallet &amp; financial</a>
+        <a href="#s-13"><span class="num">13</span>Transactions</a>
+        <a href="#s-14"><span class="num">14</span>Badges &amp; status</a>
+        <a href="#s-15"><span class="num">15</span>Navigation</a>
+        <a href="#s-16"><span class="num">16</span>Modals &amp; overlays</a>
+        <a href="#s-17"><span class="num">17</span>Feedback &amp; system states</a>
+        <a href="#s-18"><span class="num">18</span>Variants &amp; state specs</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ MAIN ============================ -->
+  <main class="doc-main" id="top">
+
+    <header class="doc-hero">
+      <span class="doc-eyebrow">Tallo Design System · v1.0 · 1 Dec 2026</span>
+      <h1>Wallet &amp; Payments UI<br>Design System</h1>
+      <p>A mobile-first foundation for a premium, trustworthy fintech product. It covers tokens, layout rules and a reusable component library. It is a system of parts, not a set of screens.</p>
+      <div class="doc-hero__meta">
+        <span class="ds-badge ds-badge--category-pink">Mobile-first · 360–430 px</span>
+        <span class="ds-badge ds-badge--category">Inter · tabular figures</span>
+        <span class="ds-badge ds-badge--category">All currency in USD ($)</span>
+        <span class="ds-badge ds-badge--category">WCAG 2.2 AA targeted</span>
+        <span class="ds-badge ds-badge--category">Lucide icons · rounded outline</span>
+      </div>
+      <p class="doc-note" style="margin-top:16px">Source of truth: <code>tokens/tokens.json</code> → generated <code>styles/tokens.css</code>. Components live in <code>styles/components.css</code>. See <code>README.md</code> for usage and build steps.</p>
+    </header>
+
+    <!-- 01 ========================================================= -->
+    <section class="doc-section" id="s-01">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">01 · Foundations</span>
+        <h2>Design philosophy &amp; visual direction</h2>
+        <p class="doc-section__lede">Tallo should feel calm, exact and dependable. Money is the content, so the interface gets out of the way: white and soft-grey surfaces, one confident pink for action, and a brand gradient kept for moments that matter.</p>
+      </div>
+
+      <div class="doc-spec">
+        <span class="doc-spec__label">Eight principles that govern every decision</span>
+        <div class="doc-grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 24px;">
+          <div class="principle"><span class="principle__num">01</span><h4>Clarity first</h4><p>A balance, amount or status is understood in one glance. Labels sit above values, never inside them.</p></div>
+          <div class="principle"><span class="principle__num">02</span><h4>Consistency</h4><p>Every component draws from the same tokens. No one-off colours, radii or shadows.</p></div>
+          <div class="principle"><span class="principle__num">03</span><h4>Trust</h4><p>Stable geometry, quiet motion and restrained colour. Nothing flashes, bounces or decorates money.</p></div>
+          <div class="principle"><span class="principle__num">04</span><h4>Minimalism</h4><p>Hairline borders instead of heavy shadows. One accent colour per view. No glass, no noise.</p></div>
+          <div class="principle"><span class="principle__num">05</span><h4>Hierarchy</h4><p>Figures are largest, actions are pink, metadata is grey. Size, weight and colour work together.</p></div>
+          <div class="principle"><span class="principle__num">06</span><h4>Accessibility</h4><p>Text meets 4.5:1. Controls meet 3:1. Touch targets are at least 44 px. Direction never relies on colour alone.</p></div>
+          <div class="principle"><span class="principle__num">07</span><h4>Scalability</h4><p>Components are variants of a few primitives, so new features slot in without redesigning the system.</p></div>
+          <div class="principle"><span class="principle__num">08</span><h4>Precision</h4><p>Figures use tabular numerals, the $ sign, two decimals and a true minus sign (−) for outgoing amounts.</p></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Visual direction</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">We do</span>
+          <ul class="doc-list">
+            <li>Use white cards on a soft-grey canvas (<code>#F5F6F8</code>) to separate content.</li>
+            <li>Reserve solid pink for the primary action and active state.</li>
+            <li>Use the brand gradient sparingly: one hero CTA or premium moment per view.</li>
+            <li>Keep corners generous (16–24 px) and shadows whisper-quiet.</li>
+            <li>Set financial figures large, with tabular numerals and clear signs.</li>
+          </ul>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">We avoid</span>
+          <ul class="doc-list">
+            <li>Gradients on body text, list rows or every button.</li>
+            <li>Heavy, blurred or coloured shadows; glassmorphism and frosted panels.</li>
+            <li>Several accent colours competing in one view.</li>
+            <li>Green or red as the only signal for money direction. Icons and signs always accompany colour.</li>
+            <li>Generic banking templates: stock illustrations, decorative blobs or stacked gradients.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Brand gradient — where each variant is allowed</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div><div class="gradient-strip" style="background: var(--gradient-brand)"></div><div class="gradient-cap"><span><strong>Brand</strong> · decorative accents, progress fills, hairlines</span><code>gradient-brand</code></div></div>
+        <div><div class="gradient-strip" style="background: var(--gradient-cta)"></div><div class="gradient-cap"><span><strong>CTA</strong> · gradient buttons, white label ≥ 20 px bold</span><code>gradient-cta</code></div></div>
+        <div><div class="gradient-strip" style="background-color: var(--color-pink-700); background-image: var(--gradient-card)"></div><div class="gradient-cap"><span><strong>Card</strong> · digital bank cards, any white text</span><code>gradient-card</code></div></div>
+        <div><div class="gradient-strip" style="background: var(--gradient-soft); border: 1px solid var(--color-pink-100)"></div><div class="gradient-cap"><span><strong>Soft</strong> · highlighted card background</span><code>gradient-soft</code></div></div>
+      </div>
+      <p class="doc-note">Why not the full three-stop gradient for text? Orange <code>#FF784E</code> gives white only 2.61:1, which fails WCAG at every text size. The three-stop gradient is therefore limited to non-text decoration.</p>
+    </section>
+
+    <!-- 02 ========================================================= -->
+    <section class="doc-section" id="s-02">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">02 · Foundations</span>
+        <h2>Colour palette &amp; tokens</h2>
+        <p class="doc-section__lede">Brand values are kept exactly as specified. Where a brand colour is too light for text, a text-safe shade is defined beside it. Each role is named by what it does, not by its hex value.</p>
+      </div>
+
+      <div class="doc-sub"><h3>Brand</h3></div>
+      <div class="swatch-grid" data-swatches='[["Primary Pink","--color-brand-primary"],["Primary Dark","--color-brand-primary-dark"],["Secondary Coral","--color-brand-coral"],["Accent Orange","--color-brand-orange"]]'></div>
+
+      <div class="doc-sub"><h3>Pink ramp (primary)</h3><p>600 is the brand pink. 700 is the hover / Primary Dark. 800 is pressed.</p></div>
+      <div class="swatch-grid" data-swatches='[["pink-50","--color-pink-50"],["pink-100","--color-pink-100"],["pink-200","--color-pink-200"],["pink-300","--color-pink-300"],["pink-400","--color-pink-400"],["pink-500","--color-pink-500"],["pink-600 · brand","--color-pink-600"],["pink-700 · dark","--color-pink-700"],["pink-800","--color-pink-800"],["pink-900","--color-pink-900"]]'></div>
+
+      <div class="doc-sub"><h3>Coral &amp; orange</h3><p>Accent tints for warm highlights, promotions and illustration. The 600 steps are the text-safe versions.</p></div>
+      <div class="swatch-grid" data-swatches='[["coral-50","--color-coral-50"],["coral-100","--color-coral-100"],["coral-500 · brand","--color-coral-500"],["coral-600 · text","--color-coral-600"],["orange-50","--color-orange-50"],["orange-100","--color-orange-100"],["orange-500 · brand","--color-orange-500"],["orange-600 · text","--color-orange-600"]]'></div>
+
+      <div class="doc-sub"><h3>Brand gradients</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div><div class="gradient-strip" style="background: var(--gradient-brand)"></div><div class="gradient-cap"><span>#D90D72 → #F2375B → #FF784E</span><code>--gradient-brand</code></div></div>
+        <div><div class="gradient-strip" style="background: var(--gradient-cta)"></div><div class="gradient-cap"><span>#D90D72 → #F2375B (135°)</span><code>--gradient-cta</code></div></div>
+      </div>
+
+      <div class="doc-sub"><h3>Neutrals &amp; surfaces</h3></div>
+      <div class="swatch-grid" data-swatches='[["neutral-0 · surface","--color-neutral-0"],["neutral-50 · muted","--color-neutral-50"],["neutral-100","--color-neutral-100"],["neutral-200 · border","--color-neutral-200"],["neutral-300 · disabled","--color-neutral-300"],["neutral-400","--color-neutral-400"],["neutral-500 · secondary","--color-neutral-500"],["neutral-600","--color-neutral-600"],["neutral-700","--color-neutral-700"],["neutral-800","--color-neutral-800"],["neutral-900 · text","--color-neutral-900"],["canvas · background","--color-surface-canvas"],["control border","--color-border-control"],["secondary on canvas","--color-text-secondary-on-canvas"],["tertiary text","--color-text-tertiary"]]'></div>
+
+      <div class="doc-sub"><h3>Semantic</h3><p>Each status has a fill (500), a text-safe shade (600), and tints (50 / 100 / 200) for backgrounds and borders.</p></div>
+      <div class="swatch-grid" data-swatches='[["success-50","--color-success-50"],["success-200","--color-success-200"],["success-500 · fill","--color-success-500"],["success-600 · text","--color-success-600"],["error-50","--color-error-50"],["error-200","--color-error-200"],["error-500 · fill","--color-error-500"],["error-600 · text","--color-error-600"],["warning-50","--color-warning-50"],["warning-200","--color-warning-200"],["warning-500 · fill","--color-warning-500"],["warning-600 · text","--color-warning-600"],["warning-700 · on tint","--color-warning-700"],["info-50","--color-info-50"],["info-200","--color-info-200"],["info-500 · fill","--color-info-500"],["info-600 · text","--color-info-600"],["disabled","--color-disabled"]]'></div>
+
+      <div class="doc-sub"><h3>Role tokens</h3><p>Use role tokens in components, never the raw palette.</p></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th>Role</th><th>Token</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Primary text</td><td><code>--color-text-primary</code></td><td>Headings, body, financial values (#111827)</td></tr>
+            <tr><td>Secondary text</td><td><code>--color-text-secondary</code></td><td>Labels, meta, helper text on white and muted surfaces (#6B7280)</td></tr>
+            <tr><td>Secondary on canvas</td><td><code>--color-text-secondary-on-canvas</code></td><td>Secondary text placed directly on #F5F6F8</td></tr>
+            <tr><td>Tertiary text</td><td><code>--color-text-tertiary</code></td><td>Placeholders, timestamps, counters (text-safe grey)</td></tr>
+            <tr><td>Decorative grey</td><td><code>--color-text-tertiary-decorative</code></td><td>Icons and dividers only. Never text (#9CA3AF = 2.54:1)</td></tr>
+            <tr><td>Canvas / surface</td><td><code>--color-surface-canvas</code>, <code>--color-surface-default</code>, <code>--color-surface-muted</code></td><td>App background, cards and sheets, hover / quiet panels</td></tr>
+            <tr><td>Border (decorative)</td><td><code>--color-border-default</code></td><td>Card edges, list dividers (#E5E7EB)</td></tr>
+            <tr><td>Border (control)</td><td><code>--color-border-control</code></td><td>Input, checkbox, radio, switch edges (3:1 non-text)</td></tr>
+            <tr><td>Focus ring</td><td><code>--color-border-focus</code></td><td>Focus outline (pink, 4.94:1)</td></tr>
+            <tr><td>Financial positive</td><td><code>--color-financial-positive</code></td><td>Incoming amounts (text-safe green #15803D)</td></tr>
+            <tr><td>Scrim</td><td><code>--color-surface-scrim</code></td><td>Behind sheets and dialogs (48% ink)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-sub"><h3>Contrast audit</h3><p>Measured live from the tokens on this page using WCAG 2.x relative luminance.</p></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table" id="contrast-table">
+          <thead><tr><th>Pairing</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Requirement</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="doc-note">Rules: text on white or tinted surfaces needs ≥ 4.5:1. Large text (≥ 24 px regular, or ≥ 18.67 px bold) needs ≥ 3:1. Icons, input borders and focus rings need ≥ 3:1 against adjacent colours. Disabled controls are exempt.</p>
+    </section>
+
+    <!-- 03 ========================================================= -->
+    <section class="doc-section" id="s-03">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">03 · Foundations</span>
+        <h2>Typography</h2>
+        <p class="doc-section__lede">Inter throughout, self-hosted. Weights run from Regular (400) to Bold (700). All numeric and monetary values use tabular, lining figures so columns of amounts line up.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--3" style="margin-bottom:24px">
+        <div class="doc-spec"><span class="doc-spec__label">Family</span><div style="font-size:28px;font-weight:600;letter-spacing:-0.02em">Inter</div><p class="doc-note">Variable font, Latin subset, OFL licence. Fallback: system-ui, SF, Roboto.</p></div>
+        <div class="doc-spec"><span class="doc-spec__label">Weights</span>
+          <div class="doc-stack doc-stack--tight" style="font-size:18px">
+            <div style="font-weight:400">Regular · 400 — body</div>
+            <div style="font-weight:500">Medium · 500 — labels</div>
+            <div style="font-weight:600">Semibold · 600 — headings, figures</div>
+            <div style="font-weight:700">Bold · 700 — display</div>
+          </div>
+        </div>
+        <div class="doc-spec"><span class="doc-spec__label">Numerals</span><div class="ds-amount-sample ds-tabular" style="font-size:24px;font-weight:600;line-height:32px">$1,111.11<br>$8,888.88</div><p class="doc-note"><code>font-variant-numeric: tabular-nums lining-nums</code> via <code>.ds-tabular</code> and <code>.ds-money</code>.</p></div>
+      </div>
+
+      <div class="doc-spec">
+        <span class="doc-spec__label">Type scale · each row is a token set (size / line / weight / tracking)</span>
+        <div id="type-scale">
+          <div class="type-row" data-type="display-xl"><div><div class="type-row__name">Display XL · hero figure</div><div class="type-row__use">Main balance on a wallet overview, one per view.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-display-xl ds-tabular">$24,850.00</div></div>
+          <div class="type-row" data-type="display-lg"><div><div class="type-row__name">Display LG · large figure</div><div class="type-row__use">Amount entry confirmation, success figure.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-display-lg ds-tabular">$2,480.00</div></div>
+          <div class="type-row" data-type="display-md"><div><div class="type-row__name">Display MD · card figure</div><div class="type-row__use">Card balances, summary totals.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-display-md ds-tabular">$1,206.40</div></div>
+          <div class="type-row" data-type="heading-page"><div><div class="type-row__name">Heading · page</div><div class="type-row__use">Page-level title in the top bar (large variant).</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-heading-page">Payment methods</div></div>
+          <div class="type-row" data-type="heading-section"><div><div class="type-row__name">Heading · section</div><div class="type-row__use">Sheet and dialog titles, group headings.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-heading-section">Recent activity</div></div>
+          <div class="type-row" data-type="heading-component"><div><div class="type-row__name">Heading · component</div><div class="type-row__use">Card titles, top-bar titles, bank card brand.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-heading-component">Savings goal</div></div>
+          <div class="type-row" data-type="heading-small"><div><div class="type-row__name">Heading · small</div><div class="type-row__use">List item titles, payee names, alert titles.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-heading-small">Spotify Premium</div></div>
+          <div class="type-row" data-type="body-lg"><div><div class="type-row__name">Body · large</div><div class="type-row__use">Lead paragraphs, sheet body.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-body-lg">Your transfer is on its way and should arrive within a few minutes.</div></div>
+          <div class="type-row" data-type="body"><div><div class="type-row__name">Body</div><div class="type-row__use">Default paragraph and input text (16 px prevents iOS zoom).</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-body">Choose the card you want to use for this payment.</div></div>
+          <div class="type-row" data-type="body-sm"><div><div class="type-row__name">Body · secondary</div><div class="type-row__use">Descriptions, transaction meta, helper text.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-body-sm" style="color:var(--color-text-secondary)">Subscriptions · Today, 9:41 AM</div></div>
+          <div class="type-row" data-type="label"><div><div class="type-row__name">Label</div><div class="type-row__use">Form labels, segmented control, tab labels.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-label">Card number</div></div>
+          <div class="type-row" data-type="label-sm"><div><div class="type-row__name">Label · small</div><div class="type-row__use">Badges and chips.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-label-sm">COMPLETED</div></div>
+          <div class="type-row" data-type="caption"><div><div class="type-row__name">Caption</div><div class="type-row__use">Timestamps, footnotes, bottom-nav labels.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-caption" style="color:var(--color-text-secondary)">Last updated 9:41 AM</div></div>
+          <div class="type-row" data-type="overline"><div><div class="type-row__name">Overline</div><div class="type-row__use">Group headers in lists, card field labels.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-overline" style="color:var(--color-text-secondary)">Today</div></div>
+          <div class="type-row" data-type="button-cta"><div><div class="type-row__name">Button · CTA</div><div class="type-row__use">Gradient primary action only.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-button-cta">Send money</div></div>
+          <div class="type-row" data-type="button-lg"><div><div class="type-row__name">Button · large</div><div class="type-row__use">Standard full-width primary button (56 px).</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-button-lg">Continue</div></div>
+          <div class="type-row" data-type="button-md"><div><div class="type-row__name">Button · default</div><div class="type-row__use">Default button (52 px).</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-button-md">Add funds</div></div>
+          <div class="type-row" data-type="button-sm"><div><div class="type-row__name">Button · small</div><div class="type-row__use">Compact buttons, inline actions.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-button-sm">View all</div></div>
+          <div class="type-row" data-type="amount-lg"><div><div class="type-row__name">Amount · large</div><div class="type-row__use">PIN dots, list totals.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-amount-lg ds-tabular">$12,480.55</div></div>
+          <div class="type-row" data-type="amount-md"><div><div class="type-row__name">Amount · medium</div><div class="type-row__use">Transaction amounts, card numbers.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-amount-md ds-tabular">+$458.90 &nbsp;·&nbsp; −$7.99</div></div>
+          <div class="type-row" data-type="amount-sm"><div><div class="type-row__name">Amount · small</div><div class="type-row__use">Secondary amounts, fees, sub-totals.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-amount-sm ds-tabular">Fee $1.50</div></div>
+          <div class="type-row" data-type="amount-input"><div><div class="type-row__name">Amount input</div><div class="type-row__use">Entry field for money. Figures only.</div><div class="type-row__spec"></div></div><div class="type-row__sample ds-type-amount-input ds-tabular">$250.00</div></div>
+        </div>
+      </div>
+      <p class="doc-note">Maximum line length for reading text is about 65 characters. Headings use negative tracking; overlines and labels use positive tracking for legibility.</p>
+    </section>
+
+    <!-- 04 ========================================================= -->
+    <section class="doc-section" id="s-04">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">04 · Foundations</span>
+        <h2>Spacing system</h2>
+        <p class="doc-section__lede">A 4 px base. Every gap, padding and margin is one of ten steps. Semantic aliases map those steps to recurring relationships, such as screen margin or card padding.</p>
+      </div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Scale</span>
+          <div id="space-scale"></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Semantic aliases</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td><code>--space-screen-x</code></td><td>20px</td><td>Horizontal screen margin (16 px below 360 px wide)</td></tr>
+              <tr><td><code>--space-section</code></td><td>32px</td><td>Between major groups on a page</td></tr>
+              <tr><td><code>--space-card-pad</code></td><td>20px</td><td>Standard card inner padding</td></tr>
+              <tr><td><code>--space-card-pad-compact</code></td><td>16px</td><td>Dense cards, list cards</td></tr>
+              <tr><td><code>--space-icon-gap</code></td><td>8px</td><td>Icon ↔ label</td></tr>
+              <tr><td><code>--space-stack-tight</code></td><td>8px</td><td>Label ↔ value, title ↔ meta</td></tr>
+              <tr><td><code>--space-stack</code></td><td>12px</td><td>Items inside a group</td></tr>
+              <tr><td><code>--space-stack-loose</code></td><td>16px</td><td>Between fields and blocks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Application guidelines</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec"><span class="doc-spec__label">Internal component spacing</span><ul class="doc-list"><li>Button horizontal padding <strong>20</strong>; icon-to-label <strong>8</strong>.</li><li>Input inner padding <strong>16</strong>; label → field <strong>8</strong>.</li><li>Card padding <strong>20</strong> (compact <strong>16</strong>).</li><li>List row vertical padding <strong>12</strong>.</li></ul></div>
+        <div class="doc-spec"><span class="doc-spec__label">Screen edges &amp; sections</span><ul class="doc-list"><li>Screen margin <strong>20</strong> on each side.</li><li>Between sections <strong>32</strong>; between related cards <strong>12–16</strong>.</li><li>Above a sticky bottom action <strong>24</strong> minimum.</li><li>Never place interactive content closer than <strong>16</strong> to the screen edge.</li></ul></div>
+        <div class="doc-spec"><span class="doc-spec__label">Content density</span><ul class="doc-list"><li><strong>Comfortable</strong> (default): 16–20 between items.</li><li><strong>Compact</strong> (long lists): 12 between items, 16 card padding.</li><li>Do not go below <strong>8</strong> between any two tappable elements.</li><li>Keep at least <strong>44</strong> of tappable height per row.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 05 ========================================================= -->
+    <section class="doc-section" id="s-05">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">05 · Foundations</span>
+        <h2>Layout &amp; sizing</h2>
+        <p class="doc-section__lede">Mobile is the primary canvas, designed for 360–430 px widths and scaled up for tablet. Layout is expressed as a column grid, a margin and a gutter, so it stays consistent across devices.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Mobile grid · 4 columns · 16 px gutter · 20 px margin</span>
+          <div class="grid-demo"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+          <p class="doc-note">Tablet (≥ 768 px): 8 columns, 24 px gutter, 32 px margin. Content width caps at 430 px on phones and 720 px on tablet.</p>
+          <div class="doc-sub" style="margin-top:20px"><h3 style="font-size:15px">Tablet</h3></div>
+          <div class="grid-demo grid-demo--tablet"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Breakpoints</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Name</th><th>Width</th><th>Layout behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td class="mono">&lt; 360 px</td><td>Margin 16; reduce hero figure to Display LG</td></tr>
+              <tr><td>Base</td><td class="mono">360–389 px</td><td>Reference: 4-col grid, margin 20</td></tr>
+              <tr><td>Large</td><td class="mono">390–429 px</td><td>Same grid; allow 2-col metric tiles</td></tr>
+              <tr><td>Max phone</td><td class="mono">430 px+</td><td>Content caps at 430; centred</td></tr>
+              <tr><td>Tablet</td><td class="mono">≥ 768 px</td><td>8-col grid; side nav replaces bottom bar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Component sizing &amp; touch targets</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Minimum touch target 44 × 44 px (recommended 48)</span>
+          <div class="touch-demo">
+            <div class="touch-demo__item"><div class="touch-demo__box" style="width:44px;height:44px">44</div>Min</div>
+            <div class="touch-demo__item"><div class="touch-demo__box" style="width:48px;height:48px">48</div>Rec.</div>
+            <div class="touch-demo__item"><div class="touch-demo__box" style="width:56px;height:56px">56</div>Button L</div>
+            <div class="touch-demo__item"><div class="touch-demo__box" style="width:52px;height:52px">52</div>Button M</div>
+            <div class="touch-demo__item"><div class="touch-demo__box" style="width:40px;height:40px;">40</div>Compact*</div>
+          </div>
+          <p class="doc-note">*Compact buttons are 40 px tall but extend their hit area to 44 px with padding. Never shrink a control's hit area below 44 px.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Reference heights</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Element</th><th>Height</th><th>Width</th></tr></thead>
+            <tbody>
+              <tr><td>Button · large / default / compact</td><td class="mono">56 / 52 / 40</td><td>Full width or hug (min 96)</td></tr>
+              <tr><td>Input · standard / compact (search)</td><td class="mono">56 / 48</td><td>Full width</td></tr>
+              <tr><td>Icon button</td><td class="mono">44 (icon 24)</td><td>44</td></tr>
+              <tr><td>Top bar</td><td class="mono">56</td><td>Full width</td></tr>
+              <tr><td>Bottom tab bar</td><td class="mono">64 + safe area</td><td>Full width</td></tr>
+              <tr><td>List row</td><td class="mono">≥ 64</td><td>Full width</td></tr>
+              <tr><td>Avatar / icon tile</td><td class="mono">40 (48 large)</td><td>40 / 48</td></tr>
+              <tr><td>Switch</td><td class="mono">32</td><td>52</td></tr>
+              <tr><td>Checkbox / radio</td><td class="mono">20 (44 hit area)</td><td>20</td></tr>
+              <tr><td>Bank card</td><td class="mono">1.586 aspect</td><td>≤ 340</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Safe areas &amp; alignment</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Safe-area diagram (iPhone-class, 390 × 844)</span>
+          <div class="safe-demo">
+            <div class="safe-demo__status">Status bar · 47 px (system)</div>
+            <div class="safe-demo__band" style="top:47px">Top bar 56 px (+ 16 padding)</div>
+            <div class="safe-demo__content">Scrollable content. Keep screen-edge margin at 20 px and clear the top bar by 16 px.</div>
+            <div class="safe-demo__band" style="bottom:34px;top:auto;height:64px;border:0;border-top:1px dashed var(--color-pink-400)">Tab bar 64 px + bottom inset</div>
+            <div class="safe-demo__home"><span></span></div>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Rules</span>
+          <ul class="doc-list">
+            <li><strong>Top:</strong> pad below the system status bar with <code>env(safe-area-inset-top)</code>. The top bar starts beneath it.</li>
+            <li><strong>Bottom:</strong> sticky primary actions and tab bars add <code>env(safe-area-inset-bottom)</code>. Visible content stops 24 px above the bottom action.</li>
+            <li><strong>Alignment:</strong> text and figures left-align on the margin. Centre only single-purpose states (success, empty) and dialogs.</li>
+            <li><strong>Figures:</strong> right-align amounts in lists so that decimals stack.</li>
+            <li><strong>Keyboard:</strong> keep the focused field above the keyboard with 16 px clearance. Amount and PIN pads use numeric keyboards.</li>
+            <li><strong>Rhythm:</strong> align to the 4 px grid. Avoid odd values such as 13 or 27 px.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ========================================================= -->
+    <section class="doc-section" id="s-06">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">06 · Foundations</span>
+        <h2>Border radius</h2>
+        <p class="doc-section__lede">Rounder corners signal friendliness; the scale steps up with the size of the surface. Small things get small radii, large financial objects get the largest.</p>
+      </div>
+      <div class="doc-spec">
+        <span class="doc-spec__label">Radius scale</span>
+        <div id="radius-scale" class="doc-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px;"></div>
+      </div>
+      <div class="doc-sub"><h3>Where each radius is used</h3></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Components</th></tr></thead>
+          <tbody>
+            <tr><td><code>--radius-sm</code></td><td class="mono">8</td><td>Tooltip, checkbox, thumbnail, tiny chips, card chip on bank card</td></tr>
+            <tr><td><code>--radius-md</code></td><td class="mono">12</td><td>Text fields, amount rules, segment thumb, PIN cells, toast action</td></tr>
+            <tr><td><code>--radius-lg</code></td><td class="mono">16</td><td><strong>Buttons</strong>, standard cards, payment methods, popovers, menus, alerts, toasts, segmented track, tab bar items</td></tr>
+            <tr><td><code>--radius-xl</code></td><td class="mono">20</td><td>Documentation panels, summary tiles, larger embedded containers</td></tr>
+            <tr><td><code>--radius-2xl</code></td><td class="mono">24</td><td><strong>Major financial cards</strong>, digital bank cards, bottom sheets (top corners), modal dialogs, floating tab bar</td></tr>
+            <tr><td><code>--radius-full</code></td><td class="mono">999</td><td>Badges, count pills, switches, search, avatars, icon buttons, radio, progress track, grabber</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="doc-note">Nested radii: inner radius = outer radius − padding. A 24 px sheet with 4 px segmented padding uses a 20 px inner track, which rounds to the 16/12 pair in this scale.</p>
+    </section>
+
+    <!-- 07 ========================================================= -->
+    <section class="doc-section" id="s-07">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">07 · Foundations</span>
+        <h2>Shadows &amp; elevation</h2>
+        <p class="doc-section__lede">Most surfaces are flat and defined by a 1 px hairline. Shadows are reserved for things that float above content, and they stay soft and low-contrast.</p>
+      </div>
+      <div class="doc-grid doc-grid--3">
+        <div><div class="doc-shadow doc-shadow--flat">Flat · standard surface</div><div class="doc-cell__label" style="margin-top:10px"><strong>Level 0</strong> · <code>border-default</code>, no shadow — lists, base cards</div></div>
+        <div><div class="doc-shadow doc-shadow--xs">Level 1 · xs</div><div class="doc-cell__label" style="margin-top:10px"><strong>Level 1</strong> · <code>--shadow-xs</code> — hovered cards, switch knob, pressed surfaces</div></div>
+        <div><div class="doc-shadow doc-shadow--sm">Level 2 · sm</div><div class="doc-cell__label" style="margin-top:10px"><strong>Level 2</strong> · <code>--shadow-sm</code> — elevated cards, bank cards</div></div>
+        <div><div class="doc-shadow doc-shadow--md">Level 3 · md</div><div class="doc-cell__label" style="margin-top:10px"><strong>Level 3</strong> · <code>--shadow-md</code> — floating tab bar, toasts, tooltips</div></div>
+        <div><div class="doc-shadow doc-shadow--lg">Level 4 · lg</div><div class="doc-cell__label" style="margin-top:10px"><strong>Level 4</strong> · <code>--shadow-lg</code> — bottom sheets, modals, popovers, menus</div></div>
+        <div><div class="doc-shadow doc-shadow--brand">Brand glow</div><div class="doc-cell__label" style="margin-top:10px"><strong>Special</strong> · <code>--shadow-brand</code> — gradient CTA only</div></div>
+      </div>
+      <div class="doc-sub"><h3>Focus ring</h3><p>Keyboard and assistive focus always uses the ring below, not a shadow change.</p></div>
+      <div class="doc-spec canvas-box" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <button class="ds-btn ds-btn--primary is-focus" type="button"><span class="ds-btn__label">Focused primary</span></button>
+        <div class="doc-kv" style="font-size:13px"><dt>Token</dt><dd><code>--shadow-focus</code></dd><dt>Construction</dt><dd>2 px white inner gap + 2 px pink outer ring</dd></div>
+      </div>
+      <p class="doc-note">No blur above 32 px, no coloured shadows except the brand glow, and never more than one shadowed element stacked on another.</p>
+    </section>
+
+    <!-- 08 ========================================================= -->
+    <section class="doc-section" id="s-08">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">08 · Foundations</span>
+        <h2>Iconography</h2>
+        <p class="doc-section__lede">Lucide icons, rounded outline style, one stroke family throughout. Icons are drawn from the sprite in <code>icons/sprite.svg</code> and inherit colour with <code>currentColor</code>.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Sizes &amp; stroke weights</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Size</th><th>Stroke</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">16 px</td><td class="mono">2</td><td>Inline with text, badges, helper hints, metric arrows</td></tr>
+              <tr><td class="mono">20 px</td><td class="mono">1.75</td><td>Buttons, inputs, list row icons, search</td></tr>
+              <tr><td class="mono">24 px</td><td class="mono">1.75</td><td>Top bar, icon buttons, tab bar (active 2)</td></tr>
+              <tr><td class="mono">32 px</td><td class="mono">1.5</td><td>Feedback states, empty states, hero icons</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-note">Stroke is set by size via tokens so that thin and large icons look equally weighted. Corners are round, caps and joins are round.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Standard colours</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>State</th><th>Colour</th></tr></thead>
+            <tbody>
+              <tr><td>Default (on white)</td><td><code>neutral-700</code> / text-primary</td></tr>
+              <tr><td>Secondary / inactive</td><td><code>neutral-500</code> (#6B7280)</td></tr>
+              <tr><td>Active (navigation, selected)</td><td><code>pink-600</code> with <code>pink-50</code> tile</td></tr>
+              <tr><td>Positive / success</td><td><code>success-600</code> or <code>success-500</code> beside text</td></tr>
+              <tr><td>Error</td><td><code>error-600</code></td></tr>
+              <tr><td>Disabled</td><td><code>disabled</code> (#D1D5DB), decorative only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Icons in containers</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec"><span class="doc-spec__label">Tile · neutral / pink / success / warning / error</span>
+          <div class="doc-row">
+            <span class="ds-icon-tile"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-landmark"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--pink"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-zap"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--success"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-piggy-bank"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--warning"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-clock"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--error"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg></span>
+          </div>
+        </div>
+        <div class="doc-spec"><span class="doc-spec__label">Circle · 48 large tile</span>
+          <div class="doc-row">
+            <span class="ds-icon-tile ds-icon-tile--lg ds-icon-tile--circle ds-icon-tile--pink"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-credit-card"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--lg ds-icon-tile--circle"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-shield-check"/></svg></span>
+            <span class="ds-icon-tile ds-icon-tile--lg ds-icon-tile--circle ds-icon-tile--info"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-fingerprint"/></svg></span>
+          </div>
+        </div>
+        <div class="doc-spec"><span class="doc-spec__label">Icon-only buttons · 44 px target</span>
+          <div class="doc-row">
+            <button class="ds-btn ds-btn--icon" type="button" aria-label="Notifications"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-bell"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-settings"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--primary" type="button" aria-label="Add"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-plus"/></svg></button>
+          </div>
+          <p class="doc-note">Every icon-only control needs an <code>aria-label</code> and a tooltip on long-press or hover.</p>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Library</h3><p>Core set in the sprite. Add new icons by extending <code>ICONS</code> in <code>scripts/build-icons.mjs</code>.</p></div>
+      <div class="doc-spec"><div class="icon-grid" id="icon-grid"></div></div>
+    </section>
+
+    <!-- 09 ========================================================= -->
+    <section class="doc-section" id="s-09">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">09 · Components</span>
+        <h2>Buttons</h2>
+        <p class="doc-section__lede">Buttons are 52–56 px tall with 16 px corners. Solid pink carries most primary actions. The gradient is reserved for one high-emphasis CTA per view. Every button has the same six states.</p>
+      </div>
+
+      <div class="doc-sub"><h3>Variants</h3><p>Hover and pressed states respond to pointer input. Focus is shown with the focus ring.</p></div>
+      <div class="doc-spec">
+        <div class="doc-row" style="gap:16px">
+          <div class="doc-cell"><span class="doc-cell__label">Primary · solid pink</span><button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__label">Continue</span></button></div>
+          <div class="doc-cell"><span class="doc-cell__label">Gradient CTA</span><button class="ds-btn ds-btn--gradient ds-btn--cta" type="button"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-send"/></svg><span class="ds-btn__label">Send money</span></button></div>
+          <div class="doc-cell"><span class="doc-cell__label">Secondary</span><button class="ds-btn ds-btn--secondary" type="button"><span class="ds-btn__label">Add funds</span></button></div>
+          <div class="doc-cell"><span class="doc-cell__label">Tertiary / ghost</span><button class="ds-btn ds-btn--ghost" type="button"><span class="ds-btn__label">View all</span></button></div>
+          <div class="doc-cell"><span class="doc-cell__label">Destructive</span><button class="ds-btn ds-btn--destructive" type="button"><span class="ds-btn__label">Freeze card</span></button></div>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Sizes</span>
+          <div class="doc-stack" style="align-items:flex-start">
+            <button class="ds-btn ds-btn--primary ds-btn--lg" type="button"><span class="ds-btn__label">Large · 56 px</span></button>
+            <button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__label">Default · 52 px</span></button>
+            <button class="ds-btn ds-btn--primary ds-btn--sm" type="button"><span class="ds-btn__label">Compact · 40 px</span></button>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Icon buttons · 44 × 44 touch target</span>
+          <div class="doc-row">
+            <button class="ds-btn ds-btn--icon" type="button" aria-label="Notifications"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-bell"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Show balance"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-eye"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--primary" type="button" aria-label="Add"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-plus"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--sm ds-btn--secondary" type="button" aria-label="Copy"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-copy"/></svg></button>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Back" disabled><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-left"/></svg></button>
+          </div>
+          <p class="doc-note">Icon-only buttons always need an <code>aria-label</code>.</p>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Full width · block</span>
+          <div class="doc-stack">
+            <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button"><span class="ds-btn__label">Confirm transfer</span></button>
+            <button class="ds-btn ds-btn--secondary ds-btn--block" type="button"><span class="ds-btn__label">Cancel</span></button>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">With icons · 20 px icon, 8 px gap</span>
+          <div class="doc-row">
+            <button class="ds-btn ds-btn--primary" type="button"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg><span class="ds-btn__label">Send</span></button>
+            <button class="ds-btn ds-btn--secondary" type="button"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg><span class="ds-btn__label">Request</span></button>
+            <button class="ds-btn ds-btn--ghost" type="button"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-plus"/></svg><span class="ds-btn__label">Add card</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>State matrix</h3><p>Forced-state classes (<code>is-hover</code>, <code>is-pressed</code>, <code>is-focus</code>, <code>is-loading</code>) mirror the native states for documentation.</p></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table state-table">
+          <thead><tr><th>Variant</th><th class="state-col">Default</th><th class="state-col">Hover</th><th class="state-col">Pressed</th><th class="state-col">Focus</th><th class="state-col">Disabled</th><th class="state-col">Loading</th></tr></thead>
+          <tbody>
+            <tr><td>Primary</td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__label">Continue</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary is-hover" type="button"><span class="ds-btn__label">Continue</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary is-pressed" type="button"><span class="ds-btn__label">Continue</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary is-focus" type="button"><span class="ds-btn__label">Continue</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary" type="button" disabled><span class="ds-btn__label">Continue</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--primary is-loading" type="button"><span class="ds-btn__label">Continue</span><span class="ds-spinner" aria-hidden="true"></span></button></td>
+            </tr>
+            <tr><td>Gradient CTA</td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta" type="button"><span class="ds-btn__label">Send</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta is-hover" type="button"><span class="ds-btn__label">Send</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta is-pressed" type="button"><span class="ds-btn__label">Send</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta is-focus" type="button"><span class="ds-btn__label">Send</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta" type="button" disabled><span class="ds-btn__label">Send</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--gradient ds-btn--cta is-loading" type="button"><span class="ds-btn__label">Send</span><span class="ds-spinner" aria-hidden="true"></span></button></td>
+            </tr>
+            <tr><td>Secondary</td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary" type="button"><span class="ds-btn__label">Add funds</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary is-hover" type="button"><span class="ds-btn__label">Add funds</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary is-pressed" type="button"><span class="ds-btn__label">Add funds</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary is-focus" type="button"><span class="ds-btn__label">Add funds</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary" type="button" disabled><span class="ds-btn__label">Add funds</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--secondary is-loading" type="button"><span class="ds-btn__label">Add funds</span><span class="ds-spinner" aria-hidden="true"></span></button></td>
+            </tr>
+            <tr><td>Ghost</td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost" type="button"><span class="ds-btn__label">View all</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost is-hover" type="button"><span class="ds-btn__label">View all</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost is-pressed" type="button"><span class="ds-btn__label">View all</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost is-focus" type="button"><span class="ds-btn__label">View all</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost" type="button" disabled><span class="ds-btn__label">View all</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--ghost is-loading" type="button"><span class="ds-btn__label">View all</span><span class="ds-spinner" aria-hidden="true"></span></button></td>
+            </tr>
+            <tr><td>Destructive</td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive" type="button"><span class="ds-btn__label">Remove</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive is-hover" type="button"><span class="ds-btn__label">Remove</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive is-pressed" type="button"><span class="ds-btn__label">Remove</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive is-focus" type="button"><span class="ds-btn__label">Remove</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive" type="button" disabled><span class="ds-btn__label">Remove</span></button></td>
+              <td class="state-cell"><button class="ds-btn ds-btn--destructive is-loading" type="button"><span class="ds-btn__label">Remove</span><span class="ds-spinner" aria-hidden="true"></span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-sub"><h3>Specification</h3></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th>Property</th><th>Large</th><th>Default</th><th>Compact</th></tr></thead>
+          <tbody>
+            <tr><td>Height</td><td class="mono">56</td><td class="mono">52</td><td class="mono">40 (44 hit area)</td></tr>
+            <tr><td>Horizontal padding</td><td class="mono">24</td><td class="mono">20</td><td class="mono">16</td></tr>
+            <tr><td>Corner radius</td><td class="mono">16 · lg</td><td class="mono">16 · lg</td><td class="mono">12 · md</td></tr>
+            <tr><td>Label</td><td class="mono">button-lg 17 / 600</td><td class="mono">button-md 15 / 600</td><td class="mono">button-sm 13 / 600</td></tr>
+            <tr><td>Icon / gap</td><td class="mono">20 / 8</td><td class="mono">20 / 8</td><td class="mono">16 / 8</td></tr>
+            <tr><td>Gradient CTA label</td><td colspan="3">button-cta 20 / 700 (≥ 18.67 px bold, so 3:1 applies). Used only on the gradient button.</td></tr>
+            <tr><td>Motion</td><td colspan="3">Colour 120 ms; pressed scale 0.98; ease standard.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10 ========================================================= -->
+    <section class="doc-section" id="s-10">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">10 · Components</span>
+        <h2>Inputs &amp; form controls</h2>
+        <p class="doc-section__lede">Inputs are white with a 1 px control border, which is 3.3:1 against white and so meets the non-text contrast requirement. Labels stay visible above the field at all times. Validation text appears beneath the field, with an icon, never in colour alone.</p>
+      </div>
+
+      <div class="doc-sub"><h3>Text field · states</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Default</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-def">Full name</label>
+            <div class="ds-control"><input class="ds-input" id="f-def" placeholder="As shown on your ID"></div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Focus</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-foc">Full name</label>
+            <div class="ds-control is-focus"><input class="ds-input" id="f-foc" value="Ada Okafor"></div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Filled</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-fil">Full name</label>
+            <div class="ds-control is-filled"><input class="ds-input" id="f-fil" value="Ada Okafor"></div>
+            <div class="ds-field__hint">Matches your bank account name</div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Error</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-err">Phone number</label>
+            <div class="ds-control is-error"><input class="ds-input" id="f-err" value="0803 12"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-alert"/></svg></div>
+            <div class="ds-field__hint ds-field__hint--error"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-alert"/></svg>Enter a complete 11-digit number.</div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Success</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-suc">Account number</label>
+            <div class="ds-control is-success"><input class="ds-input" id="f-suc" value="0123456789"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg></div>
+            <div class="ds-field__hint ds-field__hint--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg>Account verified</div></div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Disabled</span>
+          <div class="ds-field"><label class="ds-field__label" for="f-dis">Account type</label>
+            <div class="ds-control is-disabled"><input class="ds-input" id="f-dis" value="Checking" disabled></div>
+            <div class="ds-field__hint">Set when your account is opened</div></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Search · amount · password</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Search · default &amp; focus</span>
+          <div class="doc-stack">
+            <label class="ds-search"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg><input class="ds-input" placeholder="Search transactions" aria-label="Search transactions"></label>
+            <label class="ds-search is-focus"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg><input class="ds-input" value="Spotify" aria-label="Search focused"></label>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Amount input · entry</span>
+          <div class="ds-amount" data-amount>
+            <label class="ds-field__label" for="amt">Amount to send</label>
+            <div class="ds-amount__field"><span class="ds-amount__currency" aria-hidden="true">$</span><input class="ds-amount__value" id="amt" inputmode="decimal" autocomplete="off" value="250.00" aria-describedby="amt-meta"></div>
+            <div class="ds-amount__meta" id="amt-meta"><span>Available $24,850.00</span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-max><span class="ds-btn__label">Max</span></button></div>
+          </div>
+          <p class="doc-note">Figures only. Two decimals on blur. The $ sign is part of the field, not the value.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Amount input · error</span>
+          <div class="ds-amount">
+            <label class="ds-field__label" for="amt-err">Amount to send</label>
+            <div class="ds-amount__field is-error"><span class="ds-amount__currency" aria-hidden="true">$</span><input class="ds-amount__value" id="amt-err" inputmode="decimal" value="5,200.00" aria-invalid="true" aria-describedby="amt-err-hint"></div>
+            <div class="ds-field__hint ds-field__hint--error" id="amt-err-hint"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-alert"/></svg>Above your daily limit of $5,000.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Password · show / hide toggle</span>
+          <div class="ds-field"><label class="ds-field__label" for="pw">New password</label>
+            <div class="ds-control"><input class="ds-input" id="pw" type="password" value="Tallo2026!" autocomplete="new-password">
+              <button class="ds-btn ds-btn--icon ds-btn--ghost ds-btn--sm ds-control__trailing" type="button" aria-label="Show password" data-toggle-password data-target="pw"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-eye"/></svg></button></div>
+          </div>
+          <ul class="ds-rules" style="margin-top:16px">
+            <li class="is-met"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg>At least 8 characters</li>
+            <li class="is-met"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg>One number or symbol</li>
+            <li><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle"/></svg>Not used on another Tallo account</li>
+          </ul>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Textarea · with counter</span>
+          <div class="ds-field"><label class="ds-field__label" for="memo">Payment note</label>
+            <div class="ds-control ds-control--textarea"><textarea class="ds-input ds-textarea" id="memo" placeholder="What is this for?">Rent for November — thank you!</textarea></div>
+            <div class="ds-field__hint"><span>Shared with the recipient</span><span style="margin-left:auto;font-variant-numeric:tabular-nums">31 / 140</span></div></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Dropdown / select</h3><p>Closed trigger and open menu. Click the first trigger to toggle it.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Closed · interactive</span>
+          <div class="ds-field"><span class="ds-field__label" id="sel-lbl">Pay from</span>
+            <button class="ds-control ds-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sel-lbl sel-val" data-select>
+              <span class="ds-select__value" id="sel-val">Tallo Checking •••• 6789</span>
+              <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-down"/></svg>
+            </button>
+            <div class="ds-menu" role="listbox" data-select-menu hidden style="margin-top:8px">
+              <button class="ds-menu__item is-selected" role="option" aria-selected="true" type="button" data-option>Tallo Checking •••• 6789 <svg class="ds-icon ds-icon--20 ds-menu__check" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg></button>
+              <button class="ds-menu__item" role="option" aria-selected="false" type="button" data-option>Tallo Savings •••• 0412</button>
+              <button class="ds-menu__item" role="option" aria-selected="false" type="button" data-option>Debit card •••• 4242</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Open · menu</span>
+          <div class="ds-field"><span class="ds-field__label">Pay from</span>
+            <div class="ds-control ds-select is-open"><span class="ds-select__value">Debit card •••• 4242</span><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-down"/></svg></div>
+            <div class="ds-menu" style="margin-top:8px">
+              <button class="ds-menu__item is-selected" type="button">Tallo Checking •••• 6789 <svg class="ds-icon ds-icon--20 ds-menu__check" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg></button>
+              <button class="ds-menu__item is-hover" type="button">Tallo Savings •••• 0412</button>
+              <button class="ds-menu__item" type="button">Debit card •••• 4242</button>
+              <div class="ds-menu__divider"></div>
+              <button class="ds-menu__item is-disabled" type="button" disabled><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-plus"/></svg>Link another account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Checkboxes · radios · switches</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Checkbox</span>
+          <div class="doc-stack">
+            <label class="ds-check"><input type="checkbox"><span class="ds-check__box"></span><span class="ds-check__text">Remember this device</span></label>
+            <label class="ds-check"><input type="checkbox" checked><span class="ds-check__box"></span><span class="ds-check__text">Save card for faster checkout<small>Stored with encryption</small></span></label>
+            <label class="ds-check is-focus"><input type="checkbox"><span class="ds-check__box"></span><span class="ds-check__text">Focused state</span></label>
+            <label class="ds-check is-error"><input type="checkbox"><span class="ds-check__box"></span><span class="ds-check__text">I agree to the terms<small style="color:var(--color-error-600)">Required to continue</small></span></label>
+            <label class="ds-check is-disabled"><input type="checkbox" disabled><span class="ds-check__box"></span><span class="ds-check__text">Unavailable right now</span></label>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Radio group</span>
+          <div class="doc-stack" role="radiogroup" aria-label="Transfer speed">
+            <label class="ds-radio"><input type="radio" name="speed" checked><span class="ds-radio__dot"></span><span class="ds-radio__text">Standard<small>Free · 1–2 business days</small></span></label>
+            <label class="ds-radio"><input type="radio" name="speed"><span class="ds-radio__dot"></span><span class="ds-radio__text">Instant<small>$1.50 fee</small></span></label>
+            <label class="ds-radio is-disabled"><input type="radio" name="speed" disabled><span class="ds-radio__dot"></span><span class="ds-radio__text">Scheduled<small>Not available today</small></span></label>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Switch</span>
+          <div class="doc-stack">
+            <label class="ds-switch"><input type="checkbox" role="switch" checked><span class="ds-switch__track"><span class="ds-switch__knob"></span></span><span class="ds-switch__text">Face ID<small>Confirm payments</small></span></label>
+            <label class="ds-switch"><input type="checkbox" role="switch"><span class="ds-switch__track"><span class="ds-switch__knob"></span></span><span class="ds-switch__text">Spending alerts<small>Off</small></span></label>
+            <label class="ds-switch is-focus"><input type="checkbox" role="switch"><span class="ds-switch__track"><span class="ds-switch__knob"></span></span><span class="ds-switch__text">Focused</span></label>
+            <label class="ds-switch is-disabled"><input type="checkbox" role="switch" disabled checked><span class="ds-switch__track"><span class="ds-switch__knob"></span></span><span class="ds-switch__text">Locked by admin</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>PIN input</h3><p>Six cells for a passcode. Filled cells show a dot, never the digit. Type in the first demo.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Interactive · type digits</span>
+          <div class="ds-pin" id="pin-demo" data-pin tabindex="-1" style="cursor:text">
+            <div class="ds-pin__cell is-active" aria-hidden="true"></div><div class="ds-pin__cell" aria-hidden="true"></div><div class="ds-pin__cell" aria-hidden="true"></div><div class="ds-pin__cell" aria-hidden="true"></div><div class="ds-pin__cell" aria-hidden="true"></div><div class="ds-pin__cell" aria-hidden="true"></div>
+          </div>
+          <input class="ds-visually-hidden" id="pin-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Enter your 6-digit PIN">
+          <p class="doc-note">Tap the cells to focus the hidden input. Numeric keypad on devices.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">States</span>
+          <div class="doc-stack">
+            <div class="ds-pin"><span class="ds-pin__cell is-filled"></span><span class="ds-pin__cell is-filled"></span><span class="ds-pin__cell is-filled"></span><span class="ds-pin__cell is-filled"></span><span class="ds-pin__cell is-active"></span><span class="ds-pin__cell"></span></div>
+            <div class="ds-pin"><span class="ds-pin__cell is-filled is-error"></span><span class="ds-pin__cell is-filled is-error"></span><span class="ds-pin__cell is-filled is-error"></span><span class="ds-pin__cell is-filled is-error"></span><span class="ds-pin__cell is-filled is-error"></span><span class="ds-pin__cell is-filled is-error"></span></div>
+            <div class="ds-pin"><span class="ds-pin__cell is-filled is-success"></span><span class="ds-pin__cell is-filled is-success"></span><span class="ds-pin__cell is-filled is-success"></span><span class="ds-pin__cell is-filled is-success"></span><span class="ds-pin__cell is-filled is-success"></span><span class="ds-pin__cell is-filled is-success"></span></div>
+            <div class="ds-pin"><span class="ds-pin__cell is-disabled"></span><span class="ds-pin__cell is-disabled"></span><span class="ds-pin__cell is-disabled"></span><span class="ds-pin__cell is-disabled"></span><span class="ds-pin__cell is-disabled"></span><span class="ds-pin__cell is-disabled"></span></div>
+            <div class="ds-field__hint ds-field__hint--error"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-alert"/></svg>Incorrect PIN. 2 attempts left.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 ========================================================= -->
+    <section class="doc-section" id="s-11">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">11 · Components</span>
+        <h2>Cards &amp; containers</h2>
+        <p class="doc-section__lede">Cards are white with a hairline border by default. Elevation, outline and highlight are variants of the same shell. Major financial cards use a 24 px radius. Standard cards use 16 px.</p>
+      </div>
+
+      <div class="doc-sub"><h3>Standard · elevated · outlined · highlighted</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec canvas-box"><span class="doc-spec__label" style="margin-bottom:12px">Standard · border, no shadow</span>
+          <div class="ds-card"><div class="ds-card__header"><h4 class="ds-card__title">Savings goal</h4><span class="ds-badge ds-badge--category-pink">Trip to Lisbon</span></div><p class="ds-card__description">$1,200.00 of $2,000.00 saved. Auto-save of $50.00 every Friday.</p></div>
+        </div>
+        <div class="doc-spec canvas-box"><span class="doc-spec__label" style="margin-bottom:12px">Elevated · soft shadow</span>
+          <div class="ds-card ds-card--elevated"><div class="ds-card__header"><h4 class="ds-card__title">Upcoming bill</h4><span class="ds-badge ds-badge--pending">Due in 3 days</span></div><p class="ds-card__description">Electricity · $84.20 from Tallo Checking</p></div>
+        </div>
+        <div class="doc-spec canvas-box"><span class="doc-spec__label" style="margin-bottom:12px">Outlined · transparent, strong border</span>
+          <div class="ds-card ds-card--outlined"><div class="ds-card__header"><h4 class="ds-card__title">Add a card</h4><svg class="ds-icon ds-icon--20" style="color:var(--color-neutral-500)" aria-hidden="true"><use href="icons/sprite.svg#i-plus"/></svg></div><p class="ds-card__description">Link a debit or credit card to fund your wallet.</p></div>
+        </div>
+        <div class="doc-spec canvas-box"><span class="doc-spec__label" style="margin-bottom:12px">Highlighted · soft brand tint</span>
+          <div class="ds-card ds-card--highlight"><div class="ds-card__header"><h4 class="ds-card__title">Cashback boost</h4><span class="ds-badge ds-badge--solid">New</span></div><p class="ds-card__description">Earn 3% back on dining this month, up to $30.00.</p></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Interactive · states &amp; selection</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec"><span class="doc-spec__label">Default</span><div class="ds-card ds-card--interactive"><div class="ds-card__header"><h4 class="ds-card__title">Statements</h4><svg class="ds-icon ds-icon--20" style="color:var(--color-neutral-500)" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-right"/></svg></div><p class="ds-card__description">Download monthly PDFs</p></div></div>
+        <div class="doc-spec"><span class="doc-spec__label">Hover · pressed · focus</span>
+          <div class="doc-stack">
+            <div class="ds-card ds-card--interactive is-hover"><p class="ds-card__description" style="color:var(--color-text-primary)">Hover · border neutral-300 + shadow xs</p></div>
+            <div class="ds-card ds-card--interactive is-pressed"><p class="ds-card__description" style="color:var(--color-text-primary)">Pressed · surface muted</p></div>
+            <div class="ds-card ds-card--interactive is-focus"><p class="ds-card__description" style="color:var(--color-text-primary)">Focus · shadow-focus ring</p></div>
+          </div>
+        </div>
+        <div class="doc-spec"><span class="doc-spec__label">Selected</span><div class="ds-card is-selected"><div class="ds-card__header"><h4 class="ds-card__title">Monthly plan</h4><span class="ds-radio is-selected"><span class="ds-radio__dot"></span></span></div><p class="ds-card__description">$9.99 / month · cancel anytime</p></div></div>
+      </div>
+
+      <div class="doc-sub"><h3>Financial summary card</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="ds-card ds-card--financial ds-card--elevated">
+          <div class="ds-summary">
+            <div class="ds-summary__row">
+              <div>
+                <div class="ds-balance__label">Total balance</div>
+                <div class="ds-balance__value ds-balance__value--lg" style="margin-top:4px"><span class="ds-money">$24,850<span class="ds-money__cents">.00</span></span></div>
+              </div>
+              <span class="ds-badge ds-badge--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg>+$458.90</span>
+            </div>
+            <div class="ds-summary__split">
+              <div><div class="ds-metric__label">Money in · 30 days</div><div class="ds-money ds-money--positive" style="font-size:18px;font-weight:600;margin-top:4px">+$3,120.00</div></div>
+              <div><div class="ds-metric__label">Money out · 30 days</div><div class="ds-money ds-money--negative" style="font-size:18px;font-weight:600;margin-top:4px">−$2,661.10</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-spec canvas-box"><span class="doc-spec__label" style="margin-bottom:12px">Summary card · on canvas</span>
+          <p class="doc-note" style="margin:0">Use one financial summary per group. Place the figure first, then the delta, then supporting splits. Don't add more than three split figures.</p>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Payment method cards</h3><p>Used in pickers. Click to select one; the selected state carries a 2 px pink border and a filled indicator.</p></div>
+      <div class="doc-grid doc-grid--3" data-payment-group>
+        <button class="ds-payment is-selected" type="button" aria-pressed="true">
+          <span class="ds-icon-tile ds-icon-tile--pink"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-landmark"/></svg></span>
+          <span class="ds-payment__body"><span class="ds-payment__name">Tallo Checking</span><span class="ds-payment__meta">•••• 6789 · Available $24,850.00</span></span>
+          <span class="ds-radio is-selected" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+        </button>
+        <button class="ds-payment" type="button" aria-pressed="false">
+          <span class="ds-icon-tile"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-credit-card"/></svg></span>
+          <span class="ds-payment__body"><span class="ds-payment__name">Debit card</span><span class="ds-payment__meta">•••• 4242 · Expires 12/29</span></span>
+          <span class="ds-radio" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+        </button>
+        <button class="ds-payment is-disabled" type="button" disabled>
+          <span class="ds-icon-tile"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-banknote"/></svg></span>
+          <span class="ds-payment__body"><span class="ds-payment__name">Cash top-up</span><span class="ds-payment__meta">Not available for this amount</span></span>
+          <span class="ds-radio is-disabled" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+        </button>
+      </div>
+
+      <div class="doc-sub"><h3>Digital bank cards</h3><p>ISO ID-1 proportions (1.586:1). Three finishes. Text on the coloured finishes is always white.</p></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="ds-bankcard">
+          <div class="ds-bankcard__top"><span class="ds-bankcard__brand">Tallo</span><span class="ds-bankcard__chip" aria-hidden="true"></span></div>
+          <div class="ds-bankcard__number">•••• •••• •••• 4242</div>
+          <div class="ds-bankcard__bottom">
+            <div><span class="ds-bankcard__label">Card holder</span><span class="ds-bankcard__value">Jordan Lee</span></div>
+            <div style="text-align:right"><span class="ds-bankcard__label">Expires</span><span class="ds-bankcard__value">12/29</span></div>
+          </div>
+        </div>
+        <div class="ds-bankcard ds-bankcard--dark">
+          <div class="ds-bankcard__top"><span class="ds-bankcard__brand">Tallo Black</span><span class="ds-bankcard__chip" aria-hidden="true"></span></div>
+          <div class="ds-bankcard__number">•••• •••• •••• 0412</div>
+          <div class="ds-bankcard__bottom">
+            <div><span class="ds-bankcard__label">Card holder</span><span class="ds-bankcard__value">Jordan Lee</span></div>
+            <div style="text-align:right"><span class="ds-bankcard__label">Expires</span><span class="ds-bankcard__value">09/28</span></div>
+          </div>
+        </div>
+        <div class="ds-bankcard ds-bankcard--light">
+          <div class="ds-bankcard__top"><span class="ds-bankcard__brand" style="color:var(--color-pink-700)">Tallo</span><span class="ds-bankcard__chip" aria-hidden="true"></span></div>
+          <div class="ds-bankcard__number">•••• •••• •••• 1190</div>
+          <div class="ds-bankcard__bottom">
+            <div><span class="ds-bankcard__label">Card holder</span><span class="ds-bankcard__value">Jordan Lee</span></div>
+            <div style="text-align:right"><span class="ds-bankcard__label">Expires</span><span class="ds-bankcard__value">03/30</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="doc-note">Finishes: <strong>Brand</strong> (gradient-card, default) · <strong>Black</strong> (dark, with brand edge line, for premium tiers) · <strong>Light</strong> (white with border, for dense lists and print). Sizes: 340 px maximum, scaling down with the container.</p>
+    </section>
+
+    <!-- 12 ========================================================= -->
+    <section class="doc-section" id="s-12">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">12 · Components</span>
+        <h2>Wallet &amp; financial components</h2>
+        <p class="doc-section__lede">Money is shown the same way everywhere. Whole dollars are the largest part of the figure, cents are smaller and secondary, the sign is always explicit, and currency is USD ($).</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Balance display</span>
+          <div class="ds-balance">
+            <div class="ds-balance__label">Total balance
+              <button class="ds-btn ds-btn--icon ds-btn--ghost ds-btn--sm" type="button" aria-label="Hide balance" style="margin-left:-4px"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-eye"/></svg></button>
+            </div>
+            <div class="ds-balance__value"><span class="ds-money">$24,850<span class="ds-money__cents">.00</span></span></div>
+            <div><span class="ds-badge ds-badge--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg>+$458.90 this week</span></div>
+          </div>
+          <p class="doc-note">Hidden state replaces figures with <span class="ds-money" style="color:var(--color-text-secondary)">••••••</span>, with no width leak.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Currency value formats</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Format</th><th>Example</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>Balance</td><td><span class="ds-money" style="font-weight:700">$24,850.00</span></td><td>Always two decimals, grouped thousands</td></tr>
+              <tr><td>Amount</td><td><span class="ds-money">$250.00</span></td><td>Neutral, no sign</td></tr>
+              <tr><td>Incoming</td><td><span class="ds-money ds-money--positive">+$458.90</span></td><td>Plus sign, green text, with arrow icon</td></tr>
+              <tr><td>Outgoing</td><td><span class="ds-money ds-money--negative">−$7.99</span></td><td>True minus (U+2212), dark text, with arrow icon</td></tr>
+              <tr><td>Zero</td><td><span class="ds-money">$0.00</span></td><td>Explicit zero, never a dash</td></tr>
+              <tr><td>Fee / secondary</td><td><span class="ds-money ds-money--muted">Fee $1.50</span></td><td>Muted; reads after the primary figure</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-note">All currency is USD ($). Do not mix symbols, and do not drop cents on balances or transaction amounts.</p>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Figure hierarchy</h3></div>
+      <div class="doc-spec">
+        <div class="doc-stack" style="gap:20px">
+          <div class="ds-money" style="font-size:40px;line-height:48px;font-weight:700;letter-spacing:-0.03em">$24,850<span class="ds-money__cents">.00</span> <span style="font-size:13px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0;vertical-align:middle">Hero · balance</span></div>
+          <div class="ds-money" style="font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.02em">$1,206<span class="ds-money__cents">.40</span> <span style="font-size:13px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0;vertical-align:middle">Card balance / metric</span></div>
+          <div class="ds-money" style="font-size:16px;line-height:24px;font-weight:600">$12,480<span class="ds-money__cents">.55</span> <span style="font-size:13px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0;vertical-align:middle">List total · amount-md</span></div>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Card balance</span>
+          <div class="ds-card ds-card--financial">
+            <div class="ds-card__header" style="margin-bottom:8px"><span class="ds-overline-label ds-type-overline" style="color:var(--color-text-secondary)">Debit · •••• 4242</span><span class="ds-badge ds-badge--category">Monthly limit</span></div>
+            <div class="ds-money" style="font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.02em">$1,206<span class="ds-money__cents">.40</span></div>
+            <div class="ds-money-row ds-money--muted" style="font-size:14px;font-weight:500;margin-top:4px">of $2,500.00 used</div>
+            <div class="ds-progress" style="margin-top:16px;--value:48%" role="progressbar" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly limit used"><div class="ds-progress__bar" style="--value:48%"></div></div>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Card number display</span>
+          <div class="doc-stack">
+            <div class="ds-card-number"><span class="ds-card-number__group">4242</span><span class="ds-card-number__group">4242</span><span class="ds-card-number__group">4242</span><span class="ds-card-number__group">4242</span>
+              <button class="ds-btn ds-btn--icon ds-btn--ghost ds-btn--sm ds-card-number__copy" type="button" aria-label="Copy card number"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-copy"/></svg></button></div>
+            <div class="ds-card-number ds-card-number--masked"><span class="ds-card-number__group ds-card-number__group--masked">••••</span><span class="ds-card-number__group ds-card-number__group--masked">••••</span><span class="ds-card-number__group ds-card-number__group--masked">••••</span><span class="ds-card-number__group">4242</span></div>
+            <div class="ds-card-number" style="font-size:14px;color:var(--color-text-secondary);font-weight:500"><span>Expires 12/29</span><span style="margin-left:auto">CVC •••</span></div>
+          </div>
+          <p class="doc-note">Groups of four, tabular figures. Masking shows the last four only, in secondary colour.</p>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Payment method indicators</span>
+          <div class="doc-stack">
+            <div class="doc-row"><span class="ds-badge ds-badge--category"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-landmark"/></svg>Bank •••• 6789</span><span class="ds-badge ds-badge--category-pink"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-credit-card"/></svg>Debit •••• 4242</span><span class="ds-badge ds-badge--neutral"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg>Tallo balance</span></div>
+            <div class="doc-row"><span class="ds-badge ds-badge--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg>Default</span><span class="ds-badge ds-badge--info">Verified</span></div>
+            <div class="ds-status"><span class="ds-status__dot"></span>Linked and active</div>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Account details</span>
+          <div class="ds-account">
+            <div class="ds-account__row"><span class="ds-account__label">Account name</span><span class="ds-account__value">Tallo Checking</span></div>
+            <div class="ds-account__row"><span class="ds-account__label">Account number</span><span class="ds-account__value">•••• 6789 <button class="ds-btn ds-btn--icon ds-btn--ghost ds-btn--sm" type="button" aria-label="Copy account number"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-copy"/></svg></button></span></div>
+            <div class="ds-account__row"><span class="ds-account__label">Routing number</span><span class="ds-account__value">021 000 021</span></div>
+            <div class="ds-account__row"><span class="ds-account__label">Available balance</span><span class="ds-money" style="font-size:16px;font-weight:600">$24,850.00</span></div>
+            <div class="ds-account__row"><span class="ds-account__label">Status</span><span class="ds-badge ds-badge--success">Verified</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Financial metrics</h3><p>Colour describes whether a change is good or bad, not whether a number went up or down. A neutral change uses the secondary colour.</p></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="ds-metric"><span class="ds-metric__label"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg>Money in</span><span class="ds-metric__value ds-money">$3,120.00</span><span class="ds-metric__change ds-metric__change--up"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg>+12.4% vs last month</span></div>
+        <div class="ds-metric"><span class="ds-metric__label"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg>Money out</span><span class="ds-metric__value ds-money">$1,206.40</span><span class="ds-metric__change ds-metric__change--flat"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg>−4.1% vs last month</span></div>
+        <div class="ds-metric"><span class="ds-metric__label"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-piggy-bank"/></svg>Saved</span><span class="ds-metric__value ds-money">$860.00</span><span class="ds-metric__change ds-metric__change--down"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg>−$140.00 behind goal</span></div>
+      </div>
+    </section>
+
+    <!-- 13 ========================================================= -->
+    <section class="doc-section" id="s-13">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">13 · Components</span>
+        <h2>Transaction components</h2>
+        <p class="doc-section__lede">A transaction row reads left to right: who or what, then how much, then what state it is in. Direction is always shown three ways: an arrow in the avatar, a sign on the amount, and colour. Colour is never the only signal.</p>
+      </div>
+
+      <div class="doc-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items:start">
+        <div class="doc-frame" style="max-width:100%">
+          <span class="doc-frame__label">Transaction list · anatomy in context</span>
+          <div class="ds-txn-group">
+            <div class="ds-txn-group__label">Today</div>
+            <div class="ds-txn ds-txn--action">
+              <div class="ds-txn__avatar-wrap ds-txn__avatar-wrap--in"><span class="ds-icon-tile ds-txn__avatar ds-icon-tile--success"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg></span></div>
+              <div class="ds-txn__body"><span class="ds-txn__title">Tallo Payroll</span><span class="ds-txn__meta">Income · Today, 9:41 AM</span></div>
+              <div class="ds-txn__side"><span class="ds-txn__amount ds-txn__amount--in">+$458.90</span><span class="ds-badge ds-badge--success ds-badge--sm"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg>Completed</span></div>
+            </div>
+            <div class="ds-txn">
+              <div class="ds-txn__avatar-wrap"><span class="ds-icon-tile ds-txn__avatar"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-tv"/></svg></span></div>
+              <div class="ds-txn__body"><span class="ds-txn__title">Spotify Premium</span><span class="ds-txn__meta">Subscriptions · Today, 8:12 AM</span></div>
+              <div class="ds-txn__side"><span class="ds-txn__amount ds-txn__amount--out">−$7.99</span></div>
+            </div>
+          </div>
+          <div class="ds-txn-group">
+            <div class="ds-txn-group__label">Yesterday</div>
+            <div class="ds-txn ds-txn--pending">
+              <div class="ds-txn__avatar-wrap"><span class="ds-icon-tile ds-txn__avatar ds-icon-tile--pink"><span style="font-size:13px;font-weight:600">MC</span></span></div>
+              <div class="ds-txn__body"><span class="ds-txn__title">Maya Chen</span><span class="ds-txn__meta">Transfer · Yesterday, 6:12 PM</span></div>
+              <div class="ds-txn__side"><span class="ds-txn__amount ds-txn__amount--out">−$250.00</span><span class="ds-badge ds-badge--pending ds-badge--sm"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-clock"/></svg>Pending</span></div>
+            </div>
+            <div class="ds-txn ds-txn--action ds-txn--chev">
+              <div class="ds-txn__avatar-wrap"><span class="ds-icon-tile ds-txn__avatar"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-utensils"/></svg></span></div>
+              <div class="ds-txn__body"><span class="ds-txn__title">Blue Bottle Coffee</span><span class="ds-txn__meta">Dining · Yesterday, 8:30 AM</span></div>
+              <div class="ds-txn__side"><span class="ds-txn__amount ds-txn__amount--out">−$6.50</span></div>
+              <svg class="ds-icon ds-icon--16 ds-txn__chevron" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-right"/></svg>
+            </div>
+            <div class="ds-txn">
+              <div class="ds-txn__avatar-wrap"><span class="ds-icon-tile ds-txn__avatar ds-icon-tile--error"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg></span></div>
+              <div class="ds-txn__body"><span class="ds-txn__title">Card top-up</span><span class="ds-txn__meta">Could not be completed · Nov 28</span></div>
+              <div class="ds-txn__side"><span class="ds-txn__amount ds-txn__amount--failed">$120.00</span><span class="ds-badge ds-badge--failed ds-badge--sm"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg>Failed</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-stack">
+          <div class="doc-spec">
+            <span class="doc-spec__label">Anatomy</span>
+            <ol class="doc-list" style="list-style: none; padding-left:0">
+              <li><strong>1 · Avatar</strong> 40 px. Icon tile (category), initials (person), or merchant mark. Optional 18 px direction badge.</li>
+              <li><strong>2 · Title</strong> Merchant or recipient, heading-small, one line, truncates.</li>
+              <li><strong>3 · Category &amp; time</strong> Body-sm secondary: category · date and time.</li>
+              <li><strong>4 · Amount</strong> amount-md, tabular, with explicit sign.</li>
+              <li><strong>5 · Status</strong> Optional small badge under amount (Completed, Pending, Failed).</li>
+              <li><strong>6 · Trailing indicator</strong> Chevron when the row opens details.</li>
+            </ol>
+          </div>
+          <div class="doc-spec">
+            <span class="doc-spec__label">Direction &amp; status rules</span>
+            <table class="doc-table doc-table--compact">
+              <thead><tr><th>Type</th><th>Amount</th><th>Avatar</th></tr></thead>
+              <tbody>
+                <tr><td>Incoming</td><td><span class="ds-money ds-money--positive">+$458.90</span></td><td>Green tile, arrow down-left</td></tr>
+                <tr><td>Outgoing</td><td><span class="ds-money ds-money--negative">−$7.99</span></td><td>Neutral tile, category icon</td></tr>
+                <tr><td>Pending</td><td><span class="ds-money ds-money--muted">−$250.00</span></td><td>Amount in secondary, warning badge</td></tr>
+                <tr><td>Failed</td><td><span class="ds-money ds-money--muted" style="text-decoration:line-through">$120.00</span></td><td>Error tile, error badge, strikethrough</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Avatar variants</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec"><span class="doc-spec__label">Icon tile · category</span>
+          <div class="doc-row">
+            <span class="ds-icon-tile ds-txn__avatar"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-shopping-bag"/></svg></span>
+            <span class="ds-icon-tile ds-txn__avatar ds-icon-tile--orange"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-car"/></svg></span>
+            <span class="ds-icon-tile ds-txn__avatar ds-icon-tile--info"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-zap"/></svg></span>
+          </div></div>
+        <div class="doc-spec"><span class="doc-spec__label">Initials · person</span>
+          <div class="doc-row">
+            <span class="ds-icon-tile ds-txn__avatar ds-icon-tile--circle ds-icon-tile--pink" style="font-size:13px;font-weight:600">MC</span>
+            <span class="ds-icon-tile ds-txn__avatar ds-icon-tile--circle" style="font-size:13px;font-weight:600;background:var(--color-neutral-200)">TO</span>
+          </div></div>
+        <div class="doc-spec"><span class="doc-spec__label">With direction badge</span>
+          <div class="doc-row">
+            <span class="ds-txn__avatar-wrap ds-txn__avatar-wrap--in"><span class="ds-icon-tile ds-txn__avatar ds-icon-tile--circle ds-icon-tile--success"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-landmark"/></svg></span><span class="ds-txn__avatar-badge"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-down-left"/></svg></span></span>
+            <span class="ds-txn__avatar-wrap"><span class="ds-icon-tile ds-txn__avatar ds-icon-tile--circle"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-send"/></svg></span><span class="ds-txn__avatar-badge"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up-right"/></svg></span></span>
+          </div></div>
+      </div>
+    </section>
+
+    <!-- 14 ========================================================= -->
+    <section class="doc-section" id="s-14">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">14 · Components</span>
+        <h2>Badges &amp; status indicators</h2>
+        <p class="doc-section__lede">Badges are compact pills: 24 px tall, 12 px label, and a tint background with a text-safe foreground. Every status badge carries a word and, where helpful, an icon.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Status badges · default (24 px)</span>
+          <div class="doc-row">
+            <span class="ds-badge ds-badge--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg>Success</span>
+            <span class="ds-badge ds-badge--pending"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-clock"/></svg>Pending</span>
+            <span class="ds-badge ds-badge--failed"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg>Failed</span>
+            <span class="ds-badge ds-badge--info"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-info"/></svg>Informational</span>
+          </div>
+          <span class="doc-spec__label" style="margin:24px 0 12px">Compact (20 px)</span>
+          <div class="doc-row">
+            <span class="ds-badge ds-badge--success ds-badge--sm">Completed</span>
+            <span class="ds-badge ds-badge--pending ds-badge--sm">Pending</span>
+            <span class="ds-badge ds-badge--failed ds-badge--sm">Failed</span>
+            <span class="ds-badge ds-badge--info ds-badge--sm">Verifying</span>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Category badges</span>
+          <div class="doc-row">
+            <span class="ds-badge ds-badge--category"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-utensils"/></svg>Dining</span>
+            <span class="ds-badge ds-badge--category"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-shopping-bag"/></svg>Shopping</span>
+            <span class="ds-badge ds-badge--category-pink"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-repeat"/></svg>Subscriptions</span>
+            <span class="ds-badge ds-badge--neutral">Draft</span>
+            <span class="ds-badge ds-badge--solid">New</span>
+          </div>
+          <span class="doc-spec__label" style="margin:24px 0 12px">Status dots (text status)</span>
+          <div class="doc-row" style="gap:20px">
+            <span class="ds-status"><span class="ds-status__dot"></span>Active</span>
+            <span class="ds-status"><span class="ds-status__dot ds-status__dot--pending"></span>Pending review</span>
+            <span class="ds-status"><span class="ds-status__dot ds-status__dot--failed"></span>Declined</span>
+            <span class="ds-status"><span class="ds-status__dot ds-status__dot--neutral"></span>Frozen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Notification badges</span>
+          <div class="doc-row" style="gap:32px">
+            <div class="doc-cell"><span class="doc-cell__label">Count</span>
+              <div class="doc-row" style="gap:8px"><span class="ds-count">3</span><span class="ds-count">12</span><span class="ds-count">99+</span></div></div>
+            <div class="doc-cell"><span class="doc-cell__label">Dot on icon button</span>
+              <span class="ds-dot-indicator"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Notifications, unread"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-bell"/></svg></button></span></div>
+            <div class="doc-cell"><span class="doc-cell__label">Count on icon button</span>
+              <span class="ds-dot-indicator ds-dot-indicator--count"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Notifications, 3 unread"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-bell"/></svg></button><span class="ds-count">3</span></span></div>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Usage rules</span>
+          <ul class="doc-list">
+            <li>One status per item. Use the status badge in transaction rows and the status dot in lists of accounts.</li>
+            <li>Keep labels to one or two words, in sentence case or capitalised as shown.</li>
+            <li>Counts above 99 show "99+". Counts are tabular and never exceed the badge's width.</li>
+            <li>Pending uses amber, which is warning colour, not error. Failed uses red and a circled cross.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 ========================================================= -->
+    <section class="doc-section" id="s-15">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">15 · Components</span>
+        <h2>Navigation</h2>
+        <p class="doc-section__lede">Navigation is quiet until you need it. Active items are pink, inactive items are neutral grey. The bottom bar is the primary navigation on mobile, and top bars carry the page title and back action.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-frame" style="max-width:100%">
+          <span class="doc-frame__label">Bottom tab bar · 5 items · Wallet active</span>
+          <nav class="ds-tabbar" aria-label="Main" data-tabbar style="margin:0 -16px -16px;height:auto;padding-bottom:16px;border-radius:0 0 24px 24px">
+            <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-house"/></svg></span>Home</button>
+            <button class="ds-tabbar__item is-active" type="button" aria-current="page"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</button>
+            <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-left-right"/></svg></span>Transfer</button>
+            <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-receipt"/></svg></span>Activity<span class="ds-count ds-tabbar__badge">2</span></button>
+            <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-user-round"/></svg></span>Profile</button>
+          </nav>
+          <p class="doc-note" style="margin-top:20px">Click items to switch the active state. Tab bar: 64 px + safe area; icon pill 56 × 32.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Tab item states</span>
+          <div class="doc-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px">
+            <div class="doc-cell" style="align-items:center"><span class="doc-cell__label">Default</span><div class="ds-tabbar__item" style="min-height:64px;width:100%"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</div></div>
+            <div class="doc-cell" style="align-items:center"><span class="doc-cell__label">Hover</span><div class="ds-tabbar__item is-hover" style="min-height:64px;width:100%"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</div></div>
+            <div class="doc-cell" style="align-items:center"><span class="doc-cell__label">Pressed</span><div class="ds-tabbar__item is-pressed" style="min-height:64px;width:100%"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</div></div>
+            <div class="doc-cell" style="align-items:center"><span class="doc-cell__label">Focus</span><div class="ds-tabbar__item is-focus" style="min-height:64px;width:100%"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</div></div>
+            <div class="doc-cell" style="align-items:center;grid-column:1 / -1"><span class="doc-cell__label">Active (selected)</span><div class="ds-tabbar__item is-active" style="min-height:64px;width:100%"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Floating tab bar</h3><p>Optional variant for content-heavy areas. Uses the 24 px radius and the md shadow.</p></div>
+      <div class="doc-spec canvas-box" style="padding:24px">
+        <nav class="ds-tabbar ds-tabbar--floating" aria-label="Floating main" data-tabbar style="max-width:430px;margin:0 auto">
+          <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-house"/></svg></span>Home</button>
+          <button class="ds-tabbar__item is-active" type="button" aria-current="page"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-wallet"/></svg></span>Wallet</button>
+          <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-left-right"/></svg></span>Transfer</button>
+          <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-receipt"/></svg></span>Activity</button>
+          <button class="ds-tabbar__item" type="button"><span class="ds-tabbar__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-user-round"/></svg></span>Profile</button>
+        </nav>
+      </div>
+
+      <div class="doc-sub"><h3>Top navigation bars &amp; back buttons</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec" style="padding:12px"><span class="doc-spec__label" style="margin:8px 12px 4px">Standard · back · title · action</span>
+          <header class="ds-topbar">
+            <div class="ds-topbar__start"><button class="ds-btn ds-btn--icon ds-btn--ghost ds-back" type="button" aria-label="Back"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-left"/></svg></button></div>
+            <h3 class="ds-topbar__title">Send money</h3>
+            <div class="ds-topbar__end"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Help"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-circle-help"/></svg></button></div>
+          </header>
+        </div>
+        <div class="doc-spec" style="padding:12px"><span class="doc-spec__label" style="margin:8px 12px 4px">Close · left-aligned title</span>
+          <header class="ds-topbar ds-topbar--left">
+            <div class="ds-topbar__start"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Close"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-x"/></svg></button></div>
+            <h3 class="ds-topbar__title">Add a card</h3>
+            <div class="ds-topbar__end"></div>
+          </header>
+        </div>
+        <div class="doc-spec" style="padding:12px"><span class="doc-spec__label" style="margin:8px 12px 4px">Large title · tab root</span>
+          <header class="ds-topbar ds-topbar--large">
+            <div class="ds-topbar__row"><div class="ds-topbar__start"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Search"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg></button></div><div class="ds-topbar__end"><button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Filter"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-filter"/></svg></button></div></div>
+            <h3 class="ds-topbar__title">Activity</h3>
+          </header>
+        </div>
+      </div>
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Back buttons</span>
+          <div class="doc-row">
+            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-left"/></svg><span class="ds-btn__label">Back</span></button>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="Back"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-left"/></svg></button>
+            <button class="ds-btn ds-btn--icon" type="button" aria-label="Back"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-chevron-left"/></svg></button>
+          </div>
+          <p class="doc-note">Use the chevron on iOS-style screens and the arrow on Android-style screens. Labels are optional; when used, they show the previous page's title.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Tabs · underline</span>
+          <div class="ds-tabs" role="tablist" data-tabs>
+            <button class="ds-tabs__tab is-active" role="tab" aria-selected="true" type="button">All</button>
+            <button class="ds-tabs__tab" role="tab" aria-selected="false" type="button">Incoming</button>
+            <button class="ds-tabs__tab" role="tab" aria-selected="false" type="button">Outgoing</button>
+            <button class="ds-tabs__tab" role="tab" aria-selected="false" type="button" disabled>Scheduled</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:16px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Segmented control · interactive</span>
+          <div class="ds-segmented" role="radiogroup" aria-label="Period" data-segmented>
+            <button class="ds-segment is-active" type="button" role="radio" aria-checked="true">Week</button>
+            <button class="ds-segment" type="button" role="radio" aria-checked="false">Month</button>
+            <button class="ds-segment" type="button" role="radio" aria-checked="false">Year</button>
+          </div>
+          <div class="ds-segmented ds-segmented--sm" role="radiogroup" aria-label="Currency view" data-segmented style="margin-top:16px">
+            <button class="ds-segment" type="button" role="radio" aria-checked="false">Summary</button>
+            <button class="ds-segment is-active" type="button" role="radio" aria-checked="true">Details</button>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Segment states</span>
+          <div class="ds-segmented" style="grid-template-columns:repeat(5,minmax(0,1fr));font-size:13px">
+            <button class="ds-segment is-active" type="button" style="font-size:13px">Default</button>
+            <button class="ds-segment is-hover" type="button" style="font-size:13px">Hover</button>
+            <button class="ds-segment is-pressed" type="button" style="font-size:13px">Pressed</button>
+            <button class="ds-segment is-focus" type="button" style="font-size:13px">Focus</button>
+            <button class="ds-segment" type="button" disabled style="font-size:13px">Disabled</button>
+          </div>
+          <p class="doc-note">The active segment is white with a pink label; inactive segments are secondary grey on the track.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 ========================================================= -->
+    <section class="doc-section" id="s-16">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">16 · Components</span>
+        <h2>Modals &amp; overlays</h2>
+        <p class="doc-section__lede">Overlays sit on a 48% ink scrim. Sheets rise from the bottom and are the default. Dialogs are centred and reserved for decisions that need a deliberate choice. Every overlay closes with the same three routes: a close control, the scrim (except for destructive confirmations), and the system back gesture.</p>
+      </div>
+
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-frame" style="max-width:100%;padding:0;overflow:hidden">
+          <div class="ds-scrim" style="height:440px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:0">
+            <div class="ds-sheet" style="border-radius:24px 24px 0 0">
+              <div class="ds-sheet__grabber" aria-hidden="true"></div>
+              <div class="ds-sheet__header">
+                <h3 class="ds-sheet__title">Confirm transfer</h3>
+                <p class="ds-sheet__body">Check the details. Transfers to new recipients can't be cancelled once sent.</p>
+              </div>
+              <div class="ds-account" style="border-top:0">
+                <div class="ds-account__row"><span class="ds-account__label">To</span><span class="ds-account__value">Maya Chen</span></div>
+                <div class="ds-account__row"><span class="ds-account__label">Amount</span><span class="ds-money" style="font-size:16px;font-weight:600">$250.00</span></div>
+                <div class="ds-account__row"><span class="ds-account__label">Fee</span><span class="ds-money ds-money--muted" style="font-size:14px">$0.00</span></div>
+              </div>
+              <div class="ds-sheet__actions">
+                <button class="ds-btn ds-btn--gradient ds-btn--cta ds-btn--block" type="button"><span class="ds-btn__label">Send $250.00</span></button>
+                <button class="ds-btn ds-btn--ghost ds-btn--block" type="button"><span class="ds-btn__label">Cancel</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-stack">
+          <div class="doc-spec">
+            <span class="doc-spec__label">Bottom sheet · anatomy</span>
+            <ul class="doc-list">
+              <li><strong>Surface</strong> white, radius 24 on top corners, shadow lg.</li>
+              <li><strong>Grabber</strong> 36 × 4, neutral-300, centred 12 px from top.</li>
+              <li><strong>Padding</strong> 20 horizontal, 24 bottom plus safe area.</li>
+              <li><strong>Title</strong> heading-section; <strong>body</strong> body secondary.</li>
+              <li><strong>Actions</strong> stacked, primary first, 12 px apart, full width.</li>
+            </ul>
+          </div>
+          <div class="doc-spec">
+            <span class="doc-spec__label">Dismiss behaviour</span>
+            <table class="doc-table doc-table--compact">
+              <thead><tr><th>Overlay</th><th>Close control</th><th>Scrim tap</th><th>Back gesture</th></tr></thead>
+              <tbody>
+                <tr><td>Bottom sheet</td><td>Grabber drag, Cancel</td><td>Closes</td><td>Closes</td></tr>
+                <tr><td>Modal dialog</td><td>× (top right)</td><td>Closes</td><td>Closes</td></tr>
+                <tr><td>Confirmation</td><td>Explicit choice only</td><td>Ignored</td><td>Treated as Cancel</td></tr>
+                <tr><td>Toast</td><td>× or auto after 6 s</td><td>n/a</td><td>n/a</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Modal dialogs</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec" style="padding:0;overflow:hidden">
+          <div class="ds-scrim" style="padding:32px 24px;display:flex;justify-content:center;border-radius:0">
+            <div class="ds-modal" role="dialog" aria-labelledby="m1-title">
+              <button class="ds-btn ds-btn--icon ds-btn--ghost ds-btn--sm ds-modal__close" type="button" aria-label="Close"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-x"/></svg></button>
+              <h3 class="ds-modal__title" id="m1-title">Add a debit card</h3>
+              <p class="ds-modal__body">Your card details are encrypted and stored securely. We never display the full number after saving.</p>
+              <div class="ds-modal__actions">
+                <button class="ds-btn ds-btn--secondary" type="button"><span class="ds-btn__label">Cancel</span></button>
+                <button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__label">Add card</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-spec" style="padding:0;overflow:hidden">
+          <div class="ds-scrim" style="padding:32px 24px;display:flex;justify-content:center;border-radius:0">
+            <div class="ds-modal ds-modal--confirm" role="alertdialog" aria-labelledby="m2-title" aria-describedby="m2-body">
+              <span class="ds-modal__icon ds-icon-tile--warning ds-icon-tile" style="background:var(--color-warning-50);color:var(--color-warning-600)"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-triangle-alert"/></svg></span>
+              <h3 class="ds-modal__title" id="m2-title">Remove this card?</h3>
+              <p class="ds-modal__body" id="m2-body">Debit •••• 4242 will stop working for payments right away.</p>
+              <div class="ds-modal__actions">
+                <button class="ds-btn ds-btn--secondary" type="button"><span class="ds-btn__label">Keep card</span></button>
+                <button class="ds-btn ds-btn--destructive" type="button"><span class="ds-btn__label">Remove</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Popover · tooltip</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec canvas-box" style="display:flex;flex-direction:column;align-items:center;gap:0;padding-top:32px">
+          <div class="ds-popover" role="menu" style="margin-top:8px">
+            <span class="ds-popover__arrow" aria-hidden="true"></span>
+            <button class="ds-menu__item" role="menuitem" type="button"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-copy"/></svg>Copy account number</button>
+            <button class="ds-menu__item" role="menuitem" type="button"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-share"/></svg>Share account details</button>
+            <div class="ds-menu__divider"></div>
+            <button class="ds-menu__item is-destructive" role="menuitem" type="button"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-trash-2"/></svg>Remove account</button>
+          </div>
+          <p class="doc-note" style="margin-top:12px;text-align:center">Popover · radius 16, shadow lg, 44 px rows. Anchors to its trigger with the arrow.</p>
+        </div>
+        <div class="doc-spec canvas-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:220px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+            <div class="ds-tooltip" role="tooltip">Available 3 business days after you send<span class="ds-tooltip__arrow" aria-hidden="true"></span></div>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" aria-label="About pending funds" style="margin-top:12px"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-info"/></svg></button>
+          </div>
+          <div class="doc-kv" style="font-size:13px;text-align:left"><dt>Background</dt><dd>neutral-900 · text inverse</dd><dt>Max width</dt><dd>240 px, then wraps</dd><dt>Timing</dt><dd>Hover / long-press after 400 ms</dd></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Toast notifications</h3><p>Stacked at the top of the content area, one visible at a time on mobile. Success and error toasts persist until dismissed when they carry an action.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec canvas-box doc-stack">
+          <div class="ds-toast ds-toast--success" role="status">
+            <span class="ds-toast__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg></span>
+            <div class="ds-toast__body"><span class="ds-toast__title">Payment sent</span><span class="ds-toast__message">$250.00 to Maya Chen</span></div>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-x"/></svg></button>
+          </div>
+          <div class="ds-toast ds-toast--error" role="alert">
+            <span class="ds-toast__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg></span>
+            <div class="ds-toast__body"><span class="ds-toast__title">Transfer failed</span><span class="ds-toast__message">Check your connection and try again.</span></div>
+            <button class="ds-toast__action" type="button">Retry</button>
+          </div>
+        </div>
+        <div class="doc-spec canvas-box doc-stack">
+          <div class="ds-toast ds-toast--info" role="status">
+            <span class="ds-toast__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-info"/></svg></span>
+            <div class="ds-toast__body"><span class="ds-toast__title">Verification in progress</span><span class="ds-toast__message">This usually takes a minute.</span></div>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-x"/></svg></button>
+          </div>
+          <div class="ds-toast ds-toast--dark" role="status">
+            <span class="ds-toast__icon" style="background:rgba(255,255,255,0.12);color:#fff"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-snowflake"/></svg></span>
+            <div class="ds-toast__body"><span class="ds-toast__title">Card frozen</span><span class="ds-toast__message">Debit •••• 4242 is paused.</span></div>
+            <button class="ds-toast__action" type="button">Undo</button>
+          </div>
+          <div class="ds-toast ds-toast--warning" role="status">
+            <span class="ds-toast__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-triangle-alert"/></svg></span>
+            <div class="ds-toast__body"><span class="ds-toast__title">Limit almost reached</span><span class="ds-toast__message">$4,200.00 of $5,000.00 used today.</span></div>
+            <button class="ds-btn ds-btn--icon ds-btn--ghost ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="icons/sprite.svg#i-x"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 ========================================================= -->
+    <section class="doc-section" id="s-17">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">17 · Components</span>
+        <h2>Feedback &amp; system states</h2>
+        <p class="doc-section__lede">Every state explains what happened and what to do next. Success and error states are full-width moments with one clear action. Empty and loading states set expectations. Inline alerts carry the detail where the user is already looking.</p>
+      </div>
+
+      <div class="doc-sub"><h3>Result states</h3></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec" style="padding:0"><span class="doc-spec__label" style="padding:20px 24px 0">Success</span>
+          <div class="ds-state">
+            <span class="ds-state__icon ds-state__icon--success"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg></span>
+            <h3 class="ds-state__title">Payment sent</h3>
+            <p class="ds-state__body">$250.00 is on its way to Maya Chen and should arrive within minutes.</p>
+            <div class="ds-state__actions"><button class="ds-btn ds-btn--primary ds-btn--block" type="button"><span class="ds-btn__label">Done</span></button><button class="ds-btn ds-btn--ghost ds-btn--block" type="button"><span class="ds-btn__label">View receipt</span></button></div>
+          </div>
+        </div>
+        <div class="doc-spec" style="padding:0"><span class="doc-spec__label" style="padding:20px 24px 0">Error</span>
+          <div class="ds-state">
+            <span class="ds-state__icon ds-state__icon--error"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg></span>
+            <h3 class="ds-state__title">Payment didn't go through</h3>
+            <p class="ds-state__body">Your bank declined the payment. You haven't been charged. Try another payment method.</p>
+            <div class="ds-state__actions"><button class="ds-btn ds-btn--primary ds-btn--block" type="button"><span class="ds-btn__label">Try again</span></button><button class="ds-btn ds-btn--secondary ds-btn--block" type="button"><span class="ds-btn__label">Use another card</span></button></div>
+          </div>
+        </div>
+        <div class="doc-spec" style="padding:0"><span class="doc-spec__label" style="padding:20px 24px 0">Empty</span>
+          <div class="ds-state">
+            <span class="ds-state__icon"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-receipt"/></svg></span>
+            <h3 class="ds-state__title">No transactions yet</h3>
+            <p class="ds-state__body">Payments, transfers and top-ups will appear here once you start using your wallet.</p>
+            <div class="ds-state__actions"><button class="ds-btn ds-btn--secondary ds-btn--block" type="button"><span class="ds-btn__label">Add funds</span></button></div>
+          </div>
+        </div>
+        <div class="doc-spec" style="padding:0"><span class="doc-spec__label" style="padding:20px 24px 0">Loading</span>
+          <div class="ds-state">
+            <span class="ds-spinner ds-spinner--lg" style="color:var(--color-pink-600)" role="status" aria-label="Loading"></span>
+            <h3 class="ds-state__title" style="font-size:17px">Loading your activity</h3>
+            <p class="ds-state__body">This only takes a moment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Skeleton loading</h3><p>Shapes match the final layout. Shimmer runs left to right and stops under reduced-motion.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Balance skeleton</span>
+          <div class="ds-skeleton-stack">
+            <span class="ds-skeleton ds-skeleton--title" style="width:35%"></span>
+            <span class="ds-skeleton ds-skeleton--figure"></span>
+            <span class="ds-skeleton ds-skeleton--line" style="width:45%;margin-top:4px"></span>
+          </div>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Transaction list skeleton</span>
+          <div class="ds-skeleton-row"><span class="ds-skeleton ds-skeleton--circle"></span><div class="ds-skeleton-stack"><span class="ds-skeleton ds-skeleton--line" style="width:55%"></span><span class="ds-skeleton ds-skeleton--line" style="width:35%"></span></div><span class="ds-skeleton ds-skeleton--line" style="width:56px"></span></div>
+          <div class="ds-skeleton-row"><span class="ds-skeleton ds-skeleton--circle"></span><div class="ds-skeleton-stack"><span class="ds-skeleton ds-skeleton--line" style="width:45%"></span><span class="ds-skeleton ds-skeleton--line" style="width:30%"></span></div><span class="ds-skeleton ds-skeleton--line" style="width:56px"></span></div>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Progress indicators</h3></div>
+      <div class="doc-grid doc-grid--3">
+        <div class="doc-spec"><span class="doc-spec__label">Linear · brand gradient</span>
+          <div class="doc-stack"><div class="ds-progress ds-progress--lg"><div class="ds-progress__bar" style="--value:40%"></div></div><div class="ds-money-row" style="font-size:13px;font-weight:500;color:var(--color-text-secondary)"><span>Goal progress</span><span style="margin-left:auto">40%</span></div></div></div>
+        <div class="doc-spec"><span class="doc-spec__label">Linear · solid &amp; success</span>
+          <div class="doc-stack"><div class="ds-progress ds-progress--solid"><div class="ds-progress__bar" style="--value:65%"></div></div><div class="ds-progress ds-progress--success"><div class="ds-progress__bar" style="--value:100%"></div></div><p class="doc-note" style="margin:0">Upload complete · 100%</p></div></div>
+        <div class="doc-spec"><span class="doc-spec__label">Steps · ring</span>
+          <div class="doc-stack"><div class="ds-steps"><span class="ds-steps__step is-done"></span><span class="ds-steps__step is-done"></span><span class="ds-steps__step is-current"></span><span class="ds-steps__step"></span></div><div class="doc-row"><div class="ds-ring" style="--p:72"><span>72%</span></div><p class="doc-note" style="margin:0">Identity check · step 3 of 4</p></div></div></div>
+      </div>
+
+      <div class="doc-sub"><h3>Alerts</h3><p>Inline, persistent, placed above the related content. Use one per context.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="ds-alert ds-alert--info" role="status"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-info"/></svg><div><p class="ds-alert__title">Scheduled maintenance</p><p class="ds-alert__message">Transfers may be delayed on Sunday, 6–8 AM.</p></div></div>
+        <div class="ds-alert ds-alert--success" role="status"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-check"/></svg><div><p class="ds-alert__title">Identity verified</p><p class="ds-alert__message">You can now send up to $5,000.00 per day.</p></div></div>
+        <div class="ds-alert ds-alert--warning" role="alert"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-triangle-alert"/></svg><div><p class="ds-alert__title">Verify your phone number</p><p class="ds-alert__message">Add a phone number to keep your account secure.</p><div class="ds-alert__action"><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" style="padding-left:0"><span class="ds-btn__label">Verify now</span></button></div></div></div>
+        <div class="ds-alert ds-alert--error" role="alert"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-circle-x"/></svg><div><p class="ds-alert__title">Card declined</p><p class="ds-alert__message">Your debit card ending in 4242 was declined. Check the card details or use another method.</p></div></div>
+      </div>
+
+      <div class="doc-sub"><h3>Confirmation feedback</h3><p>Small, inline acknowledgement after a low-stakes action.</p></div>
+      <div class="doc-spec">
+        <div class="doc-row" style="gap:32px">
+          <span class="ds-confirm-inline"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg>Card frozen</span>
+          <span class="ds-confirm-inline"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg>Account number copied</span>
+          <span class="ds-confirm-inline"><svg class="ds-icon" aria-hidden="true"><use href="icons/sprite.svg#i-check"/></svg>Limit updated to $2,000.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 ========================================================= -->
+    <section class="doc-section" id="s-18">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">18 · Components</span>
+        <h2>Variants &amp; state specifications</h2>
+        <p class="doc-section__lede">The reference for engineers and designers. Each component defines the same nine states using shared tokens. Where a state does not apply, it is marked "—".</p>
+      </div>
+
+      <div class="doc-sub"><h3>State definitions</h3></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th>State</th><th>Trigger</th><th>Principle</th></tr></thead>
+          <tbody>
+            <tr><td>Default</td><td>Rest</td><td>Readable and recognisable without interaction</td></tr>
+            <tr><td>Hover</td><td>Pointer over (fine pointers only)</td><td>One step of tone change; never a layout shift</td></tr>
+            <tr><td>Pressed</td><td>Active pointer or touch</td><td>Darker tone + 0.98 scale on buttons; held for the touch duration</td></tr>
+            <tr><td>Focus</td><td>Keyboard / assistive focus</td><td>2 px white gap + 2 px pink ring (<code>--shadow-focus</code>)</td></tr>
+            <tr><td>Selected</td><td>Chosen in a set</td><td>Pink border / pink label / white thumb, plus a check or dot</td></tr>
+            <tr><td>Disabled</td><td>Not available</td><td>Neutral fills and labels; no hover; exempt from contrast, but readable</td></tr>
+            <tr><td>Loading</td><td>Awaiting a result</td><td>Label hidden, spinner in the label colour, width preserved</td></tr>
+            <tr><td>Error</td><td>Validation failed</td><td>Error border + ring + icon + message in error-600</td></tr>
+            <tr><td>Success</td><td>Validated / confirmed</td><td>Success border + icon + message in success-600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-sub"><h3>Per-component state matrix</h3><p>Token references, not hex values. Scroll horizontally on small screens.</p></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table" style="min-width:1100px">
+          <thead><tr><th style="min-width:150px">Component</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus</th><th>Selected</th><th>Disabled</th><th>Loading</th><th>Error</th><th>Success</th></tr></thead>
+          <tbody>
+            <tr><td>Primary button</td><td>pink-600 · text inverse</td><td>pink-700</td><td>pink-800 · scale 0.98</td><td>focus ring</td><td>—</td><td>neutral-200 fill · disabled text</td><td>label hidden · spinner</td><td>—</td><td>—</td></tr>
+            <tr><td>Gradient CTA</td><td>gradient-cta · shadow-brand</td><td>6% ink overlay</td><td>14% ink overlay · no shadow</td><td>focus ring</td><td>—</td><td>flat disabled fill</td><td>spinner</td><td>—</td><td>—</td></tr>
+            <tr><td>Secondary button</td><td>surface · border-default</td><td>surface-muted · neutral-300 border</td><td>surface-pressed</td><td>focus ring</td><td>—</td><td>surface · disabled border</td><td>spinner (text-primary)</td><td>—</td><td>—</td></tr>
+            <tr><td>Ghost button</td><td>pink-700 label</td><td>pink-50 fill</td><td>pink-100 fill</td><td>focus ring</td><td>—</td><td>disabled text, no fill</td><td>spinner</td><td>—</td><td>—</td></tr>
+            <tr><td>Destructive</td><td>error-500 · text inverse</td><td>error-600</td><td>error-700</td><td>focus ring</td><td>—</td><td>disabled fill</td><td>spinner</td><td>—</td><td>—</td></tr>
+            <tr><td>Text field</td><td>control border · tertiary placeholder</td><td>neutral-500 border</td><td>—</td><td>pink-600 border + pink-100 ring</td><td>Filled: text-primary</td><td>neutral-100 fill · disabled border</td><td>—</td><td>error-500 border · error-600 hint</td><td>success-500 border · success-600 hint</td></tr>
+            <tr><td>Search</td><td>neutral-100 pill</td><td>neutral-200 pill</td><td>—</td><td>white + pink border + ring</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Checkbox</td><td>control border · white box</td><td>neutral-500 border</td><td>—</td><td>focus ring</td><td>pink-600 fill · white check</td><td>neutral-100 fill</td><td>—</td><td>error-500 border</td><td>—</td></tr>
+            <tr><td>Radio</td><td>control border · white</td><td>neutral-500 border</td><td>—</td><td>focus ring</td><td>pink-600 border · pink dot</td><td>neutral-100 · disabled dot</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Switch</td><td>control track · white knob</td><td>—</td><td>—</td><td>focus ring</td><td>On: pink-600 track</td><td>disabled track fill</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>PIN cell</td><td>control border</td><td>—</td><td>—</td><td>pink border + pink-100 ring</td><td>Filled: dot</td><td>neutral-100 fill</td><td>—</td><td>error border · error dots</td><td>success border</td></tr>
+            <tr><td>Segment</td><td>text-secondary on track</td><td>text-primary</td><td>neutral-200 fill</td><td>focus ring</td><td>white thumb · pink-700 label</td><td>disabled text</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Tab bar item</td><td>text-secondary</td><td>text-primary · neutral-100 pill</td><td>scale 0.96</td><td>focus ring</td><td>pink-700 label · pink-50 pill</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Interactive card</td><td>white · border-default</td><td>neutral-300 border · shadow-xs</td><td>surface-muted</td><td>focus ring</td><td>2 px pink border</td><td>neutral-100 · secondary text</td><td>skeleton</td><td>error-200 border</td><td>success-200 border</td></tr>
+            <tr><td>Payment method</td><td>white · border-default</td><td>surface-muted</td><td>surface-pressed</td><td>focus ring</td><td>2 px pink border · filled dot</td><td>neutral-100 · disabled text</td><td>skeleton</td><td>error-200 border</td><td>—</td></tr>
+            <tr><td>Transaction row</td><td>divider · transparent</td><td>surface-muted</td><td>surface-pressed</td><td>focus ring</td><td>—</td><td>—</td><td>skeleton row</td><td>failed badge</td><td>completed badge</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-grid doc-grid--2" style="margin-top:24px">
+        <div class="doc-spec">
+          <span class="doc-spec__label">Motion tokens</span>
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td><code>duration-fast</code></td><td class="mono">120 ms</td><td>Colour, border, press feedback</td></tr>
+              <tr><td><code>duration-base</code></td><td class="mono">200 ms</td><td>Switch knob, toasts entering</td></tr>
+              <tr><td><code>duration-slow</code></td><td class="mono">320 ms</td><td>Progress fill, sheets</td></tr>
+              <tr><td><code>easing-standard</code></td><td class="mono">cubic-bezier(.2,0,0,1)</td><td>Default for all transitions</td></tr>
+              <tr><td><code>easing-decelerate</code></td><td class="mono">cubic-bezier(0,0,.2,1)</td><td>Things arriving on screen</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-note">Animation never carries meaning alone. Respect <code>prefers-reduced-motion</code>, which removes shimmer and transitions.</p>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Accessibility checklist</span>
+          <ul class="doc-list">
+            <li>Text ≥ 4.5:1; large text, icons and control borders ≥ 3:1 (see the contrast audit in section 02).</li>
+            <li>Touch targets ≥ 44 × 44 px, with 8 px minimum spacing between targets.</li>
+            <li>Inputs are 16 px or larger to avoid zoom on iOS.</li>
+            <li>Every icon-only control has an accessible name; decorative icons are <code>aria-hidden</code>.</li>
+            <li>Errors are announced, tied to their field with <code>aria-describedby</code>, and never rely on colour alone.</li>
+            <li>Focus ring is visible on every interactive element in every state.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-note" style="padding:32px 0 0;border-top:1px solid var(--color-border-default);margin-top:24px">
+      Tallo Design System · v1.0 · Tokens: <code>tokens/tokens.json</code> · Icons: Lucide (ISC licence) · Inter (OFL licence) · All currency shown in USD ($).
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/docs.js" defer></script>
+</body>
+</html>

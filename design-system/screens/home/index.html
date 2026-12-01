@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Home · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+
+  <main class="app__scroll app__scroll--home" id="scroll">
+
+    <!-- Offline banner (state=offline) -->
+    <div class="net" id="net" role="status" hidden>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-triangle-alert"/></svg>
+      <p id="net-text">You’re offline. Showing your last known balance.</p>
+      <button class="ds-btn ds-btn--sm ds-btn--secondary" id="retry" type="button">Retry</button>
+    </div>
+
+    <!-- Top: profile, greeting, notifications -->
+    <header class="home-top">
+      <a class="home-avatar" href="/screens/placeholder/index.html?title=Profile" aria-label="Profile, Ada">A</a>
+      <p class="home-greeting">Good evening, Ada.</p>
+      <a class="home-bell" href="/screens/placeholder/index.html?title=Notifications" aria-label="Notifications, 2 unread">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-bell"/></svg>
+        <span class="home-bell__dot" aria-hidden="true"></span>
+      </a>
+    </header>
+
+    <!-- Loading skeleton (state=loading) -->
+    <div class="skel-wrap" id="skeleton" aria-busy="true" aria-label="Loading your account" hidden>
+      <div class="skel skel--bal"></div>
+      <div class="skel--qa"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div>
+      <div class="skel skel--insight"></div>
+      <div class="skel skel--line"></div>
+      <div class="skel skel--row"></div>
+      <div class="skel skel--row"></div>
+      <div class="skel skel--row"></div>
+    </div>
+
+    <div id="live">
+
+      <!-- Balance card -->
+      <section class="bal" aria-labelledby="bal-label">
+        <div class="bal__head">
+          <p class="bal__label" id="bal-label">Total balance</p>
+          <button class="ds-btn ds-btn--icon ds-btn--ghost" id="bal-toggle" type="button" aria-label="Hide balance">
+            <svg class="ds-icon ds-icon--20" aria-hidden="true"><use id="bal-icon" href="/icons/sprite.svg#i-eye"/></svg>
+          </button>
+        </div>
+        <p class="bal__amount"><span class="bal__value" id="bal-value">$24,850.00</span></p>
+        <p class="bal__updated" id="bal-updated" hidden>Last updated today at 9:41 AM</p>
+        <div class="bal__foot">
+          <div class="bal__acct">
+            <span class="bal__name">Tallo Savings</span>
+            <span class="bal__num" id="acct-num">••••••1625</span>
+          </div>
+          <button class="ds-btn ds-btn--sm ds-btn--secondary" id="copy" type="button" aria-label="Copy account number">
+            <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-copy"/></svg>
+            Copy number
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick actions: icon-led, equal columns -->
+      <nav class="qa" aria-label="Quick actions">
+        <a class="qa__item" href="/screens/send/recipient/index.html?new=1">
+          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-send"/></svg></span>
+          <span>Send</span>
+        </a>
+        <a class="qa__item" href="/screens/placeholder/index.html?title=Pay%20bills">
+          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
+          <span>Pay bills</span>
+        </a>
+        <a class="qa__item" href="/screens/placeholder/index.html?title=Airtime">
+          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-smartphone"/></svg></span>
+          <span>Airtime</span>
+        </a>
+        <a class="qa__item" href="/screens/placeholder/index.html?title=Add%20money">
+          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-plus"/></svg></span>
+          <span>Add money</span>
+        </a>
+      </nav>
+
+      <!-- Tali insight -->
+      <article class="insight" id="insight" aria-labelledby="ins-title">
+        <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
+        <h2 class="insight__title" id="ins-title">Dining spend is down this month.</h2>
+        <p class="insight__body">You’ve spent $42.30 less on dining than last month. Your weekly takeaway habit has eased.</p>
+        <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/screens/placeholder/index.html?title=Insights&amp;insight=dining">Explore insight</a>
+      </article>
+      <article class="insight" id="insight-empty" hidden aria-labelledby="ins-empty-title">
+        <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
+        <h2 class="insight__title" id="ins-empty-title">Insights will appear here.</h2>
+        <p class="insight__body">Tali shares a simple observation once money starts moving in and out of your account.</p>
+      </article>
+
+      <!-- Ask Tali entry point -->
+      <a class="ask" href="/screens/placeholder/index.html?title=Ask%20Tali">
+        <span class="ask__avatar" aria-hidden="true"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
+        <span class="ask__body">
+          <span class="ask__title">Ask Tali</span>
+          <span class="ask__sub">Your assistant for everyday money questions</span>
+        </span>
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+      </a>
+
+      <!-- Recent transactions -->
+      <section aria-labelledby="recent-h">
+        <div class="sect">
+          <h2 class="app-h2" id="recent-h">Recent activity</h2>
+          <a href="/screens/placeholder/index.html?title=Activity">See all</a>
+        </div>
+        <div id="txns-wrap">
+          <div class="txns" id="txns"></div>
+        </div>
+        <div class="empty-card" id="empty" hidden>
+          <svg class="ds-icon ds-icon--32" aria-hidden="true" style="color: var(--color-neutral-500)"><use href="/icons/sprite.svg#i-arrow-left-right"/></svg>
+          <h3>No transactions yet</h3>
+          <p>Add money or send your first transfer and it will show up here.</p>
+          <a class="ds-btn ds-btn--primary ds-btn--sm" href="/screens/placeholder/index.html?title=Add%20money">Add money</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" id="tab-ind" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html" aria-current="page">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span>
+    </a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Insights">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span>
+    </a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Tali">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span>
+    </a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Activity">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span>
+    </a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="app-toast" id="toast-host"></div>
+</div>
+
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/home/home.js"></script>
+</body>
+</html>

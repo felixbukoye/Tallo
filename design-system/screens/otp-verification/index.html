@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Verify your number · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="otp.css">
+</head>
+<body class="ds-root prg-body">
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation: back + verification progress (step 2 of 4) -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back prg-nav__back" id="back" href="../phone-registration/index.html" aria-label="Back to phone number">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="prg-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4">
+        <span class="ds-progress ds-progress--solid"><span class="ds-progress__bar" style="--value:50%"></span></span>
+      </div>
+    </header>
+
+    <div class="prg-intro">
+      <h1 class="prg-title">Verify your number.</h1>
+      <p class="prg-lede">We’ve sent a verification code to <span class="otp-phone" id="otp-phone">+234 80X XXX XXXX</span>.</p>
+      <div>
+        <a class="ds-btn ds-btn--ghost ds-btn--sm otp-edit" id="edit-phone" href="../phone-registration/index.html">Edit phone number</a>
+      </div>
+    </div>
+
+    <form class="otp-form" id="otp-form" novalidate>
+
+      <fieldset class="otp" id="otp-group">
+        <legend class="ds-visually-hidden">Verification code</legend>
+        <div class="otp__cells">
+          <input class="otp__cell" id="otp-0" data-i="0" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1 of 6">
+          <input class="otp__cell" id="otp-1" data-i="1" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2 of 6">
+          <input class="otp__cell" id="otp-2" data-i="2" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3 of 6">
+          <input class="otp__cell" id="otp-3" data-i="3" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4 of 6">
+          <input class="otp__cell" id="otp-4" data-i="4" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5 of 6">
+          <input class="otp__cell" id="otp-5" data-i="5" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6 of 6">
+        </div>
+      </fieldset>
+
+      <div class="otp-status">
+        <p class="otp-status__msg" id="otp-msg" aria-live="polite">
+          <svg class="ds-icon ds-icon--16" id="otp-msg-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
+          <span id="otp-msg-text">Enter the 6-digit code.</span>
+        </p>
+        <p class="otp-status__expiry" id="otp-expiry"></p>
+      </div>
+
+      <div class="otp-actions">
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="submit" id="verify" disabled>
+          <span class="ds-btn__label">Verify and continue</span>
+        </button>
+        <button class="ds-btn ds-btn--ghost ds-btn--sm otp-resend" type="button" id="resend" disabled>Resend code</button>
+      </div>
+    </form>
+
+    <!-- Confirmation shown on successful verification -->
+    <section class="otp-done" id="otp-done" role="status" hidden>
+      <span class="ds-icon-tile ds-icon-tile--success ds-icon-tile--lg ds-icon-tile--circle" aria-hidden="true">
+        <svg class="ds-icon ds-icon--24"><use href="../../icons/sprite.svg#i-check"/></svg>
+      </span>
+      <h2 class="prg-title" id="otp-done-title" tabindex="-1">Number verified.</h2>
+      <p class="prg-lede">Taking you to the next step.</p>
+    </section>
+
+  </div>
+
+  <div class="otp-toast" id="toast-host" aria-live="polite"></div>
+</div>
+
+<script src="otp.js" defer></script>
+</body>
+</html>
