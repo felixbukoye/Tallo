@@ -1,0 +1,13 @@
+{
+  "name": "tallo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tallo mobile fintech wallet & payments UI design system: tokens, components and documentation.",
+  "scripts": {
+    "build": "cd design-system && npm install && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
