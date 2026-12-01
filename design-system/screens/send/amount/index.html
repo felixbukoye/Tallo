@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>How much are you sending? · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+</head>
+<body class="ds-root app-body">
+<div class="app">
+
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/send/confirm/index.html" aria-label="Back to recipient confirmation">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Send money</p>
+      <span class="app-top__step">Step 3 of 3</span>
+    </div>
+    <div class="ds-progress ds-progress--solid app-progress" style="--value:100%" aria-hidden="true"><div class="ds-progress__bar"></div></div>
+  </header>
+
+  <main class="app__scroll">
+    <h1 class="app-h1">How much are you sending?</h1>
+
+    <div class="idrow" style="margin-top: var(--space-16)">
+      <span class="av" id="am-av" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <p class="idrow__name" id="am-name"></p>
+        <p class="idrow__meta" id="am-meta"></p>
+      </div>
+      <svg class="ds-icon ds-icon--20" aria-label="Verified" role="img"><use href="/icons/sprite.svg#i-circle-check"/></svg>
+    </div>
+
+    <!-- Amount display: live region announces the value -->
+    <div class="amt is-empty" id="amt" aria-live="polite">
+      <span class="amt__cur" aria-hidden="true">$</span>
+      <span class="amt__val" id="amt-val">0</span>
+      <span class="ds-visually-hidden" id="amt-sr">No amount entered</span>
+    </div>
+
+    <p class="amt__avail" style="margin-top: var(--space-8)">Available balance <strong id="avail">$24,850.00</strong></p>
+
+    <p class="ds-field__hint ds-field__hint--error" id="amt-error" role="alert" hidden style="justify-content:center; text-align:center; margin-top: var(--space-8)"></p>
+
+    <div class="chips" role="group" aria-label="Quick amounts">
+      <button type="button" class="chip" data-amt="50" aria-pressed="false">$50</button>
+      <button type="button" class="chip" data-amt="100" aria-pressed="false">$100</button>
+      <button type="button" class="chip" data-amt="250" aria-pressed="false">$250</button>
+      <button type="button" class="chip" data-amt="500" aria-pressed="false">$500</button>
+    </div>
+
+    <div class="ds-field" style="margin-top: var(--space-24)">
+      <label class="ds-field__label" for="narr">What’s it for? <span class="ds-field__optional">(optional)</span></label>
+      <div class="ds-control">
+        <input class="ds-input" id="narr" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="e.g. Dinner, rent, payment">
+      </div>
+    </div>
+  </main>
+
+  <footer class="app__footer">
+    <p class="app-status" id="gate" hidden></p>
+    <div class="keypad" role="group" aria-label="Amount keypad">
+      <button type="button" class="key" data-k="1">1</button>
+      <button type="button" class="key" data-k="2">2</button>
+      <button type="button" class="key" data-k="3">3</button>
+      <button type="button" class="key" data-k="4">4</button>
+      <button type="button" class="key" data-k="5">5</button>
+      <button type="button" class="key" data-k="6">6</button>
+      <button type="button" class="key" data-k="7">7</button>
+      <button type="button" class="key" data-k="8">8</button>
+      <button type="button" class="key" data-k="9">9</button>
+      <button type="button" class="key" data-k="." aria-label="Decimal point">.</button>
+      <button type="button" class="key" data-k="0">0</button>
+      <button type="button" class="key key--icon" data-k="back" aria-label="Delete">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-delete"/></svg>
+      </button>
+    </div>
+    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="review" type="button">
+      <span class="ds-btn__label">Review transfer</span>
+    </button>
+  </footer>
+
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/send/amount/amount.js"></script>
+</body>
+</html>

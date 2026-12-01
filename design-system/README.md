@@ -98,3 +98,14 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 
 - `screens/identity-verification/`: choose BVN or NIN, enter the 11-digit number, then verify. Prototype rules: the **last digit** decides the outcome: ending in `0` shows pending, ending in `9` shows failed, any other digit verifies. Preview states: append `?state=selected`, `invalid`, `loading`, `pending`, `failed` or `success`.
 - `screens/privacy/`: placeholder for privacy information.
+- Flow order: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4). OTP success goes to identity verification.
+
+## Screens: home and Send Money
+
+- `screens/home/`: dashboard with greeting, balance (hide/show, copy with toast), quick actions, Tali insight, Ask Tali, recent activity, and bottom navigation. Design-review states: `?state=loading`, `?state=empty`, `?state=offline`, `?state=hidden`. Completing a transfer returns here with a success toast.
+- `screens/send/recipient/`: choose a bank (searchable sheet), enter an account number checked against the bank's length, and continue. Mock name resolution: an account ending in `0` is not found, one ending in `9` is temporarily unavailable.
+- `screens/send/confirm/`: verified recipient card. Continue goes to amount. Edit details returns to recipient selection.
+- `screens/send/amount/`: keypad in US dollars, quick chips, optional narration, and balance validation (amount plus fee).
+- `screens/send/review/`: summary with amount, fee, and total debit. Confirm transfer opens a mock transaction-PIN sheet. Any 4 digits work except `0000`, which shows an error.
+- `screens/shared/`: mock data and helpers (`tallo.js`) and the shared app shell (`app.css`). The transfer draft is kept in `sessionStorage` for the tab.
+- `screens/placeholder/`: stands in for destinations that are not designed yet (insights, activity, settings, and so on).
