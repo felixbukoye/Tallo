@@ -15,7 +15,7 @@
   const DEMO_CODE = '123456';
   const RESEND_SECONDS = 30;
   const VALID_SECONDS = 300;
-  const NEXT_STEP_URL = '../next-step/index.html';
+  const NEXT_STEP_URL = '../identity-verification/index.html';
 
   const params = new URLSearchParams(window.location.search);
   const preview = params.get('state');
@@ -221,7 +221,12 @@
     els.form.hidden = true;
     els.done.hidden = false;
     els.doneTitle.focus();
-    if (!preview) setTimeout(() => { window.location.href = NEXT_STEP_URL; }, 1400);
+    if (!preview) setTimeout(() => {
+      // Carry the phone number forward so identity verification can link back to it
+      const carry = new URLSearchParams();
+      ['phone', 'iso', 'dial'].forEach((k) => { if (params.get(k)) carry.set(k, params.get(k)); });
+      window.location.href = NEXT_STEP_URL + (carry.toString() ? `?${carry}` : '');
+    }, 1400);
   }
 
   function attemptVerify() {

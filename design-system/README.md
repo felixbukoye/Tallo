@@ -95,3 +95,6 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/phone-registration/`: enter a phone number (country code sheet, inline validation).
 - `screens/otp-verification/`: enter the six-digit code. Prototype rules: **`123456` verifies**; any other code is rejected; the code expires after 5 minutes; resend opens after 30 seconds.
 - Design-review states on the OTP screen: append `?state=incomplete`, `?state=incorrect`, `?state=expired`, `?state=success` or `?state=countdown` to the URL.
+
+- `screens/identity-verification/`: choose BVN or NIN, enter the 11-digit number, then verify. Prototype rules: the **last digit** decides the outcome: ending in `0` shows pending, ending in `9` shows failed, any other digit verifies. Preview states: append `?state=selected`, `invalid`, `loading`, `pending`, `failed` or `success`.
+- `screens/privacy/`: placeholder for privacy information.
