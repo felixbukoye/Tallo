@@ -109,3 +109,14 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/send/review/`: summary with amount, fee, and total debit. Confirm transfer opens a mock transaction-PIN sheet. Any 4 digits work except `0000`, which shows an error.
 - `screens/shared/`: mock data and helpers (`tallo.js`) and the shared app shell (`app.css`). The transfer draft is kept in `sessionStorage` for the tab.
 - `screens/placeholder/`: stands in for destinations that are not designed yet (insights, activity, settings, and so on).
+
+## Screens: transfer authorization, processing and receipt
+
+Flow: review → **authorize** → **processing** → **receipt**. Nothing bypasses authorization. Processing only starts from a one-time grant that the authorize screen issues, and a direct visit to processing without one sends the user back to review.
+
+- `screens/send/authorize/`: "Confirm it’s you." Shows the amount and total, a 4-digit PIN, and optional biometrics. The PIN is shown only as dots, never as digits, and is held in memory only. Mock rules: **PIN `1234` is correct**. A wrong PIN shows "Incorrect PIN. N attempts left." After two wrong PINs a security warning appears. After three, authorization is paused for the session and the keypad and biometrics are disabled. Biometrics use a mock device prompt that always succeeds unless cancelled.
+- `screens/send/processing/`: "Sending your money." An indeterminate ring, not a percentage or countdown. The mock transfer runs once. Reloading resumes the same transfer and reference, and never starts another.
+- `screens/send/result/`: one receipt layout with three variants. Success shows a drawn checkmark, the fee and total debit, and Share receipt and Back to home actions. Pending shows an amber clock, says not to send again before checking status, and offers Check status. Failed shows a red icon and the mock error, with Try again (returns to review, keeping the draft) and Back to home. Preview with `?state=success`, `?state=pending` or `?state=failed`.
+- Mock outcome rule on the whole-dollar amount: ends in **7** → pending, ends in **9** → failed, anything else → success. Failed transfers are retryable. Pending transfers are never retried automatically.
+- Share receipt opens a native-style sheet. Copy details copies the receipt text. The other options are not connected in this prototype.
+- `screens/shared/secure.css`: styles for authorization, processing and receipt.

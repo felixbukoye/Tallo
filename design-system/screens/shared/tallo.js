@@ -136,10 +136,130 @@
     host._timer = setTimeout(() => { host.innerHTML = ''; }, 3200);
   }
 
+  /* ---------- device, authorization and transfer (mock) ----------
+     Prototype only. Nothing here moves real money.
+     - PIN 1234 is correct. Three incorrect PINs pause authorization for this session.
+     - Biometrics always succeed (mock device check).
+     - Outcome rule on the whole-dollar amount: ends in 7 → pending, ends in 9 → failed, otherwise success.
+     - Processing latency is a fixed mock delay. It is never shown to the user as a countdown. */
+
+  const DEVICE = { biometricsEnabled: true };
+  const AUTH = { pinLength: 4, mockPin: '1234', maxAttempts: 3, biometricMs: 1200 };
+  const LATENCY_MS = 2400;
+  const KEYS = { auth: 'tallo.auth', grant: 'tallo.grant', attempt: 'tallo.attempt', receipt: 'tallo.receipt' };
+
+  const readJSON = (key) => { try { return JSON.parse(sessionStorage.getItem(key)) || null; } catch (e) { return null; } };
+  const writeJSON = (key, value) => sessionStorage.setItem(key, JSON.stringify(value));
+  const round2 = (n) => Math.round(n * 100) / 100;
+
+  // Mock error returned by the failed outcome
+  const MOCK_ERROR = {
+    code: 'BANK_NO_RESPONSE',
+    title: 'The recipient’s bank didn’t respond',
+    message: 'The transfer wasn’t completed, so no money was sent.',
+    retryable: true,
+  };
+
+  // Transaction reference, e.g. TLO-7K2M-Q9WX34
+  function makeReference() {
+    const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const pick = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+    return `TLO-${pick(4)}-${pick(6)}`;
+  }
+
+  // PIN attempts
+  const pinState = () => readJSON(KEYS.auth) || { failures: 0 };
+  const isPinLocked = () => pinState().failures >= AUTH.maxAttempts;
+  function checkPin(pin) {
+    if (isPinLocked()) return { ok: false, locked: true, attemptsLeft: 0 };
+    if (pin === AUTH.mockPin) {
+      sessionStorage.removeItem(KEYS.auth);
+      return { ok: true, locked: false, attemptsLeft: AUTH.maxAttempts };
+    }
+    const failures = pinState().failures + 1;
+    writeJSON(KEYS.auth, { failures });
+    return { ok: false, locked: failures >= AUTH.maxAttempts, attemptsLeft: Math.max(0, AUTH.maxAttempts - failures) };
+  }
+
+  // Mock device biometric check
+  function verifyBiometric() {
+    return new Promise((resolve) => setTimeout(() => resolve({ ok: true }), AUTH.biometricMs));
+  }
+
+  // A one-time grant. Authorization hands it to processing, which consumes it.
+  function grantAuthorization(draft) {
+    sessionStorage.removeItem(KEYS.attempt);
+    writeJSON(KEYS.grant, { amount: draft.amount, narration: draft.narration || '', recipient: draft.recipient });
+  }
+  function takeGrant() {
+    const grant = readJSON(KEYS.grant);
+    sessionStorage.removeItem(KEYS.grant);
+    return grant;
+  }
+
+  const getAttempt = () => readJSON(KEYS.attempt);
+  const getReceipt = () => readJSON(KEYS.receipt);
+
+  function outcomeFor(amount) {
+    const digit = Math.floor(amount) % 10;
+    if (digit === 7) return 'pending';
+    if (digit === 9) return 'failed';
+    return 'success';
+  }
+
+  // Creates the single transfer for a grant
+  function startTransfer(grant) {
+    const amount = round2(grant.amount);
+    const outcome = outcomeFor(amount);
+    const attempt = {
+      reference: makeReference(),
+      status: 'processing',
+      outcome,
+      amount,
+      fee: FEE,
+      total: round2(amount + FEE),
+      narration: grant.narration || '',
+      recipient: grant.recipient,
+      startedAt: Date.now(),
+      error: outcome === 'failed' ? MOCK_ERROR : null,
+    };
+    writeJSON(KEYS.attempt, attempt);
+    return attempt;
+  }
+
+  // Resolves the current attempt after the mock latency. Reloading resumes the same transfer; it never restarts it.
+  function settleTransfer() {
+    const attempt = getAttempt();
+    if (!attempt) return Promise.resolve(null);
+    if (attempt.status === 'settled') return Promise.resolve(getReceipt());
+    const wait = Math.max(0, attempt.startedAt + LATENCY_MS - Date.now());
+    return new Promise((resolve) => setTimeout(() => {
+      const receipt = { ...attempt, status: attempt.outcome, settledAt: Date.now() };
+      writeJSON(KEYS.receipt, receipt);
+      writeJSON(KEYS.attempt, { ...attempt, status: 'settled' });
+      resolve(receipt);
+    }, wait));
+  }
+
+  // Mock status check. A pending transfer stays pending. Nothing is sent again.
+  function checkStatus() {
+    return new Promise((resolve) => setTimeout(() => {
+      resolve({ status: (getReceipt() || {}).status, checkedAt: Date.now() });
+    }, 900));
+  }
+
+  const dateTime = (ts) => new Date(ts).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  });
+
   window.Tallo = {
     ICON, money, moneySigned, icon, maskAccount, initials,
     USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS,
     resolveAccount, getDraft, setDraft, clearDraft,
     copyText, toast,
+    DEVICE, AUTH, MOCK_ERROR, round2, dateTime, makeReference,
+    pinState, isPinLocked, checkPin, verifyBiometric,
+    grantAuthorization, takeGrant, getAttempt, getReceipt,
+    startTransfer, settleTransfer, checkStatus,
   };
 })();

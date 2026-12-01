@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Transfer receipt · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/secure.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+
+  <header class="app-top">
+    <div class="app-top__row">
+      <p class="app-top__title">Transfer receipt</p>
+    </div>
+  </header>
+
+  <main class="app__scroll rcpt-page" id="scroll">
+
+    <!-- Status: icon plus a text label, so status never relies on colour alone -->
+    <div class="rcpt-status">
+      <div id="mark"></div>
+      <span class="rcpt-badge" id="badge"></span>
+    </div>
+
+    <h1 class="app-h1 rcpt-title" id="title" tabindex="-1"></h1>
+    <p class="app-lede rcpt-copy" id="copy"></p>
+
+    <!-- Receipt layout. Shared by all three variants; the variant sets the rows and actions. -->
+    <article class="rcpt" id="receipt" aria-label="Receipt">
+      <dl class="rcpt__rows" id="rows"></dl>
+    </article>
+
+    <div class="auth-note auth-note--warning rcpt-note" id="pending-note" hidden>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-clock"/></svg>
+      <p><strong>Check the status before you send again</strong>Attempting another transfer now could duplicate this payment. We’ll keep this reference on your receipt.</p>
+    </div>
+
+    <div class="auth-note auth-note--error rcpt-note" id="failed-note" hidden>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-x"/></svg>
+      <p><strong id="failed-title"></strong><span id="failed-message"></span></p>
+    </div>
+
+    <p class="app-status rcpt-check" id="check-msg" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer class="app__footer" id="actions"></footer>
+
+  <!-- Share sheet (mock, native-style). Options other than Copy details are not connected in this prototype. -->
+  <div class="app-scrim" id="share-scrim" hidden></div>
+  <section class="app-sheet" id="share" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="ds-sheet__title" id="share-title">Share receipt</h2>
+      <button class="ds-btn ds-btn--icon ds-btn--ghost" id="share-close" type="button" aria-label="Close">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg>
+      </button>
+    </div>
+    <div class="share-list" role="list">
+      <button type="button" class="share-opt" role="listitem" data-share="copy">
+        <span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-copy"/></svg></span>
+        <span class="share-opt__label">Copy details</span>
+      </button>
+      <button type="button" class="share-opt" role="listitem" data-share="messages">
+        <span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-smartphone"/></svg></span>
+        <span class="share-opt__label">Messages</span>
+      </button>
+      <button type="button" class="share-opt" role="listitem" data-share="email">
+        <span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-mail"/></svg></span>
+        <span class="share-opt__label">Email</span>
+      </button>
+      <button type="button" class="share-opt" role="listitem" data-share="files">
+        <span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-file-text"/></svg></span>
+        <span class="share-opt__label">Save to Files</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="app-toast" id="toast-host"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/send/result/result.js"></script>
+</body>
+</html>
