@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../fonts/Inter-Variable-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    Tallo Design System — Components
    Every value comes from tokens.css (var(--…)). Do not hard-code colours,
@@ -7,6 +15,7 @@
    ========================================================================== */
 
 /* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
 .ds-root {
   font-family: var(--type-family);
   font-feature-settings: var(--type-features-numeric);
