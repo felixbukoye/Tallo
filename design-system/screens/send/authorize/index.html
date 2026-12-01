@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Confirm it’s you · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/secure.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/send/review/index.html" aria-label="Back to review">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Authorize transfer</p>
+      <span style="min-width:44px" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll auth" id="scroll">
+
+    <!-- Transaction summary -->
+    <section class="auth__summary" aria-label="Transfer summary">
+      <p class="auth__label">Sending</p>
+      <p class="auth__amount" id="auth-amount"></p>
+      <p class="auth__to" id="auth-to"></p>
+      <p class="auth__total" id="auth-total"></p>
+    </section>
+
+    <div class="auth__head">
+      <h1 class="app-h1" id="auth-title">Confirm it’s you.</h1>
+      <p class="app-lede">Enter your transaction PIN to approve this payment.</p>
+    </div>
+
+    <!-- PIN indicators: dots only. Digits are never rendered. -->
+    <div class="pin" id="pin" role="group" aria-label="Transaction PIN, 4 digits">
+      <span class="pin__dot"></span><span class="pin__dot"></span><span class="pin__dot"></span><span class="pin__dot"></span>
+    </div>
+
+    <!-- Feedback area with reserved height, so the layout does not jump -->
+    <div class="auth__feedback">
+      <p class="auth__error" id="auth-error" role="alert" hidden></p>
+      <div class="auth-note auth-note--warning" id="auth-warning" hidden>
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg>
+        <p><strong>Security check</strong>One more incorrect PIN will pause transfer authorization for your security.</p>
+      </div>
+      <div class="auth-note auth-note--error" id="auth-locked" role="alert" hidden>
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg>
+        <p><strong>Authorization paused</strong>Too many incorrect PINs. For your security, this transfer can’t be approved right now. Contact Tallo support to continue.</p>
+      </div>
+    </div>
+
+    <!-- Numeric keypad -->
+    <div class="keypad auth__keys" id="keys" role="group" aria-label="PIN keypad">
+      <button type="button" class="key" data-k="1">1</button>
+      <button type="button" class="key" data-k="2">2</button>
+      <button type="button" class="key" data-k="3">3</button>
+      <button type="button" class="key" data-k="4">4</button>
+      <button type="button" class="key" data-k="5">5</button>
+      <button type="button" class="key" data-k="6">6</button>
+      <button type="button" class="key" data-k="7">7</button>
+      <button type="button" class="key" data-k="8">8</button>
+      <button type="button" class="key" data-k="9">9</button>
+      <span aria-hidden="true"></span>
+      <button type="button" class="key" data-k="0">0</button>
+      <button type="button" class="key key--icon" data-k="del" aria-label="Delete last digit">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-delete"/></svg>
+      </button>
+    </div>
+
+    <!-- Optional biometric action, shown where the device supports it -->
+    <button type="button" class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block auth__bio" id="bio" hidden>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg>
+      <span class="ds-btn__label">Use biometrics</span>
+    </button>
+
+    <p class="app-status" id="auth-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Mock device authentication prompt -->
+  <div class="app-scrim" id="dev-scrim" hidden></div>
+  <section class="dev" id="dev" role="dialog" aria-modal="true" aria-labelledby="dev-title" hidden>
+    <div class="dev__icon" id="dev-icon">
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg>
+    </div>
+    <h2 class="ds-sheet__title" id="dev-title">Verify it’s you</h2>
+    <p class="app-lede" id="dev-copy" style="font-size: var(--type-body-sm-size)" role="status">Use your fingerprint or face to approve this payment.</p>
+    <button type="button" class="ds-btn ds-btn--ghost ds-btn--lg ds-btn--block" id="dev-cancel">Cancel</button>
+  </section>
+
+  <div class="app-toast" id="toast-host"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/send/authorize/authorize.js"></script>
+</body>
+</html>

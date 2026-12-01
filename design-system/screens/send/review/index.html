@@ -63,32 +63,6 @@
     </a>
   </footer>
 
-  <!-- Transaction authentication -->
-  <div class="app-scrim" id="auth-scrim" hidden></div>
-  <section class="app-sheet" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
-    <div class="ds-sheet__grabber" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <h2 class="ds-sheet__title" id="auth-title">Authorise transfer</h2>
-      <button class="ds-btn ds-btn--icon ds-btn--ghost" id="auth-close" type="button" aria-label="Close">
-        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg>
-      </button>
-    </div>
-    <p class="app-lede" id="auth-copy" style="font-size: var(--type-body-sm-size)"></p>
-    <form id="auth-form" novalidate style="display:flex;flex-direction:column;gap:var(--space-12)">
-      <div class="ds-field">
-        <label class="ds-field__label" for="pin">Transaction PIN</label>
-        <div class="ds-control" id="pin-control">
-          <input class="ds-input" id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="4 digits" aria-describedby="pin-hint">
-        </div>
-        <p class="ds-field__hint" id="pin-hint">Prototype only. Any 4 digits except 0000 are accepted.</p>
-      </div>
-      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="auth-submit" type="submit" disabled>
-        <span class="ds-btn__label">Send money</span>
-        <span class="ds-spinner" aria-hidden="true"></span>
-      </button>
-    </form>
-  </section>
-
 </div>
 <script src="/screens/shared/tallo.js"></script>
 <script src="/screens/send/review/review.js"></script>

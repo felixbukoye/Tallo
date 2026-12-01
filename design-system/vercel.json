@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "redirects": [
+    { "source": "/", "destination": "/screens/welcome/index.html", "permanent": false },
+    { "source": "/play", "destination": "/screens/welcome/index.html", "permanent": false },
+    { "source": "/welcome", "destination": "/screens/welcome/index.html", "permanent": false },
+    { "source": "/docs", "destination": "/index.html", "permanent": false }
+  ]
+}
