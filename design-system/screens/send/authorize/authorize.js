@@ -137,7 +137,7 @@
     if (run !== bioRun) return;          // cancelled while the prompt was open
 
     if (result.ok) {
-      els.devCopy.textContent = 'Mock check complete. Starting the local simulation.';
+      els.devCopy.textContent = 'Check complete.';
       grant();
       return;
     }

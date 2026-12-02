@@ -16,7 +16,7 @@
     : (category.id === 'other' ? null : choices[0] || null);
   const state = {
     biller: initialBiller,
-    customerReference: initialBiller ? initialBiller.demoReference : '',
+    customerReference: initialBiller ? initialBiller.exampleReference : '',
     amount: '',
     error: '',
   };
@@ -64,7 +64,7 @@
       const selected = B.billerById(button.dataset.biller);
       if (!selected || selected.category !== category.id) return;
       state.biller = selected;
-      state.customerReference = selected.demoReference;
+      state.customerReference = selected.exampleReference;
       state.error = '';
       render();
     }));
@@ -80,7 +80,7 @@
     renderProviders();
     els.customerLabel.textContent = state.biller ? state.biller.accountLabel : 'Customer or account reference';
     if (els.customerReference.value !== state.customerReference) els.customerReference.value = state.customerReference;
-    els.customerReference.placeholder = state.biller ? `e.g. ${state.biller.demoReference}` : 'Select a biller first';
+    els.customerReference.placeholder = state.biller ? `e.g. ${state.biller.exampleReference}` : 'Select a biller first';
     els.customerReference.disabled = !state.biller;
     els.customerHint.textContent = state.biller
       ? 'Use the reference from your bill.'

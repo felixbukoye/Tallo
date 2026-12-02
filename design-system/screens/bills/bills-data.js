@@ -15,24 +15,24 @@
   const BILLERS = [
     {
       id: 'metro-power', category: 'electricity', name: 'Metro Power', service: 'Electricity',
-      accountLabel: 'Meter number', demoReference: 'DEMO-MTR-4821',
+      accountLabel: 'Meter number', exampleReference: 'MTR-4821',
       lastActivity: { date: 'Nov 26', amount: 62.40 },
     },
     {
       id: 'connectnet-fibre', category: 'internet', name: 'ConnectNet Fibre', service: 'Internet',
-      accountLabel: 'Subscriber ID', demoReference: 'DEMO-NET-6038',
+      accountLabel: 'Subscriber ID', exampleReference: 'NET-6038',
     },
     {
       id: 'viewplus-cable', category: 'cable', name: 'ViewPlus Cable', service: 'Cable TV',
-      accountLabel: 'Smartcard number', demoReference: 'DEMO-TV-4106',
+      accountLabel: 'Smartcard number', exampleReference: 'TV-4106',
     },
     {
       id: 'city-water', category: 'other', name: 'City Water', service: 'Water',
-      accountLabel: 'Customer number', demoReference: 'DEMO-WTR-2974',
+      accountLabel: 'Customer number', exampleReference: 'WTR-2974',
     },
     {
       id: 'brightsteps-school', category: 'other', name: 'BrightSteps School', service: 'School fees',
-      accountLabel: 'Student reference', demoReference: 'DEMO-SCH-5128',
+      accountLabel: 'Student reference', exampleReference: 'SCH-5128',
     },
   ];
 

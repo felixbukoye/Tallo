@@ -1285,3 +1285,32 @@
 [class*="-status"]:not([class*="__body"]) {
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   Modern pass: accents and surfaces
+   ========================================================================== */
+
+/* A page sets data-tone once (on body). Its primary actions take that accent,
+   and disabled actions keep the neutral disabled fill. */
+[data-tone] .ds-btn--primary { --btn-bg: var(--tone); }
+[data-tone] .ds-btn--primary:hover:not(:disabled) { --btn-bg: color-mix(in srgb, var(--tone) 86%, #000); }
+[data-tone] .ds-btn--primary:active:not(:disabled) { --btn-bg: color-mix(in srgb, var(--tone) 72%, #000); }
+[data-tone] .ds-btn--primary:disabled, [data-tone] .ds-btn--primary.is-disabled { --btn-bg: var(--color-interactive-disabled-fill); }
+
+/* Cards: white surface, soft lift, larger corners */
+.ds-card {
+  border-color: var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Fields: taller, rounder, with a gentle lift */
+.ds-control {
+  min-height: 52px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+.ds-control:focus-within { box-shadow: 0 0 0 3px var(--color-pink-100), var(--shadow-xs); }
+[data-tone] .ds-control:focus-within { border-color: var(--tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent); }
+[data-tone] .ds-control:focus-within > .ds-icon { color: var(--tone); }
+[data-tone] .sect a { color: var(--tone); }

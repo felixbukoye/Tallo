@@ -70,7 +70,7 @@
 
   const transaction = (data) => {
     const isIncoming = data.amount > 0;
-    const reference = data.reference || `TLO-${data.id.toUpperCase()}-MOCK`;
+    const reference = data.reference || `TLO-${data.id.toUpperCase()}`;
     return {
       status: 'posted',
       type: isIncoming ? 'credit' : 'payment',
@@ -196,7 +196,7 @@
 
   // Local-only failure used by the outcome rule. No bank is contacted.
   const MOCK_ERROR = {
-    code: 'DEMO_SIMULATION_FAILED',
+    code: 'TRANSFER_NOT_COMPLETED',
     title: 'We couldn’t complete this transfer',
     message: 'No money was moved.',
     retryable: true,

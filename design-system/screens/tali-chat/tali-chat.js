@@ -34,12 +34,12 @@
     skeleton: $('tali-skeleton'),
   };
 
+  // FAQ cards: the question, its icon, and the activity accent it belongs to.
   const SUGGESTIONS = [
-    'Where did my money go this month?',
-    'How much did I receive this week?',
-    'Which subscriptions am I paying for?',
-    'Am I spending more on food?',
-    'Send $150 to Tunde.',
+    { q: 'Where did my money go this month?', icon: 'i-trending-up', tone: 'pink' },
+    { q: 'How much did I receive this week?', icon: 'i-banknote', tone: 'green' },
+    { q: 'Which subscriptions am I paying for?', icon: 'i-repeat', tone: 'blue' },
+    { q: 'Am I spending more on food?', icon: 'i-utensils', tone: 'orange' },
   ];
 
   // ?state=tali-unavailable simulates a failed local reply so the retry path
@@ -179,7 +179,7 @@
      Retry control. Retrying re-runs the same question; without the simulated
      flag the second attempt succeeds. */
   function addUnavailableMessage(question) {
-    const text = 'Tali isn’t available right now. Nothing was sent, no data left this device, and your question is still in the box below.';
+    const text = 'Tali isn’t available right now. Your question wasn’t sent.';
     const wrapper = addTaliMessage(text, [], 'unavailable');
     const retryRow = document.createElement('div');
     retryRow.className = 'tali-retry';
@@ -203,10 +203,6 @@
       }, 900);
     });
     retryRow.appendChild(retry);
-    const help = document.createElement('p');
-    help.className = 'tali-retry__note';
-    help.textContent = 'If retrying does not work, try again in a moment or use the support information. Tali can’t reach a live service right now.';
-    retryRow.appendChild(help);
     wrapper.insertBefore(retryRow, wrapper.querySelector('.tali-msg__meta'));
     return wrapper;
   }
@@ -251,15 +247,19 @@
 
   function renderSuggestions() {
     els.suggestionsList.replaceChildren();
-    SUGGESTIONS.forEach((question) => {
+    SUGGESTIONS.forEach(({ q: question, icon, tone }) => {
       const button = document.createElement('button');
       button.className = 'tali-suggestion';
       button.type = 'button';
+      button.dataset.tone = tone;
       button.setAttribute('data-q', question);
+      const tile = document.createElement('span');
+      tile.className = 'tali-suggestion__icon';
+      tile.innerHTML = `<svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#${icon}"/></svg>`;
       const label = document.createElement('span');
       label.className = 'tali-suggestion__q';
       label.textContent = question;
-      button.appendChild(label);
+      button.append(tile, label);
       button.addEventListener('click', () => {
         els.input.value = question;
         resizeTextarea();
@@ -301,31 +301,31 @@
       && !/\b(pending|status|went through|went thru|failed|missing|fraud|scam|dispute)\b/.test(lower)) {
       return {
         variant: 'action',
-        text: 'I can prepare that transfer as a draft, but I can’t send it. Review the details, then finish it yourself in the normal flow with your PIN. Nothing moves until you approve it.',
+        text: 'I can prepare this transfer as a draft, but I can’t send it. You approve it with your PIN.',
         actions: [{ label: 'Review the prepared draft', href: '/screens/tali-action/index.html' }],
       };
     }
     if (/\b(fraud|fraudulent|scam|dispute|unauthori[sz]ed|not mine|stolen|compromised)\b/.test(lower)) {
       return {
         variant: 'support',
-        text: 'If you suspect fraud or an unauthorized transaction, use the official support contact inside your real Tallo account or contact your bank using a verified number. Don’t share a PIN, password, or one-time code. I can’t freeze an account, open a dispute, or verify a real transaction from this app.',
+        text: 'Don’t share your PIN, password or one-time code. Contact Tallo support or your bank using a verified number. I can’t freeze accounts or open disputes.',
         actions: [{ label: 'View fraud and dispute guidance', href: '/screens/support/index.html#fraud' }],
       };
     }
     if (/\b(pending|not sure|uncertain|don.t recognize|don’t recognize|unknown charge|did .* go through|status of .*transfer|where is .*transfer|is .* real)\b/.test(lower)) {
       return {
         variant: 'support',
-        text: 'I can’t confirm whether a real transaction is authorized or check its live status from the short history. I won’t guess. Review the recorded activity; for a real account concern, use the official support information in your account. Tali cannot retry or start a payment.',
+        text: 'I can’t confirm live status or authorization from this history. Check your activity, or use verified support for a real account concern.',
         actions: [
           { label: 'Review activity', href: '/screens/activity/index.html' },
           { label: 'Fraud and dispute guidance', href: '/screens/support/index.html#fraud' },
         ],
       };
     }
-    if (/\b(not in (?:the )?sample(?: history)?|not recorded|can.t find|cannot find|missing from (?:the )?history)\b/.test(lower)) {
+    if (/\b(not in (?:the )?history|not recorded|can.t find|cannot find|missing from (?:the )?history)\b/.test(lower)) {
       return {
         variant: 'insufficient',
-        text: 'There isn’t enough information to identify a transaction that is missing from this short history. The history is incomplete, so a missing entry does not prove that no activity occurred. I won’t invent a merchant, amount, or status.',
+        text: 'I can’t identify that transaction. This history is short, so a missing entry doesn’t mean there was no activity.',
         actions: [
           { label: 'Open activity', href: '/screens/activity/index.html' },
           { label: 'Privacy and data settings', href: '/screens/settings/index.html#settings-preferences-title' },
@@ -335,7 +335,7 @@
     if (/\b(provider|bank service|live status|live balance|connected to my bank|real time|real-time|connection unavailable|service unavailable)\b/.test(lower)) {
       return {
         variant: 'support',
-        text: 'Bank, bill and mobile-network services aren’t available here. I can only explain the local your data shown here. For a real service, use verified support details in your official account.',
+        text: 'Bank, bill and airtime services aren’t connected here. Use verified support in your official account.',
         actions: [{ label: 'View support information', href: '/screens/support/index.html' }],
       };
     }
@@ -360,11 +360,11 @@
       || ['category', 'spending', 'recurring', 'trends'].includes(context)
       || /\b(money|where did|transaction|spend(?:ing)?|spent|income|received|purchase|subscription|recurring|merchant|food|dining|balance)\b/.test(lower);
     if (asksAboutActivity && (!P || !P.get().aiTransactionConsent)) {
-      return 'Tali’s access to transaction data is off. Review Privacy and AI data consent in Settings to change this choice. Tali uses data stored on this device only.';
+      return 'Transaction access is off. Change it in Settings under Privacy and AI data consent.';
     }
 
     if (/\b(transaction|charge|payment|transfer|receipt|merchant)\b/.test(lower) && context !== 'transaction' && !contextTransaction) {
-      return 'I can’t identify which transaction you mean from that question alone. Open Activity and choose a record so I can refer to the right entry. This short dataset is incomplete, so I won’t invent a merchant, amount, or status.';
+      return 'Which transaction? Open Activity and choose a record so I can refer to it.';
     }
 
     const month = contextMonth || (A && A.REPORT_MONTHS[0]);
@@ -375,56 +375,56 @@
     }
     if (context === 'category' && A && T) {
       const current = A.categoryTotal(month, contextCategory.name);
-      if (!current.count) return `There are no ${contextCategory.name.toLowerCase()} purchases in your history for ${monthName}. This short history is incomplete, so that does not mean there was no spending.`;
-      return `Your history shows ${T.money(current.amount)} in ${contextCategory.name.toLowerCase()} across ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'} for ${monthName}. That is ${current.share.toFixed(1)}% of spending recorded yet. The month is incomplete, so I can’t give a full-month total or a reliable month-to-month comparison.`;
+      if (!current.count) return `No ${contextCategory.name.toLowerCase()} purchases recorded for ${monthName}. That doesn’t mean there was no spending.`;
+      return `${T.money(current.amount)} in ${contextCategory.name.toLowerCase()} across ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'} for ${monthName}, ${current.share.toFixed(1)}% of recorded spending. The month is incomplete, so I can’t give a full-month total.`;
     }
     if (context === 'spending' && A && T) {
       const records = A.monthTransactions(month).filter(A.isSpending);
       const categories = A.categoryTotals(month).slice(0, 2);
       const leaders = categories.map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
-      if (!records.length) return `No purchases or bills for ${monthName} appear in your history. This history is incomplete, so it can’t confirm that spending was zero.`;
-      return `Your history shows ${T.money(A.spendTotal(month))} across ${records.length} recorded purchases for ${monthName}. The largest categories yet are ${leaders || 'not available'}. This is not a full-month total, and there isn’t enough complete history to compare months.`;
+      if (!records.length) return `No purchases or bills recorded for ${monthName}. That doesn’t mean spending was zero.`;
+      return `${T.money(A.spendTotal(month))} across ${records.length} recorded purchases for ${monthName}. Largest so far: ${leaders || 'not available'}. This isn’t a full-month total.`;
     }
     if (context === 'recurring' && A && T) {
       const items = A.recurringPayments();
-      if (!items.length) return 'I can’t confirm a recurring-payment pattern from your history. It doesn’t contain repeated, dated subscription or bill payments across enough months, so I won’t estimate a monthly total or next payment date. That also doesn’t prove there are no recurring payments.';
+      if (!items.length) return 'No repeated payments found in this history, so I can’t estimate a monthly total or next payment date.';
       const total = items.reduce((sum, item) => sum + item.typicalAmount, 0);
       const names = items.slice(0, 3).map((item) => item.name).join(', ');
-      return `I found ${items.length} merchants with repeated monthly charges in the history. Together they average ${T.money(total)} a month: ${names}. These are pattern-based estimates; manage or cancel payments directly with the merchant.`;
+      return `${items.length} merchants show repeated monthly charges, averaging ${T.money(total)} a month: ${names}. Manage or cancel these with the merchant.`;
     }
     if (context === 'trends' && A) {
       const priorMonth = A.previousMonth(month);
-      return `There isn’t enough complete history to compare ${monthName} with ${A.monthLabel(priorMonth)}. Your history spans only a few dates, so I won’t infer a change in spending or cash flow.`;
+      return `There isn’t enough history to compare ${monthName} with ${A.monthLabel(priorMonth)}.`;
     }
     if (A && T) {
       const defaultMonth = A.REPORT_MONTHS[0];
       if (lower.includes('money go') || lower.includes('spending') || lower.includes('spent')) {
         const records = A.monthTransactions(defaultMonth).filter(A.isSpending);
         const categories = A.categoryTotals(defaultMonth).slice(0, 2).map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
-        if (!records.length) return `No purchases or bills for ${A.monthLabel(defaultMonth)} appear in your history. That is not enough to say spending was zero.`;
-        return `Your history shows ${T.money(A.spendTotal(defaultMonth))} across ${records.length} recorded purchases for ${A.monthLabel(defaultMonth)}. The largest recorded categories are ${categories || 'not available'}. This is not a full-month total.`;
+        if (!records.length) return `No purchases or bills recorded for ${A.monthLabel(defaultMonth)}.`;
+        return `${T.money(A.spendTotal(defaultMonth))} across ${records.length} recorded purchases for ${A.monthLabel(defaultMonth)}. Largest so far: ${categories || 'not available'}. This isn’t a full-month total.`;
       }
       if (lower.includes('receive') || lower.includes('income')) {
         const incoming = T.TRANSACTIONS.filter(A.isInflow);
         if (!incoming.length) return 'No incoming transactions appear in your history, so I can’t calculate an income total.';
         const total = incoming.reduce((sum, transaction) => sum + transaction.amount, 0);
         const dates = incoming.map((transaction) => `${T.money(transaction.amount)} on ${A.formatDate(transaction.date, { year: true })}`).join(', ');
-        return `Your history records ${T.money(total)} coming in (${dates}). It is too short to calculate a reliable weekly or monthly income total.`;
+        return `${T.money(total)} came in (${dates}). Too short for a reliable weekly or monthly income figure.`;
       }
       if (lower.includes('subscription') || lower.includes('recurring')) {
         const items = A.recurringPayments();
         return items.length
-          ? `I found ${items.length} confirmed repeated charge patterns, averaging ${T.money(items.reduce((sum, item) => sum + item.typicalAmount, 0))} a month. These are detected from the available records, not cancellation controls.`
-          : 'I can’t confirm recurring payments from this short history. I need repeated, dated subscription or bill payments before estimating a pattern or next date.';
+          ? `${items.length} repeated charge patterns, averaging ${T.money(items.reduce((sum, item) => sum + item.typicalAmount, 0))} a month. Manage them with each merchant.`
+          : 'No recurring payments found in this history.';
       }
       if (lower.includes('food') || lower.includes('dining')) {
         const dining = A.categoryTotal(defaultMonth, 'Dining');
-        if (!dining.count) return `No Dining purchases for ${A.monthLabel(defaultMonth)} appear in your history. It is incomplete, so that doesn’t prove there was no spending.`;
-        return `Your history shows ${T.money(dining.amount)} across ${dining.count} recorded Dining ${dining.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(defaultMonth)} (${dining.share.toFixed(1)}% of recorded spending). There isn’t enough history to compare months.`;
+        if (!dining.count) return `No Dining purchases recorded for ${A.monthLabel(defaultMonth)}.`;
+        return `${T.money(dining.amount)} across ${dining.count} recorded Dining ${dining.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(defaultMonth)} (${dining.share.toFixed(1)}% of recorded spending).`;
       }
     }
     if (!P || !P.get().aiTransactionConsent) return 'I can help with general money questions. To ask about account activity, review Privacy and AI data consent in Settings.';
-    return 'I can explain only the transaction history shown here. It is short and incomplete, so I’ll say when there isn’t enough information instead of estimating or inventing details.';
+    return 'I can only explain the transaction history shown here.';
   }
 
   /* Privacy sheet: how Tali uses transaction data, with both switches in one
@@ -437,10 +437,9 @@
     const explain = document.createElement('dl');
     explain.className = 'tali-privacy__facts';
     [
-      ['Where data comes from', 'Only the short history activity stored in this browser. No bank, card or provider is connected.'],
-      ['What Tali reads', 'Merchant, category, amount and date for the transactions, and only when transaction access is on.'],
-      ['What Tali never does', 'Move money, start a payment, change a balance, or share data with another service.'],
-      ['Storage', 'Saved chats and preferences stay in this browser. Clearing history deletes them.'],
+      ['Data source', 'Activity saved in this browser. No bank or card is connected.'],
+      ['What Tali reads', 'Merchant, category, amount and date, when transaction access is on.'],
+      ['What Tali never does', 'Move money, start payments or change balances.'],
     ].forEach(([label, value]) => {
       const row = document.createElement('div');
       row.className = 'tali-privacy__fact';
@@ -496,31 +495,31 @@
     const insightToggle = makeToggle({
       id: 'tali-insights-toggle',
       title: 'Financial insights',
-      description: 'Let Tali summarise spending, categories and recurring payments in chat and on Home.',
+      description: 'Spending summaries in chat and on Home.',
       checked: prefs.taliInsights,
       onChange: (enabled) => {
         if (P) P.update({ taliInsights: enabled });
         T.toast(enabled ? 'Insights on' : 'Insights off', enabled
           ? 'Tali can summarise the activity again.'
-          : 'Tali will stop producing spending insights. Chats already saved stay in this browser.');
+          : 'Tali won’t produce spending insights.');
       },
     });
     const consentToggle = makeToggle({
       id: 'tali-consent-toggle',
       title: 'Allow transaction data in answers',
-      description: 'Required before Tali can mention a specific transaction, amount or category.',
+      description: 'Lets Tali mention specific transactions and amounts.',
       checked: prefs.aiTransactionConsent,
       onChange: (enabled) => {
         if (P) P.update({ aiTransactionConsent: enabled });
         T.toast(enabled ? 'Transaction access on' : 'Transaction access off', enabled
           ? 'Tali can refer to the records shown in Activity.'
-          : 'Tali will answer generally rather than about your activity.');
+          : 'Tali answers in general terms only.');
       },
     });
 
     const support = document.createElement('p');
     support.className = 'tali-privacy__note';
-    support.textContent = 'Tali is read-only. It never starts or confirms a payment, and it never has enough access to move money.';
+    support.textContent = 'Tali is read-only. It can’t start or confirm a payment.';
 
     const link = document.createElement('a');
     link.className = 'ds-btn ds-btn--secondary ds-btn--sm ds-btn--block';
@@ -530,9 +529,7 @@
     body.append(explain, insightToggle, consentToggle, support, link);
     UI.openSheet({
       title: 'Privacy and insights',
-      eyebrow: 'Tali data controls',
       iconName: 'i-shield-check',
-      description: 'How Tali uses your data, and how to turn it off.',
       content: body,
       opener: els.history,
     });
@@ -544,8 +541,8 @@
     const saved = conversations.slice().sort((a, b) => b.updatedAt - a.updatedAt);
     if (!saved.length) {
       body.appendChild(UI.emptyState({
-        title: 'No saved conversations yet',
-        message: 'Your past Tali chats will appear here after you ask a question. History stays in this browser only.',
+        title: 'No saved chats',
+        message: 'Chats you start are kept in this browser.',
         iconName: 'i-clock',
       }));
     } else {
@@ -575,8 +572,7 @@
     newChat.textContent = 'Start a new chat';
     body.appendChild(newChat);
     UI.openSheet({
-      title: 'Conversation history', eyebrow: 'Saved on this device', iconName: 'i-clock',
-      description: 'Reopen a previous conversation or start a new one.', content: body,
+      title: 'Conversation history', iconName: 'i-clock', content: body,
     });
   }
 
@@ -584,7 +580,7 @@
     const count = conversations.length;
     const confirmed = await UI.confirm({
       title: 'Clear all Tali history?',
-      message: 'This deletes saved conversations from this device, including the chat open now. The choice cannot be undone.',
+      message: 'Deletes all saved chats on this device. This can’t be undone.',
       details: [['Saved conversations', String(count)]],
       confirmLabel: 'Clear history',
       cancelLabel: 'Keep history',
@@ -606,7 +602,7 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Clear the visible chat even if storage is unavailable. */ }
     els.suggestions.hidden = false;
     renderSuggestions();
-    toast('Tali history cleared', 'All saved chats were removed from this browser.');
+    toast('Tali history cleared', 'Saved chats were removed.');
   }
 
   function toast(title, message) {

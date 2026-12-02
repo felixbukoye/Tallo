@@ -209,12 +209,12 @@
 
   function historyDisclosure(key) {
     const rows = key ? monthTransactions(key).filter(isPosted) : sortedTransactions();
-    if (!rows.length) return `No ${key ? monthLabel(key) + ' ' : ''}transactions appear in your history.`;
+    if (!rows.length) return `No ${key ? monthLabel(key) + ' ' : ''}transactions.`;
     const dates = rows.map((transaction) => transaction.date).sort();
     const dateRange = dates[0] === dates[dates.length - 1]
       ? formatDate(dates[0], { year: true })
       : `${formatDate(dates[0], { year: true })}–${formatDate(dates[dates.length - 1], { year: true })}`;
-    return `${rows.length} transaction${rows.length === 1 ? '' : 's'} in your history${key ? ` for ${monthLabel(key)}` : ''} (${dateRange}). This is not a complete monthly history.`;
+    return `${rows.length} transaction${rows.length === 1 ? '' : 's'}${key ? ` in ${monthLabel(key)}` : ''} · ${dateRange}`;
   }
 
   function historyRange() {

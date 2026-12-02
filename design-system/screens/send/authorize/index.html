@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/screens/shared/secure.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root app-body">
+<body data-tone="pink" class="ds-root app-body">
 <div class="app" id="app">
 
   <header class="app-top">
@@ -20,7 +20,7 @@
       <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/send/review/index.html" aria-label="Back to review">
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
       </a>
-      <p class="app-top__title">authorization</p>
+      <p class="app-top__title">Authorize</p>
       <span style="min-width:44px" aria-hidden="true"></span>
     </div>
   </header>
@@ -36,8 +36,8 @@
     </section>
 
     <div class="auth__head">
-      <h1 class="app-h1" id="auth-title">Confirm the.</h1>
-      <p class="app-lede">Enter the PIN to continue. No real payment is made.</p>
+      <h1 class="app-h1" id="auth-title">Confirm your transfer</h1>
+      <p class="app-lede">Enter your PIN to continue.</p>
       <p class="app-status" style="margin-top: var(--space-8)">PIN: 1234. Never use a real PIN here.</p>
     </div>
 
@@ -86,14 +86,14 @@
     <p class="app-status" id="auth-status" role="status" aria-live="polite"></p>
   </main>
 
-  <!-- Mock device authentication prompt -->
+  <!-- Device authentication prompt -->
   <div class="app-scrim" id="dev-scrim" hidden></div>
   <section class="dev" id="dev" role="dialog" aria-modal="true" aria-labelledby="dev-title" hidden>
     <div class="dev__icon" id="dev-icon">
       <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg>
     </div>
-      <h2 class="ds-sheet__title" id="dev-title">Mock device check</h2>
-    <p class="app-lede" id="dev-copy" style="font-size: var(--type-body-sm-size)" role="status">Use your device’s fingerprint or face check to approve. No real transfer is approved.</p>
+      <h2 class="ds-sheet__title" id="dev-title">Device check</h2>
+    <p class="app-lede" id="dev-copy" style="font-size: var(--type-body-sm-size)" role="status">Use your fingerprint or face check to approve.</p>
     <button type="button" class="ds-btn ds-btn--ghost ds-btn--lg ds-btn--block" id="dev-cancel">Cancel</button>
   </section>
 
