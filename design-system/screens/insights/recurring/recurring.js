@@ -28,7 +28,6 @@
     $('recurring-count').textContent = items.length ? `${items.length} ${items.length === 1 ? 'payment' : 'payments'}` : 'None confirmed';
     $('recurring-empty').hidden = items.length > 0;
     $('recurring-list').hidden = items.length === 0;
-    $('ask-tali').hidden = false;
 
     $('recurring-chart').innerHTML = items.length ? items.map((item) => `
       <div class="recurring-bar" role="img" aria-label="${item.name}: ${T.money(item.typicalAmount)} monthly">
@@ -44,17 +43,11 @@
       const category = A.getCategory(item.category);
       return `
         <a class="recurring-row" href="/screens/activity/index.html?merchant=${encodeURIComponent(item.id)}&amp;recurring=1" aria-label="${item.name}, typically ${T.money(item.typicalAmount)} monthly, last charged ${lastDate}${nextDate ? `, ${nextDate.replace(' · ', '')}` : ''}">
-          <span class="category-icon category-icon--${category.tone}">${T.icon(item.icon, 20)}</span>
+          <span class="category-icon" data-tone="${category.tone}">${T.icon(item.icon, 20)}</span>
           <span class="recurring-row__main"><span class="recurring-row__name">${item.name}</span><span class="recurring-row__meta">${item.frequency} · ${category.name}</span><span class="recurring-row__dates">Last transaction ${lastDate}${nextDate}</span></span>
           <span class="recurring-row__amount">${T.money(item.typicalAmount)}<br><span class="recurring-row__meta">typical</span></span>
         </a>`;
     }).join('');
-
-    const contextNames = items.map((item) => `${item.name} ${T.money(item.typicalAmount)}`).join(', ');
-    const ask = items.length
-      ? `Explain my recurring payments: ${contextNames}.`
-      : 'Can you check whether there is enough history to identify recurring payments?';
-    $('ask-tali').href = `/screens/tali-chat/index.html?${new URLSearchParams({ context: 'recurring', ask, back: '/screens/insights/recurring/index.html' }).toString()}`;
   }
 
   if (previewLoading) {
@@ -62,7 +55,6 @@
     $('recurring-total-section').hidden = true;
     $('recurring-list-section').hidden = true;
     $('recurring-notice').hidden = true;
-    $('ask-tali').hidden = true;
     $('recurring-empty').hidden = true;
     setTimeout(render, 900);
   } else {

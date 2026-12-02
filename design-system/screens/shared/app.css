@@ -443,7 +443,7 @@
   width: 32px;
   height: 3px;
   border-radius: 0 0 3px 3px;
-  background: var(--color-pink-600);
+  background: var(--tone, var(--color-pink-600));
   transition: left var(--motion-duration-screen) var(--motion-easing-decelerate);
 }
 .tabbar__item {
@@ -460,7 +460,11 @@
   text-decoration: none;
   transition: color 200ms var(--motion-easing-standard);
 }
-.tabbar__item[aria-current="page"] { color: var(--color-pink-600); font-weight: 600; }
+/* Each tab carries its feature accent (data-tone), so the icon keeps that
+   accent on every screen where it appears; the current tab shows it on its
+   label too. Screens without data-tone keep the brand pink. */
+.tabbar__item .ds-icon { color: var(--tone, var(--color-neutral-500)); }
+.tabbar__item[aria-current="page"] { color: var(--tone, var(--color-pink-600)); font-weight: 600; }
 .tabbar__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-md); }
 
 /* Toast host */

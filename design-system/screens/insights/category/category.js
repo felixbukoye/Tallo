@@ -35,7 +35,6 @@
     empty: $('category-empty'),
     emptyCopy: $('empty-copy'),
     emptyIcon: $('empty-category-icon'),
-    ask: $('ask-tali'),
     chartSection: $('category-chart-section'),
     metrics: $('category-metrics'),
     largestSection: $('largest-section'),
@@ -113,9 +112,11 @@
     els.back.href = `/screens/insights/index.html?month=${encodeURIComponent(selectedMonth)}`;
     els.monthLabel.textContent = A.monthLabel(selectedMonth);
     els.name.textContent = category.name;
-    els.icon.className = `category-icon category-icon--${category.tone}`;
+    els.icon.className = 'category-icon';
+    els.icon.dataset.tone = category.tone;
     els.icon.innerHTML = T.icon(category.icon, 20);
-    els.emptyIcon.className = `category-icon category-icon--${category.tone}`;
+    els.emptyIcon.className = 'category-icon';
+    els.emptyIcon.dataset.tone = category.tone;
     els.emptyIcon.innerHTML = T.icon(category.icon, 24);
     els.summary.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(selectedMonth)} · so far`;
     els.total.textContent = money(total);
@@ -125,11 +126,6 @@
     els.frequency.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'}`;
     els.average.textContent = details.count ? money(total / details.count) : '—';
     els.emptyCopy.textContent = `No ${category.name.toLowerCase()} purchases appear in your history for ${A.monthLabel(selectedMonth)}. The history is incomplete, so this does not mean there was no spending.`;
-    els.ask.querySelector('.ask__title').textContent = `Ask Tali about ${category.name}`;
-    els.ask.querySelector('.ask__sub').textContent = `Explore your ${category.name.toLowerCase()} spending in ${A.monthLabel(selectedMonth)}.`;
-    const ask = `How much did I spend on ${category.name} in ${A.monthLabel(selectedMonth)}?`;
-    const back = `/screens/insights/category/index.html?category=${encodeURIComponent(category.slug)}&month=${encodeURIComponent(selectedMonth)}`;
-    els.ask.href = `/screens/tali-chat/index.html?${new URLSearchParams({ context: 'category', category: category.name, month: selectedMonth, ask, back }).toString()}`;
 
     const unavailable = !hasData;
     els.empty.hidden = !unavailable;
@@ -139,7 +135,6 @@
     els.metrics.hidden = unavailable;
     els.largestSection.hidden = unavailable;
     els.merchantSection.hidden = unavailable;
-    els.ask.hidden = unavailable;
     if (unavailable) {
       renderMonthOptions();
       return;

@@ -7,11 +7,11 @@
   const AS_OF_DATE = '2026-12-02';
   const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const CATEGORY_PRESENTATION = {
-    dining: { icon: 'i-utensils', tone: 'food' },
-    entertainment: { icon: 'i-tv', tone: 'entertainment' },
-    utilities: { icon: 'i-zap', tone: 'bills' },
-    income: { icon: 'i-banknote', tone: 'income' },
-    transfer: { icon: 'i-send', tone: 'transfer' },
+    dining: { icon: 'i-utensils' },
+    entertainment: { icon: 'i-tv' },
+    utilities: { icon: 'i-zap' },
+    income: { icon: 'i-banknote' },
+    transfer: { icon: 'i-send' },
   };
 
   const monthKey = (transaction) => String(transaction.date || '').slice(0, 7);
@@ -30,7 +30,8 @@
       name,
       slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       icon: presentation.icon || sample.icon || 'i-receipt',
-      tone: presentation.tone || 'other',
+      // One accent per category everywhere: the same map the activity rows use.
+      tone: T.toneFor(name),
     };
   });
   const CATEGORY_BY_SLUG = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category]));
@@ -106,7 +107,7 @@
       name: sample ? sample.category : value || 'Other',
       slug: lower.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other',
       icon: presentation.icon || (sample && sample.icon) || 'i-receipt',
-      tone: presentation.tone || 'other',
+      tone: T.toneFor(sample ? sample.category : value),
     };
   }
 

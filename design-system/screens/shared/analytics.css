@@ -93,14 +93,7 @@
 .category-row:active, .merchant-row:active, .transaction-row:active, .recurring-row:active { background: var(--color-interactive-pressed); }
 .category-row:focus-visible, .merchant-row:focus-visible, .transaction-row:focus-visible, .recurring-row:focus-visible { position: relative; z-index: 1; outline: none; box-shadow: var(--shadow-focus); }
 .category-row { min-height: 76px; }
-.category-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-neutral-100); color: var(--color-neutral-700); }
-.category-icon--food { background: var(--color-orange-50); color: var(--color-orange-600); }
-.category-icon--entertainment { background: var(--color-info-50); color: var(--color-info-600); }
-.category-icon--bills { background: var(--color-neutral-100); color: var(--color-neutral-700); }
-.category-icon--groceries { background: var(--color-success-50); color: var(--color-success-600); }
-.category-icon--transport { background: var(--color-info-50); color: var(--color-info-600); }
-.category-icon--shopping { background: var(--color-warning-50); color: var(--color-warning-700); }
-.category-icon--health { background: var(--color-coral-50); color: var(--color-coral-600); }
+.category-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-700)); }
 .category-row__main, .merchant-row__main, .transaction-row__body, .recurring-row__main { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: var(--space-4); }
 .category-row__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
 .category-row__name, .merchant-row__name, .transaction-row__name, .recurring-row__name { overflow: hidden; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
@@ -108,14 +101,7 @@
 .category-row__bottom { display: flex; align-items: center; gap: var(--space-12); }
 .category-row__share { flex: none; color: var(--color-text-secondary); font-size: var(--type-caption-size); }
 .category-progress { display: block; flex: 1; min-width: 36px; height: 5px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-neutral-100); }
-.category-progress__fill { display: block; width: var(--bar, 0%); height: 100%; border-radius: inherit; background: var(--color-neutral-500); }
-.category-progress__fill--food { background: var(--color-orange-500); }
-.category-progress__fill--entertainment { background: var(--color-info-500); }
-.category-progress__fill--bills { background: var(--color-neutral-600); }
-.category-progress__fill--groceries { background: var(--color-success-500); }
-.category-progress__fill--transport { background: var(--color-info-500); }
-.category-progress__fill--shopping { background: var(--color-warning-500); }
-.category-progress__fill--health { background: var(--color-coral-500); }
+.category-progress__fill { display: block; width: var(--bar, 0%); height: 100%; border-radius: inherit; background: var(--tone, var(--color-neutral-500)); }
 .category-row__chevron { flex: none; color: var(--color-neutral-400); }
 .merchant-row { min-height: 68px; }
 .merchant-row[aria-label] { cursor: pointer; }
