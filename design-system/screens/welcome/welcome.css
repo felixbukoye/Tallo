@@ -88,28 +88,25 @@
 }
 .wlc__privacy .ds-icon { color: var(--color-neutral-500); }
 
-/* Staggered entrance */
+/* Staggered entrance on the shared rise keyframes. --i counts stagger steps
+   (40 ms each), so the hero composes in about a third of a second and the
+   actions are fully visible before 600 ms. */
 .enter {
-  opacity: 0;
-  transform: translateY(12px);
-  animation: wlc-enter var(--motion-duration-slow) var(--motion-easing-decelerate) forwards;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes wlc-enter {
-  to { opacity: 1; transform: none; }
+  animation: ds-rise-in var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  animation-delay: var(--motion-stagger);
 }
 
-/* Brand illustration: very subtle floating */
-.float { animation: wlc-float 7s ease-in-out infinite; }
-.float--fast { animation-duration: 5.5s; animation-delay: -1.5s; }
-.float--mid { animation-duration: 6.5s; animation-delay: -3s; }
-.float--slow { animation-duration: 8s; animation-delay: -4.5s; }
+/* Brand illustration: a 4 px drift that settles after three slow cycles. It is
+   an entrance flourish, not a permanent loop, so the screen comes to rest. */
+.float { animation: wlc-float 7s ease-in-out 3 both; }
+.float--fast { animation-duration: 5.5s; }
+.float--mid { animation-duration: 6.5s; }
+.float--slow { animation-duration: 8s; }
 @keyframes wlc-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter { opacity: 1; transform: none; animation: none; }
   .float { animation: none; }
 }

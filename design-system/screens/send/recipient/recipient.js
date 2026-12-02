@@ -4,6 +4,7 @@
   'use strict';
 
   const T = window.Tallo;
+  const UI = window.TalloUI;
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
   if (params.get('new') === '1') T.clearDraft();
@@ -81,6 +82,8 @@
     els.cta.disabled = !isComplete();
     els.cta.classList.toggle('is-loading', state.busy);
     els.cta.setAttribute('aria-busy', String(state.busy));
+    const ctaLabel = els.cta.querySelector('.ds-btn__label');
+    if (ctaLabel) ctaLabel.textContent = state.busy ? 'Checking sample name…' : 'Continue';
     els.status.hidden = !state.busy;
 
     els.people.querySelectorAll('.person').forEach((p) => {
@@ -143,6 +146,33 @@
     els.cta.focus();
   });
 
+  // Leaving a started transfer discards the draft, so it asks first.
+  const exit = document.getElementById('send-exit');
+  if (exit) {
+    exit.addEventListener('click', async (event) => {
+      const started = Boolean(state.bank || state.account || state.recentId);
+      if (!started) return; // Nothing to lose: follow the link normally.
+      event.preventDefault();
+      const saved = T.getDraft().recipient;
+      const confirmed = await UI.confirm({
+        title: 'Cancel this transfer?',
+        message: 'Your unfinished sample transfer details will be discarded. Nothing has been sent and no money has moved.',
+        details: [
+          ['Recipient', saved ? saved.name : 'Not checked yet'],
+          ['Bank', state.bank ? state.bank.name : 'Not chosen yet'],
+        ],
+        confirmLabel: 'Cancel transfer',
+        cancelLabel: 'Continue transfer',
+        iconName: 'i-triangle-alert',
+        destructive: true,
+        opener: exit,
+      });
+      if (!confirmed) return;
+      T.clearDraft();
+      window.location.href = '/screens/home/index.html';
+    });
+  }
+
   /* ---------- bank sheet ---------- */
 
   function renderList(query) {
@@ -160,7 +190,20 @@
       </button>`;
     }).join('');
     els.empty.hidden = list.length > 0;
-    els.empty.textContent = `No banks match “${query.trim()}”.`;
+    els.empty.replaceChildren();
+    if (!list.length) {
+      els.empty.appendChild(UI.emptyState({
+        title: 'No banks match that search',
+        message: `Nothing in the sample bank list matches “${query.trim()}”. Check the spelling, or clear the search to see all ${T.BANKS.length} banks.`,
+        iconName: 'i-search',
+        actionLabel: 'Clear search',
+        onAction: () => {
+          els.search.value = '';
+          renderList('');
+          els.search.focus();
+        },
+      }));
+    }
   }
 
   function openSheet() {
@@ -245,8 +288,8 @@
     }
 
     state.error = result.status === 'unavailable'
-      ? 'The name check isn’t available right now. Try again in a moment.'
-      : `We couldn’t find an account with this number at ${state.bank.name}. Check the number and try again.`;
+      ? 'The sample name check is unavailable for this demo number. Try a different sample number.'
+      : `The sample check found no name for this number at ${state.bank.name}. No bank was contacted; adjust the demo number and try again.`;
     render();
     els.acct.focus();
   });

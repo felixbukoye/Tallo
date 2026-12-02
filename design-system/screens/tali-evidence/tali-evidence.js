@@ -116,10 +116,20 @@
 
   function toggleSection(toggleEl, bodyEl, key) {
     state[key] = !state[key];
-    toggleEl.setAttribute('aria-expanded', String(state[key]));
-    bodyEl.hidden = !state[key];
+    const open = state[key];
+    toggleEl.setAttribute('aria-expanded', String(open));
     const icon = toggleEl.querySelector('use');
-    icon.setAttribute('href', state[key] ? '../../icons/sprite.svg#i-chevron-up' : '../../icons/sprite.svg#i-chevron-down');
+    icon.setAttribute('href', open ? '../../icons/sprite.svg#i-chevron-up' : '../../icons/sprite.svg#i-chevron-down');
+    // The body is a .ds-collapse grid, so height animates. Content stays in the
+    // DOM for the duration, then hidden so it leaves the tab order and a11y tree.
+    if (bodyEl.classList.contains('ds-collapse')) {
+      bodyEl.dataset.open = String(open);
+      window.clearTimeout(bodyEl._hideTimer);
+      if (open) bodyEl.hidden = false;
+      else bodyEl._hideTimer = window.setTimeout(() => { bodyEl.hidden = true; }, 200);
+    } else {
+      bodyEl.hidden = !open;
+    }
   }
 
   /* ---------- toast ---------- */

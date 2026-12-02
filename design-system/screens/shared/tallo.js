@@ -4,6 +4,10 @@
   'use strict';
 
   const ICON = '/icons/sprite.svg';
+  const PREFERENCE_STORAGE_KEY = 'tallo.preferences.v1';
+  const readSavedPreferences = () => {
+    try { return JSON.parse(localStorage.getItem(PREFERENCE_STORAGE_KEY)) || {}; } catch (error) { return {}; }
+  };
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
   // $24,850.00 — US dollars only
@@ -149,7 +153,15 @@
     host.querySelector('.ds-toast__title').textContent = title;
     host.querySelector('.ds-toast__message').textContent = message;
     clearTimeout(host._timer);
-    host._timer = setTimeout(() => { host.innerHTML = ''; }, 3200);
+    clearTimeout(host._leaveTimer);
+    const leaving = () => host.querySelector('.ds-toast')?.classList.add('is-leaving');
+    host._timer = setTimeout(() => {
+      leaving();
+      // The toast slides and fades out, then the slot clears. Under reduced
+      // motion it simply disappears.
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      host._leaveTimer = setTimeout(() => { host.innerHTML = ''; }, reduced ? 0 : 160);
+    }, 3200);
   }
 
   /* ---------- device, authorization and transfer (mock) ----------
@@ -159,20 +171,24 @@
      - Outcome rule on the whole-dollar amount: ends in 7 → pending, ends in 9 → failed, otherwise success.
      - Processing latency is a fixed mock delay. It is never shown to the user as a countdown. */
 
-  const DEVICE = { biometricsEnabled: true };
+  const savedPreferences = readSavedPreferences();
+  const DEVICE = {
+    biometricsEnabled: typeof savedPreferences.biometricEnabled === 'boolean' ? savedPreferences.biometricEnabled : true,
+  };
   const AUTH = { pinLength: 4, mockPin: '1234', maxAttempts: 3, biometricMs: 1200 };
   const LATENCY_MS = 2400;
+  const SESSION_ACTIVITY_KEY = 'tallo.session.lastActivity';
   const KEYS = { auth: 'tallo.auth', grant: 'tallo.grant', attempt: 'tallo.attempt', receipt: 'tallo.receipt' };
 
   const readJSON = (key) => { try { return JSON.parse(sessionStorage.getItem(key)) || null; } catch (e) { return null; } };
   const writeJSON = (key, value) => sessionStorage.setItem(key, JSON.stringify(value));
   const round2 = (n) => Math.round(n * 100) / 100;
 
-  // Mock error returned by the failed outcome
+  // Local-only failure used by the demo outcome rule. No bank is contacted.
   const MOCK_ERROR = {
-    code: 'BANK_NO_RESPONSE',
-    title: 'The recipient’s bank didn’t respond',
-    message: 'The transfer wasn’t completed, so no money was sent.',
+    code: 'DEMO_SIMULATION_FAILED',
+    title: 'The local simulation returned a failure',
+    message: 'No bank was contacted and no money moved.',
     retryable: true,
   };
 
@@ -268,6 +284,80 @@
     month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
   });
 
+  function configuredSessionTimeoutMs() {
+    const minutes = Number(readSavedPreferences().sessionTimeoutMinutes);
+    return ([1, 5, 10, 15].includes(minutes) ? minutes : 5) * 60 * 1000;
+  }
+
+  function readSessionActivity() {
+    try { return Number(sessionStorage.getItem(SESSION_ACTIVITY_KEY)) || 0; } catch (error) { return 0; }
+  }
+
+  function writeSessionActivity(timestamp) {
+    try { sessionStorage.setItem(SESSION_ACTIVITY_KEY, String(timestamp)); } catch (error) { /* Continue while this page remains open if storage is unavailable. */ }
+  }
+
+  function clearSessionData(why) {
+    try {
+      [SESSION_ACTIVITY_KEY, DRAFT_KEY, 'tallo.bills.demoDraft', 'tallo.bills.demoResult', 'tallo.airtime.demoDraft', 'tallo.airtime.demoReceipt', 'tallo.signin.pinFailures', KEYS.auth, KEYS.grant, KEYS.attempt, KEYS.receipt].forEach((key) => sessionStorage.removeItem(key));
+      if (why === 'signed-out') sessionStorage.removeItem('tallo.signin.identifier');
+    } catch (error) { /* Continue to secure entry even if session storage is unavailable. */ }
+  }
+
+  function endSession(reason = 'timeout') {
+    const why = reason === 'signed-out' ? 'signed-out' : 'timeout';
+    clearSessionData(why);
+    window.location.replace(`/screens/sign-in/index.html?reason=${why}`);
+  }
+
+  function startSessionGuard() {
+    const pathname = window.location && window.location.pathname;
+    if (!pathname || !pathname.startsWith('/screens/')) return;
+    const publicPrefixes = [
+      '/screens/welcome/', '/screens/sign-in/', '/screens/phone-registration/',
+      '/screens/otp-verification/', '/screens/identity-verification/', '/screens/pin-setup/',
+    ];
+    if (publicPrefixes.some((prefix) => pathname.startsWith(prefix))) return;
+
+    let redirecting = false;
+    // On timeout the current screen is locked in place with an explanation and
+    // a secure sign-in action, so the user sees why they were stopped. The
+    // redirect to sign-in happens only when they choose to sign in again.
+    const expire = () => {
+      if (redirecting) return;
+      redirecting = true;
+      clearSessionData('timeout');
+      if (window.TalloStates && typeof window.TalloStates.timeout === 'function') {
+        window.TalloStates.timeout();
+        return;
+      }
+      endSession('timeout');
+    };
+    const check = () => {
+      if (redirecting) return;
+      const last = readSessionActivity();
+      if (!last) { writeSessionActivity(Date.now()); return; }
+      if (Date.now() - last >= configuredSessionTimeoutMs()) expire();
+    };
+    const markActivity = () => {
+      if (redirecting) return;
+      const last = readSessionActivity();
+      if (last && Date.now() - last >= configuredSessionTimeoutMs()) { expire(); return; }
+      writeSessionActivity(Date.now());
+    };
+
+    check();
+    if (redirecting) return;
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach((type) => {
+      document.addEventListener(type, markActivity, { passive: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check();
+    });
+    window.addEventListener('focus', check);
+    window.setInterval(check, 15000);
+  }
+
   window.Tallo = {
     ICON, money, moneySigned, icon, maskAccount, initials,
     USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS,
@@ -276,6 +366,8 @@
     DEVICE, AUTH, MOCK_ERROR, round2, dateTime, makeReference,
     pinState, isPinLocked, checkPin, verifyBiometric,
     grantAuthorization, takeGrant, getAttempt, getReceipt,
-    startTransfer, settleTransfer, checkStatus,
+    startTransfer, settleTransfer, checkStatus, endSession,
   };
+
+  startSessionGuard();
 })();

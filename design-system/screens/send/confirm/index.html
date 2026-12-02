@@ -7,7 +7,9 @@
   <title>Confirm recipient · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app">
@@ -25,10 +27,10 @@
 
   <main class="app__scroll">
     <h1 class="app-h1">Confirm recipient.</h1>
-    <p class="app-lede" style="margin-top: var(--space-8)">Make sure these details match the person you’re sending money to.</p>
+    <p class="app-lede" style="margin-top: var(--space-8)">Review the sample recipient. No bank is contacted and no real payment is made.</p>
 
     <section class="rcard" aria-labelledby="rc-label">
-      <div class="rcard__top stg" style="--d: 0ms">
+      <div class="rcard__top stg" style="--i: 0">
         <span class="av av--lg" id="rc-av" aria-hidden="true"></span>
         <div style="min-width:0">
           <p class="rcard__label" id="rc-label">Recipient</p>
@@ -37,19 +39,19 @@
       </div>
 
       <dl class="rcard__rows" style="margin: 0">
-        <div class="rcard__row stg" style="--d: 120ms"><dt>Bank</dt><dd id="rc-bank"></dd></div>
-        <div class="rcard__row stg" style="--d: 200ms"><dt>Account</dt><dd id="rc-acct" class="num"></dd></div>
+        <div class="rcard__row stg" style="--i: 3"><dt>Bank</dt><dd id="rc-bank"></dd></div>
+        <div class="rcard__row stg" style="--i: 5"><dt>Account</dt><dd id="rc-acct" class="num"></dd></div>
       </dl>
     </section>
 
-    <div class="verified stg" style="--d: 280ms" role="status">
+    <div class="verified stg" style="--i: 5" role="status">
       <svg class="vcheck" viewBox="0 0 28 28" aria-hidden="true">
         <circle cx="14" cy="14" r="12.5" pathLength="1"/>
         <path d="M9 14.5l3.2 3.2L19 11" pathLength="1"/>
       </svg>
       <div>
-        <p class="verified__t">Account name verified</p>
-        <p class="verified__s">Confirmed just now.</p>
+        <p class="verified__t">Sample name check complete</p>
+        <p class="verified__s">Fictional demo result · not bank verified</p>
       </div>
     </div>
   </main>
@@ -65,6 +67,8 @@
 
 </div>
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script>
   (function () {
     var T = window.Tallo;

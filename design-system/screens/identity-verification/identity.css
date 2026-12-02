@@ -149,7 +149,7 @@
   padding: var(--space-20);
   border: 1px solid;
   border-radius: var(--radius-lg);
-  animation: idv-fade var(--motion-duration-base) var(--motion-easing-decelerate);
+  animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
 }
 .idv-panel .ds-icon-tile { background: var(--color-surface-default); }
 .idv-panel--error { background: var(--color-error-50); border-color: var(--color-error-100); }
@@ -181,14 +181,10 @@
   align-items: flex-start;
   gap: var(--space-16);
   margin-top: var(--space-40);
-  animation: idv-fade 240ms var(--motion-easing-decelerate);
+  animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
 }
 .idv-done .prg-title:focus { outline: none; }
 
-@keyframes idv-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .idv-panel, .idv-done { animation: none; }

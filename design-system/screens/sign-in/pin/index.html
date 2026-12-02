@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Sign in to the Tallo prototype with your local demo PIN.">
+  <title>Enter your PIN · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
+  <link rel="stylesheet" href="/screens/sign-in/sign-in.css">
+  <link rel="stylesheet" href="/screens/sign-in/pin/pin.css">
+  <script src="/screens/shared/nav-dir.js"></script>
+</head>
+<body class="ds-root signin-body">
+<main class="signin signin-pin" id="signin-pin" aria-labelledby="pin-title">
+  <header class="signin__header">
+    <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/sign-in/index.html" aria-label="Back to phone number">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+    </a>
+    <a class="signin__brand" href="/screens/welcome/index.html" aria-label="Tallo welcome">
+      <span class="signin__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="32" height="32"><defs><linearGradient id="signin-pin-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D90D72"/><stop offset="1" stop-color="#F2375B"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#signin-pin-grad)"/><path d="M11.5 13.5h17" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M20 13.5v13" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="28.5" cy="11.5" r="2.25" fill="#FFD2C2"/></svg></span>
+    <span class="signin__wordmark">Tallo</span></a>
+    <span class="signin__header-spacer" aria-hidden="true"></span>
+  </header>
+
+  <section class="signin__intro signin-pin__intro" id="pin-entry">
+    <span class="signin__eyebrow"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg> Secure sign in</span>
+    <h1 class="signin__title" id="pin-title">Welcome back, Ada.</h1>
+    <p class="signin__lede" id="pin-copy">Enter your four-digit demo PIN to continue.</p>
+    <p class="signin-pin__identity" id="pin-identity"></p>
+  </section>
+
+  <section class="signin-pin__entry" id="pin-entry-controls" aria-label="Enter demo PIN">
+    <div class="signin-pin__dots" id="pin-dots" role="img" aria-label="PIN, 0 of 4 digits entered">
+      <span class="signin-pin__dot"></span><span class="signin-pin__dot"></span><span class="signin-pin__dot"></span><span class="signin-pin__dot"></span>
+    </div>
+    <p class="signin-pin__feedback" id="pin-feedback" role="alert" aria-live="assertive" hidden></p>
+    <p class="signin-pin__status" id="pin-status" role="status" aria-live="polite"></p>
+    <div class="signin-pin__keypad" id="pin-keypad" role="group" aria-label="PIN keypad">
+      <button class="signin-pin__key" type="button" data-key="1">1</button><button class="signin-pin__key" type="button" data-key="2">2</button><button class="signin-pin__key" type="button" data-key="3">3</button>
+      <button class="signin-pin__key" type="button" data-key="4">4</button><button class="signin-pin__key" type="button" data-key="5">5</button><button class="signin-pin__key" type="button" data-key="6">6</button>
+      <button class="signin-pin__key" type="button" data-key="7">7</button><button class="signin-pin__key" type="button" data-key="8">8</button><button class="signin-pin__key" type="button" data-key="9">9</button>
+      <span aria-hidden="true"></span><button class="signin-pin__key" type="button" data-key="0">0</button><button class="signin-pin__key signin-pin__key--delete" type="button" data-key="delete" aria-label="Delete last digit"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-delete"/></svg></button>
+    </div>
+    <button class="signin-pin__biometric" id="biometric" type="button" hidden><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg> Continue with biometrics</button>
+  </section>
+
+  <section class="signin-pin__state" id="pin-error-state" aria-labelledby="pin-error-title" hidden>
+    <span class="signin-pin__state-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-alert"/></svg></span>
+    <h2 id="pin-error-title" tabindex="-1">We couldn’t sign you in.</h2>
+    <p id="pin-error-copy">The demo sign-in could not be completed. Check your connection and try again.</p>
+    <button class="ds-btn ds-btn--primary ds-btn--block" id="pin-retry" type="button">Try again</button>
+    <a class="ds-btn ds-btn--secondary ds-btn--block" href="/screens/sign-in/index.html">Change phone number</a>
+  </section>
+
+  <section class="signin-pin__state signin-pin__success" id="pin-success-state" aria-labelledby="pin-success-title" hidden>
+    <span class="signin-pin__state-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-check"/></svg></span>
+    <h2 id="pin-success-title" tabindex="-1">You’re signed in.</h2>
+    <p>This is a simulated sign-in to the Tallo prototype. No account service was contacted.</p>
+    <a class="ds-btn ds-btn--primary ds-btn--block" href="/screens/home/index.html">Continue to Tallo</a>
+  </section>
+
+  <div class="signin__trust signin-pin__trust"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Prototype only. Demo PIN: 1234. PIN digits are never saved.</span></div>
+</main>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/preferences.js"></script>
+<script src="/screens/shared/ui.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
+<script src="/screens/sign-in/pin/pin.js" defer></script>
+</body>
+</html>

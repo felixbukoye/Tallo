@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Bill details · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/bills/bills.css">
+  <script src="/screens/shared/nav-dir.js"></script>
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/bills/index.html" aria-label="Back to bills">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Pay bills</p>
+      <span class="app-top__step">Demo</span>
+    </div>
+  </header>
+
+  <main class="app__scroll bills-scroll">
+    <h1 class="app-h1" id="bill-form-title">Pay your bill.</h1>
+    <p class="app-lede bills-lede" id="bill-form-copy">Choose a sample biller and enter a reference and amount.</p>
+    <div class="bill-category-selected" id="selected-category"></div>
+
+    <form class="bill-form" id="bill-form" novalidate>
+      <section class="bill-form__section" aria-labelledby="provider-heading">
+        <h2 class="bill-form__section-title" id="provider-heading">Choose a sample biller</h2>
+        <div class="bill-providers" id="bill-providers" role="group" aria-label="Sample billers"></div>
+      </section>
+
+      <div class="ds-field">
+        <label class="ds-field__label" id="customer-label" for="customer-reference">Customer or account reference</label>
+        <div class="ds-control" id="customer-control">
+          <input class="ds-input" id="customer-reference" name="customer-reference" type="text" inputmode="text" autocomplete="off" maxlength="32" placeholder="Enter a demo reference" aria-describedby="customer-hint">
+        </div>
+        <p class="ds-field__hint" id="customer-hint">Sample references begin with DEMO. Do not enter real account credentials.</p>
+      </div>
+
+      <div class="ds-field">
+        <label class="ds-field__label" for="bill-amount">Amount</label>
+        <div class="ds-control bill-form__currency" id="amount-control">
+          <span class="bill-form__currency-symbol" aria-hidden="true">$</span>
+          <input class="ds-input" id="bill-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amount-hint">
+        </div>
+        <p class="ds-field__hint" id="amount-hint">Demo amount only; no invoice balance is checked. A $1.50 demo fee appears at review.</p>
+      </div>
+
+      <div class="bill-mock-alert" role="note">
+        <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
+        <span>This form uses fictional biller data. Tallo will not look up your account or contact a provider.</span>
+      </div>
+      <p class="bill-form__error" id="bill-form-error" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <footer class="app__footer">
+    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="review-bill" type="submit" form="bill-form" disabled>
+      <span class="ds-btn__label">Review demo payment</span>
+    </button>
+  </footer>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
+<script src="/screens/bills/bills-data.js"></script>
+<script src="/screens/bills/form/form.js" defer></script>
+</body>
+</html>

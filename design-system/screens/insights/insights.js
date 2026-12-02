@@ -4,6 +4,8 @@
 
   const A = window.TalloAnalytics;
   const T = window.Tallo;
+  const UI = window.TalloUI;
+  const P = window.TalloPreferences;
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
   const requestedMonth = params.get('month');
@@ -30,6 +32,7 @@
     recurringMeta: $('recurring-meta'),
     recurringLink: $('recurring-link'),
     askTali: $('ask-tali'),
+    paused: $('insights-paused'),
   };
 
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -142,6 +145,9 @@
     renderRecurringPeek();
     updatePeriodLinks();
     renderMonthOptions();
+    // Re-index the newly rendered bars so they grow again, in order, after a
+    // period change. The figures themselves never animate.
+    if (window.TalloMotion) window.TalloMotion.indexCharts();
   }
 
   function openMonthSheet() {
@@ -160,6 +166,18 @@
     (lastOpener || els.monthTrigger).focus();
   }
 
+  /* Settings and the Tali privacy sheet can pause financial insights. The
+     recorded numbers stay (they are the user's own history); only Tali's
+     spending notes stop. Re-render if the preference changes in another tab. */
+  function renderInsightPreference() {
+    if (!els.paused) return;
+    const on = P ? P.get().taliInsights : true;
+    els.paused.hidden = on;
+    els.askTali.hidden = !on;
+  }
+  window.addEventListener('tallo:preferences-changed', renderInsightPreference);
+  renderInsightPreference();
+
   els.monthTrigger.addEventListener('click', openMonthSheet);
   els.monthClose.addEventListener('click', closeMonthSheet);
   els.monthScrim.addEventListener('click', closeMonthSheet);
@@ -171,4 +189,16 @@
   });
 
   render();
+
+  if (params.get('state') === 'loading') {
+    const host = $('insights-skeleton-host');
+    const live = $('insights-live');
+    host.replaceChildren(UI.skeleton('insights'));
+    host.hidden = false;
+    live.hidden = true;
+    window.setTimeout(() => {
+      host.hidden = true;
+      live.hidden = false;
+    }, 900);
+  }
 })();

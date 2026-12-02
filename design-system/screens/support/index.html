@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Prototype-only guidance for transaction concerns and disputes.">
+  <title>Support guidance · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/support/support.css">
+  <script src="/screens/shared/nav-dir.js"></script>
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/settings/index.html" aria-label="Back to Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Support guidance</p>
+      <span class="app-top__step" aria-hidden="true"></span>
+    </div>
+  </header>
+  <main class="app__scroll support-scroll">
+    <span class="support-eyebrow"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg> Prototype information</span>
+    <h1 class="app-h1 support-title">Need help with a transaction?</h1>
+    <p class="app-lede">This prototype cannot verify a real payment, lock an account, contact a bank, or submit a dispute. It contains sample activity only.</p>
+
+    <section class="support-card support-card--urgent" id="fraud" aria-labelledby="fraud-title">
+      <span class="support-card__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-triangle-alert"/></svg></span>
+      <h2 id="fraud-title">If you suspect fraud or an unauthorized transaction</h2>
+      <ol>
+        <li>Use the official Tallo app or account channel to secure your account, if available.</li>
+        <li>Contact Tallo using verified support details inside your real account. If a bank is involved, call the number on your bank card or official bank website.</li>
+        <li>Keep the transaction date, amount, merchant and reference available when speaking to official support.</li>
+      </ol>
+      <p class="support-warning"><strong>Never share your PIN, password, or one-time code.</strong> Tallo support should not ask you to reveal them.</p>
+    </section>
+
+    <section class="support-card" aria-labelledby="uncertain-title">
+      <h2 id="uncertain-title">Not sure whether a payment went through?</h2>
+      <p>Check your official account activity and use its verified support channel before trying the payment again. A pending or missing sample record here cannot confirm a real transaction status.</p>
+      <a class="support-link" href="/screens/activity/index.html"><span>Review sample activity</span><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg></a>
+    </section>
+
+    <section class="support-card" aria-labelledby="demo-title">
+      <h2 id="demo-title">About this prototype</h2>
+      <p>No bank, biller, card processor, mobile network, or human support chat is connected. Never enter a real credential, OTP, or PIN. The Tali assistant is read-only and cannot initiate a financial transaction.</p>
+      <a class="support-link" href="/screens/settings/index.html"><span>Open Settings and privacy choices</span><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg></a>
+    </section>
+  </main>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
+</body>
+</html>

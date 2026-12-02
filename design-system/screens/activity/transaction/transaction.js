@@ -73,8 +73,11 @@
     $('detail-amount').textContent = amount;
     $('detail-amount').classList.toggle('is-in', transaction.amount > 0);
     $('transaction-merchant').textContent = transaction.merchant;
-    $('transaction-status').className = `status-tag ${statusClass}`;
-    $('transaction-status').innerHTML = `${T.icon(statusIcons[transaction.status] || 'i-circle-check', 16)}<span>${statusLabels[transaction.status] || 'Posted'}</span>`;
+    const statusTag = $('transaction-status');
+    statusTag.className = `status-tag ${statusClass}`;
+    statusTag.innerHTML = `${T.icon(statusIcons[transaction.status] || 'i-circle-check', 16)}<span>${statusLabels[transaction.status] || 'Posted'}</span>`;
+    // Re-rendering a status counts as a change: let the chip re-enter once.
+    statusTag.classList.add('is-updated');
 
     const rows = [
       receiptRow('Direction', direction),
@@ -115,7 +118,8 @@
 
   $('copy-reference').addEventListener('click', async () => {
     const copied = await T.copyText(transaction.reference);
-    if (copied) toast('Reference copied', 'The transaction reference is on your clipboard.');
+    if (window.TalloStates) window.TalloStates.copyFeedback(copied, 'Reference');
+    else if (copied) toast('Reference copied', 'The transaction reference is on your clipboard.');
     else toast('Couldn’t copy reference', 'Select the reference and copy it manually.');
   });
 

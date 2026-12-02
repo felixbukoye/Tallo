@@ -7,7 +7,9 @@
   <title>Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app">
@@ -26,6 +28,9 @@
     <div><a class="ds-btn ds-btn--primary ds-btn--sm" href="/screens/home/index.html">Back to home</a></div>
   </main>
 </div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script>
   (function () {
     var t = new URLSearchParams(location.search).get('title');

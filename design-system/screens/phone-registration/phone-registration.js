@@ -218,7 +218,23 @@
     });
 
     els.empty.hidden = state.results.length > 0;
-    els.empty.textContent = `No countries match “${query.trim()}”.`;
+    if (!state.results.length) {
+      els.empty.textContent = '';
+      const card = document.createElement('div');
+      card.className = 'prg-empty';
+      card.innerHTML = `
+        <span class="prg-empty__icon" aria-hidden="true"><svg class="ds-icon ds-icon--24"><use href="../../icons/sprite.svg#i-globe"/></svg></span>
+        <h3 class="prg-empty__title">No countries found</h3>
+        <p class="prg-empty__copy"></p>
+        <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button">Clear search</button>`;
+      card.querySelector('.prg-empty__copy').textContent = `Nothing in this sample list matches “${query.trim()}”. Try a country name or a dialling code like +44.`;
+      card.querySelector('button').addEventListener('click', () => {
+        els.search.value = '';
+        renderList('');
+        els.search.focus();
+      });
+      els.empty.appendChild(card);
+    }
     setActive(state.active, false);
   }
 

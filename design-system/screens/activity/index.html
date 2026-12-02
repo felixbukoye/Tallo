@@ -7,8 +7,10 @@
   <title>Activity · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
   <link rel="stylesheet" href="/screens/shared/analytics.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app" id="app">
@@ -47,10 +49,13 @@
     </div>
     <div id="activity-list"></div>
     <div class="analytics-empty" id="activity-empty" hidden>
-      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-search"/></svg>
-      <h2>No matching transactions</h2>
+      <span class="activity-empty__icon"><svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-search"/></svg></span>
+      <h2 id="activity-empty-title">No matching transactions</h2>
       <p id="activity-empty-copy">Try another search or remove a filter to see more activity.</p>
-      <button class="ds-btn ds-btn--secondary ds-btn--sm" id="clear-filters" type="button">Clear filters</button>
+      <div class="activity-empty__actions">
+        <button class="ds-btn ds-btn--secondary ds-btn--sm" id="clear-search" type="button" hidden>Clear search</button>
+        <button class="ds-btn ds-btn--secondary ds-btn--sm" id="clear-filters" type="button">Clear filters</button>
+      </div>
     </div>
   </main>
 
@@ -60,7 +65,7 @@
     <a class="tabbar__item" href="/screens/insights/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
     <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
     <a class="tabbar__item" href="/screens/activity/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
-    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+    <a class="tabbar__item" href="/screens/settings/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
   </nav>
 
   <div class="app-scrim" id="filter-scrim" hidden></div>
@@ -73,6 +78,8 @@
 </div>
 <script src="/screens/shared/tallo.js"></script>
 <script src="/screens/shared/analytics.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/activity/activity.js" defer></script>
 </body>
 </html>

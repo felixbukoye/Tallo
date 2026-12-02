@@ -11,7 +11,8 @@ npm start          # Node.js server, no dependencies
 
 Then open:
 - http://localhost:8080/play — the welcome screen (start here)
-- http://localhost:8080/docs — the design system documentation (sections 01–18)
+- http://localhost:8080/docs — the design system documentation (sections 01–19)
+- http://localhost:8080/screens/motion/index.html — the motion language, with live examples
 
 Set `PORT` to change the port (`PORT=3000 npm start`).
 
@@ -22,11 +23,16 @@ Set `PORT` to change the port (`PORT=3000 npm start`).
 | `tokens/tokens.json` | **Source of truth** for colour, gradient, spacing, radius, shadow, size, layout, icon, motion, z-index and type tokens. |
 | `styles/tokens.css` | Generated CSS custom properties and `.ds-type-*` text-style classes. Do not edit by hand. |
 | `styles/components.css` | Component library (`.ds-*` classes). Uses tokens only, never raw values. |
+| `styles/motion.css` | Shared motion primitives: press feedback, screen transitions, stagger, collapse, chart reveal, reduced-motion rules. |
+| `screens/shared/motion.js` | Behavioural half of the motion system: navigation direction, press feedback, duplicate-submit guard, loading buttons, toast exits. |
+| `screens/shared/system-states.js` | Reusable supporting states: network banner, expired-session lock screen, empty search, copy feedback, coming-soon sheet. |
+| `screens/shared/nav-dir.js` | Sets the navigation direction before first paint so screen transitions slide the right way. |
+| `screens/motion/` | Motion documentation page with live examples of every pattern. |
 | `styles/docs.css` | Documentation chrome only. |
 | `icons/sprite.svg` | Lucide icon sprite (ISC). Generated. |
 | `fonts/` | Self-hosted Inter variable font (OFL). |
 | `js/docs.js` | Renders token specimens and the live contrast audit; wires interactive demos. |
-| `index.html` | The design system documentation (sections 01–18). |
+| `index.html` | The design system documentation (sections 01–19). |
 | `scripts/` | `build-tokens.mjs` (JSON → CSS) and `build-icons.mjs` (Lucide → sprite). |
 
 ## Using the tokens
@@ -71,6 +77,46 @@ Each component is a class with variants and states:
 
 Interactive demos (segmented control, tabs, select, password toggle, amount input, PIN, payment picker) are wired in `js/docs.js` as reference behaviour. Production apps should implement equivalent behaviour in their own framework.
 
+## Motion
+
+The motion language is documented on the design system page (section 19) and at `screens/motion/index.html`, with live examples. Three rules keep it consistent:
+
+- **Values come from tokens.** `duration-fast` 120 ms, `duration-base` 200 ms, `duration-screen` 280 ms, `duration-slow` 320 ms; `easing-standard`, `easing-decelerate`, `easing-accelerate`; `press-scale` 0.98 / 0.96; `distance-screen` and `distance-sheet` 24 px, `distance-rise` 8 px; `stagger-step` 40 ms. No screen hard-codes a duration.
+- **Patterns are shared.** `.ds-press` adds press feedback, `.stg` with `--i` staggers an entrance, `.ds-collapse` folds a section open or closed, and `styles/motion.css` draws success, failure and chart reveals. `screens/shared/motion.js` sets navigation direction, guards against duplicate submits and supplies `TalloMotion.loading(button, on)`.
+- **Reduced motion removes movement.** Under `prefers-reduced-motion: reduce`, screens swap instantly, sheets and dialogs appear without travel, bars render at their final width, and the success mark is already drawn. The processing ring slows rather than disappearing, and the pending halo stops.
+- **Sheets dismiss by gesture.** Drag a sheet down by its grabber past 110 px to close it; the scrim dims as the gesture approaches dismissal, and releasing early springs back. All other overlays close on the scrim, Escape, or their named action.
+
+Screen transitions use the View Transitions API where the browser supports it (forward slides from the right, back from the left, dashboard tabs cross-fade). Elsewhere the page swaps instantly and the shared 8 px entrance plays, so nothing delays access to content.
+
+## Supporting states, overlays and dialogs
+
+Every supporting state is reachable from the screen it belongs to. Nothing is an isolated specimen page.
+
+| Surface | Opens from | Notes |
+| --- | --- | --- |
+| Add money sheet | Home quick action, Home empty state | Funding availability summary plus supported/unsupported methods. No funding rails exist. |
+| Notifications panel | Home bell | Grouped list with read/unread, tone badges (completed, pending, failed, Tali insight), Mark all as read, and empty/error previews. |
+| Coming soon sheet | Cards, Loans, Savings goals | One shared sheet with the fixed heading "Coming soon." and one sentence of copy. |
+| Conversation history | Tali header (clock) | Reopen a saved chat or start a new one. Empty state included. |
+| Privacy and insights | Tali header (shield), Settings | Both consent switches, plus a plain-language explanation of what Tali reads and never does. |
+| Sign out | Settings → Sign out | Cancel / Sign out; returns to secure sign-in. |
+| Clear Tali history | Tali trash action | Keep history / Clear history (destructive). |
+| Cancel transfer | Send recipient, send review | Continue transfer / Cancel transfer (destructive); clears the draft. |
+| Retry a failed result | Send, bill and airtime result screens | Shows recipient/amount/prior reference before creating a new local attempt. |
+
+System states live in `screens/shared/system-states.js`:
+
+- **Network banner** — compact strip placed under the screen's top bar, so it never covers a back button, field or footer action. Keeps entered values, offers Retry and dismiss. Booting `system-states.js` installs it on every screen (Home keeps its richer "last updated" wording); one banner at a time, never inside the style guides.
+- **Expired session** — rendered in place over the current screen (background made inert), explains the lock, offers "Sign in again" and a route back to Welcome. Preview it from Settings → Device and session security → *Preview the expired-session screen*; a real idle timeout triggers the same screen.
+- **Skeletons** — Home, transactions, Insights, notifications and Tali replies each have a shape-matched skeleton (`?state=loading` on those screens).
+- **Generic error / retry** — one component (`UI.showError`) with the same loading-button contract as every other button.
+- **Empty search** — Activity, the bank picker and the country picker echo the query, explain the sample limits and offer a clear action.
+- **Empty history** — receipt icon plus friendly copy, visually distinct from a filtered empty result.
+- **Copy feedback** — one toast wording for account numbers, references and receipts, with a clipboard-failure fallback.
+- **Insights paused** — turning Financial insights off in Settings or the Tali privacy sheet swaps Insights' Tali card for a labelled explanation and hides the "Ask Tali about your spending" entry. Recorded categories and merchants stay, because they are the user's own history.
+
+Preview parameters for reviewing states: `home?state=notifications-empty`, `home?state=notifications-error`, `home?state=offline`, `activity?state=empty`, `insights?state=loading`, `tali-chat?state=loading`, `tali-chat?state=tali-unavailable` (a simulated failed reply with Retry), and `tali-chat?state=unavailable|insufficient|uncertain|fraud` (prefilled questions that show Tali's safety behaviour).
+
 ## Accessibility decisions
 
 The brand palette is kept as specified. Where a brand value fails WCAG for the role it was given, a text-safe variant is defined beside it. The live audit in section 02 measures each pairing.
@@ -81,7 +127,7 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - **Decorative grey** `#9CA3AF` (2.54:1 on white) is for icons and dividers. Text uses `--color-text-tertiary` (`#6C7381`, 4.77:1).
 - **Input borders** use `--color-border-control` (`#868D9B`, 3.33:1) so controls are identifiable. `--color-border-default` (`#E5E7EB`) is decorative only.
 - Inputs use 16 px text to prevent zoom on iOS. Touch targets are at least 44 px.
-- Motion respects `prefers-reduced-motion`.
+- Motion respects `prefers-reduced-motion`: travel and drawing are removed, state changes remain. Animation is never the only signal for status or errors.
 
 ## Not included
 
@@ -92,23 +138,31 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 
 ## Screens: phone registration and OTP verification
 
-- `screens/sign-in/`: returning customers enter a phone number or email to start passwordless sign-in. The form validates the identifier and returns to the same value if the user edits it.
-- `screens/phone-registration/`: enter a phone number (country code sheet, inline validation).
-- `screens/otp-verification/`: enter the six-digit code. Prototype rules: **`123456` verifies**; any other code is rejected; the code expires after 5 minutes; resend opens after 30 seconds. With `?mode=signin`, successful verification opens Home; the sign-up route continues to identity verification.
+- `screens/sign-in/`: returning-user sign-in is separate from registration. Enter a phone number, review the personalized greeting, then enter the **demo PIN `1234`** or use the optional simulated biometric sheet. No SMS/OTP is sent and the PIN is checked in memory only. Any other four digits show the inline error; after three incorrect attempts the PIN screen pauses until the phone step restarts the sample. Design-review previews: `?state=loading`, `?state=error` and `?state=success` (the last two bypass only the local screen state).
+- `screens/phone-registration/`: new customers enter a phone number (country-code sheet, inline validation); registration continues through the separate OTP and identity-verification flow.
+- `screens/otp-verification/`: sign-up demo code **`123456` verifies**; any other code is rejected; the code expires after 5 minutes and resend opens after 30 seconds. Registration does not share the returning-user PIN journey.
 - Design-review states on the OTP screen: append `?state=incomplete`, `?state=incorrect`, `?state=expired`, `?state=success` or `?state=countdown` to the URL.
 - `screens/identity-verification/`: choose BVN or NIN, enter the 11-digit number, then verify. Prototype rules: the **last digit** decides the outcome: ending in `0` shows pending, ending in `9` shows failed, any other digit verifies. Preview states: append `?state=selected`, `invalid`, `loading`, `pending`, `failed` or `success`.
 - `screens/privacy/`: placeholder for privacy information.
-- Sign-up flow: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4) → PIN setup. Returning sign-in: welcome → identifier → OTP → Home.
+- Sign-up flow: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4) → PIN setup. Returning sign-in: welcome → phone number → personalized greeting → demo PIN / simulated biometrics → Home.
 
 ## Screens: home and Send Money
 
-- `screens/home/`: dashboard with greeting, balance (hide/show, copy with toast), quick actions, Tali insight, Ask Tali, recent activity, and bottom navigation. Recent rows open transaction details; the Insights and Activity tabs open their complete screens. Design-review states: `?state=loading`, `?state=empty`, `?state=offline`, `?state=hidden`. Completing a transfer returns here with a success toast.
-- `screens/send/recipient/`: choose a bank (searchable sheet), enter an account number checked against the bank's length, and continue. Mock name resolution: an account ending in `0` is not found, one ending in `9` is temporarily unavailable.
-- `screens/send/confirm/`: verified recipient card. Continue goes to amount. Edit details returns to recipient selection.
-- `screens/send/amount/`: keypad in US dollars, quick chips, optional narration, and balance validation (amount plus fee).
-- `screens/send/review/`: summary with amount, fee, and total debit. Confirm transfer opens a mock transaction-PIN sheet. Any 4 digits work except `0000`, which shows an error.
-- `screens/shared/`: mock data and helpers (`tallo.js`), spending aggregations (`analytics.js`) and the shared app shell (`app.css`). The transfer draft is kept in `sessionStorage` for the tab.
-- `screens/placeholder/`: stands in for destinations that are not designed yet, such as settings.
+- `screens/home/`: dashboard with greeting, clearly labeled sample balance, quick actions, Tali insight, Ask Tali, original five-row sample activity, and bottom navigation. Recent rows open transaction details; Insights, Activity and Settings open their screens; bill and airtime actions are local simulations. Tali insight visibility follows the Settings preference. Design-review states: `?state=loading`, `?state=empty`, `?state=offline`, `?state=hidden`. Home balance and activity are mock data only; no real money moves.
+- `screens/send/recipient/`: choose a sample bank (searchable sheet), enter an account number checked against the sample bank's length, and continue. Mock name resolution: an account ending in `0` is not found, one ending in `9` is unavailable. No bank or account is contacted; the next screen labels this a fictional name check.
+- `screens/send/confirm/`: fictional sample-recipient card. Continue goes to amount; edit details returns to recipient selection.
+- `screens/send/amount/`: USD keypad, quick chips, optional narration and sample-balance validation (amount plus fee). The balance and transfer are mock data.
+- `screens/send/review/`: amount, fee and demo total. Confirm transfer opens the mock authorization screen; cancel asks before clearing the draft. No payment service is connected.
+- `screens/send/authorize/`: demo PIN `1234` or a simulated biometric prompt, which does not invoke a device sensor. Three incorrect demo PINs pause the local simulation; no real payment is approved.
+- `screens/send/processing/`: fixed-delay local simulation that cannot send money. Reloading resumes the same demo attempt and reference; it never starts another.
+- `screens/send/result/`: explicitly labeled local demo success, pending or failed result; no outcome is a bank confirmation. It shows demo amount, fee and total. Pending checks only update local demo text; failed retries require confirmation and return to review.
+- `screens/shared/`: mock data and helpers (`tallo.js`), local preference storage (`preferences.js`), spending aggregations (`analytics.js`), shared confirmations and loading/empty UI (`ui.js`), the supporting system states (`system-states.js`), and the shared app shell (`app.css`). The transfer draft and idle-session timestamp are kept in `sessionStorage` for the tab; an idle timeout locks the current screen in place with a secure re-entry action.
+- `screens/bills/`: bill-category chooser, sample billers, editable demo reference/amount form, review and simulated confirmation. No utility, internet or cable provider is contacted; the result explicitly says no payment was made.
+- `screens/airtime/`: numeric phone entry, manual sample-network selection, quick amounts, balance validation, review dialog and mock receipt. No carrier lookup or airtime delivery occurs; the receipt says no airtime was sent or balance debited.
+- `screens/tali-chat/`: local sample replies require transaction-data consent; safety and unsupported-request responses are provided without claiming to validate activity or initiate payments. Conversations are saved only in this browser (`localStorage`, up to 40 chats / 80 messages each); reopen from Past chats or confirm before clearing all. No external AI service is connected. `?state=loading`, `fraud`, `uncertain`, `unavailable` and `insufficient` preview the corresponding sample states.
+- `screens/support/`: static safety guidance for suspected fraud and uncertain payments. It is not a live support channel; use independently verified official contact details, and never share PINs, passwords or one-time codes.
+- `screens/settings/`: account summary and grouped account, security, preference and app settings. Profile details and preferences are sample data stored in this browser; Tali transaction-data consent gates account-history replies, biometrics show their saved demo state, and idle sessions return to secure sign-in. Sign out is a local prototype action.
+- `screens/placeholder/`: stands in for destinations that are not designed yet, such as notifications beyond the settings prototype.
 
 ## Screens: spending insights and activity
 
@@ -123,14 +177,14 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 
 ## Screens: transfer authorization, processing and receipt
 
-Flow: review → **authorize** → **processing** → **receipt**. Nothing bypasses authorization. Processing only starts from a one-time grant that the authorize screen issues, and a direct visit to processing without one sends the user back to review.
+Flow: review → **demo authorization** → **local processing** → **demo result**. Nothing bypasses authorization. Processing starts only from a one-time local grant; visiting it directly without that grant returns to review. This is not a banking/payment flow and no real money moves.
 
-- `screens/send/authorize/`: "Confirm it’s you." Shows the amount and total, a 4-digit PIN, and optional biometrics. The PIN is shown only as dots, never as digits, and is held in memory only. Mock rules: **PIN `1234` is correct**. A wrong PIN shows "Incorrect PIN. N attempts left." After two wrong PINs a security warning appears. After three, authorization is paused for the session and the keypad and biometrics are disabled. Biometrics use a mock device prompt that always succeeds unless cancelled.
-- `screens/send/processing/`: "Sending your money." An indeterminate ring, not a percentage or countdown. The mock transfer runs once. Reloading resumes the same transfer and reference, and never starts another.
-- `screens/send/result/`: one receipt layout with three variants. Success shows a drawn checkmark, the fee and total debit, and Share receipt and Back to home actions. Pending shows an amber clock, says not to send again before checking status, and offers Check status. Failed shows a red icon and the mock error, with Try again (returns to review, keeping the draft) and Back to home. Preview with `?state=success`, `?state=pending` or `?state=failed`.
-- Mock outcome rule on the whole-dollar amount: ends in **7** → pending, ends in **9** → failed, anything else → success. Failed transfers are retryable. Pending transfers are never retried automatically.
-- Share receipt opens a native-style sheet. Copy details copies the receipt text. The other options are not connected in this prototype.
-- `screens/shared/secure.css`: styles for authorization, processing and receipt.
+- `screens/send/authorize/`: explicitly labels the amount and PIN as demo-only. PIN `1234` continues the simulation; it is held in memory only and displayed as dots. Three incorrect demo PINs pause the local session. Optional biometrics use a fake prompt and never access a sensor.
+- `screens/send/processing/`: says it is simulating a transfer. The indeterminate ring indicates only that local work is running; no bank or payment service is called. Reloading resumes the same attempt and reference.
+- `screens/send/result/`: `?state=success`, `?state=pending` and `?state=failed` preview labeled mock outcomes. Every state says the result is local and not a bank confirmation. Pending status checks only update local demo copy; failed demo retries require confirmation and return to review.
+- Mock outcome rule on the whole-dollar amount: ends in **7** → pending, ends in **9** → failed, anything else → success. These labels describe only a local simulation.
+- The share sheet can copy explicitly labeled demo details. Messages, email and file actions are not connected.
+- `screens/shared/secure.css`: styles for demo authorization, processing and result screens.
 
 ## Deploying to Vercel
 

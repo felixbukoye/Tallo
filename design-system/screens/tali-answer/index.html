@@ -7,8 +7,10 @@
   <title>Where did my money go? · Tali · Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="../phone-registration/phone-registration.css">
   <link rel="stylesheet" href="tali-answer.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root prg-body tali-body">
 
@@ -111,7 +113,8 @@
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-down"/></svg>
         </button>
       </div>
-      <div class="tali-evidence__body" id="evidence-body" hidden>
+      <div class="tali-evidence__body ds-collapse" id="evidence-body" data-open="false" hidden>
+        <div>
         <ul class="tali-evidence__list">
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Reporting period</span>
@@ -135,6 +138,7 @@
           </li>
         </ul>
         <p class="tali-evidence__note">Figures are calculated from your linked account records for this reporting period only.</p>
+        </div>
       </div>
     </section>
 
@@ -164,6 +168,9 @@
 
 </div>
 
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="tali-answer.js" defer></script>
 </body>
 </html>

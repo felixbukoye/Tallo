@@ -59,7 +59,7 @@
 
     els.error.hidden = !insufficient();
     els.error.textContent = insufficient()
-      ? `Insufficient balance. You have ${T.money(T.ACCOUNT.balance)} available, and the ${T.money(T.FEE)} fee is included in the total.`
+      ? `Above the sample balance. The demo balance is ${T.money(T.ACCOUNT.balance)}, and the ${T.money(T.FEE)} demo fee is included in the total.`
       : '';
 
     // Empty amount blocks progress and says why

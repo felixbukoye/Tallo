@@ -1,11 +1,12 @@
-/* Transfer result receipt: success, pending, or failed.
+/* Local demo transfer result: success, pending, or failed.
    Status is always stated in words, not only by colour or icon.
-   Pending is never presented as success. Failed is never presented as completed.
-   ?state=success|pending|failed previews a variant with sample data, for design review. */
+   No state is a bank confirmation or represents real money movement.
+   ?state=success|pending|failed previews a variant with sample data. */
 (() => {
   'use strict';
 
   const T = window.Tallo;
+  const UI = window.TalloUI;
   const $ = (id) => document.getElementById(id);
   const preview = new URLSearchParams(window.location.search).get('state');
 
@@ -32,7 +33,7 @@
   const when = T.dateTime(receipt.settledAt || receipt.startedAt || Date.now());
   const bankLine = `${receipt.recipient.bankName} · ${T.maskAccount(receipt.recipient.account)}`;
 
-  // A successful transfer has been sent. Clear the draft so the next transfer starts fresh.
+  // A completed local simulation clears the draft so the next demo starts fresh.
   if (!preview && status === 'success') T.clearDraft();
 
   /* ---------- status mark, badge and copy ---------- */
@@ -50,21 +51,21 @@
   const VARIANTS = {
     success: {
       mark: RING_TICK,
-      badge: ['rcpt-badge--success', 'Successful'],
-      title: 'Money sent successfully.',
-      copy: `${T.money(receipt.amount)} has been sent to ${receipt.recipient.name}.`,
+      badge: ['rcpt-badge--success', 'Demo success'],
+      title: 'Demo transfer simulated successfully.',
+      copy: `The local simulation completed for ${T.money(receipt.amount)} to ${receipt.recipient.name}. No real money was sent.`,
     },
     pending: {
       mark: iconMark('i-clock', 'rcpt-icon--pending'),
-      badge: ['rcpt-badge--pending', 'Pending'],
-      title: 'Your transfer is still processing.',
-      copy: 'We haven’t received a final status for this transfer yet. Check its status before you try another transfer.',
+      badge: ['rcpt-badge--pending', 'Demo pending'],
+      title: 'The demo transfer is still pending.',
+      copy: 'The local simulation returned a pending result. No real transfer was made and no bank status is available.'
     },
     failed: {
       mark: iconMark('i-circle-x', 'rcpt-icon--failed'),
-      badge: ['rcpt-badge--failed', 'Failed'],
-      title: 'Your transfer couldn’t go through.',
-      copy: 'Here’s what happened, and what you can do next.',
+      badge: ['rcpt-badge--failed', 'Demo failed'],
+      title: 'The demo transfer did not complete.',
+      copy: 'The local simulation failed. No real money was sent or moved.'
     },
   };
   const v = VARIANTS[status] || VARIANTS.failed;
@@ -81,13 +82,11 @@
     `<div class="rcpt__row${opts.total ? ' rcpt__row--total' : ''}"><dt>${label}</dt><dd${opts.ref ? ' class="rcpt__ref"' : ''}>${value}</dd></div>`;
 
   const rows = [];
-  rows.push(row('Amount sent', T.money(receipt.amount)));
+  rows.push(row('Demo amount', T.money(receipt.amount)));
   rows.push(row('Recipient', receipt.recipient.name));
-  rows.push(row('Bank', bankLine));
-  if (status === 'success') {
-    rows.push(row('Transfer fee', T.money(receipt.fee)));
-    rows.push(row('Total debit', T.money(receipt.total), { total: true }));
-  }
+  rows.push(row('Sample bank', bankLine));
+  rows.push(row('Demo fee', T.money(receipt.fee)));
+  rows.push(row('Demo total (amount + fee)', T.money(receipt.total), { total: true }));
   rows.push(row('Reference', receipt.reference, { ref: true }));
   rows.push(row('Date and time', when));
 
@@ -95,13 +94,18 @@
   // Details fade in one after another. Reduced motion is handled in CSS.
   [...$('rows').children].forEach((el, i) => {
     el.classList.add('stg');
-    el.style.setProperty('--d', `${240 + i * 90}ms`);
+    el.style.setProperty('--i', String(Math.min(i, 8)));
   });
 
   if (status === 'pending') $('pending-note').hidden = false;
+  if (status === 'failed' && !preview) {
+    // A failed outcome shakes once, after the screen has settled. Previews stay still.
+    const failedMark = $('mark').querySelector('.rcpt-icon--failed');
+    if (failedMark) window.setTimeout(() => failedMark.classList.add('is-shake'), 240);
+  }
   if (status === 'failed') {
     $('failed-note').hidden = false;
-    $('failed-title').textContent = receipt.error ? receipt.error.title : 'The transfer couldn’t be completed';
+    $('failed-title').textContent = receipt.error ? receipt.error.title : 'The demo transfer couldn’t be completed';
     $('failed-message').textContent = receipt.error ? ` ${receipt.error.message}` : '';
   }
 
@@ -117,15 +121,29 @@
       </button>` + home.replace('%s', 'primary');
   } else if (status === 'pending') {
     actions.innerHTML = `
-      <button type="button" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="check">
-        <span class="ds-btn__label">Check status</span>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="check" aria-live="polite">
+        <span class="ds-btn__label">Check demo status</span>
         <span class="ds-spinner" aria-hidden="true"></span>
       </button>` + home.replace('%s', 'secondary');
   } else {
     const retry = receipt.error && receipt.error.retryable
-      ? '<a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="retry" href="/screens/send/review/index.html"><span class="ds-btn__label">Try again</span></a>'
+      ? '<button type="button" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="retry"><span class="ds-btn__label">Try again</span></button>'
       : '';
     actions.innerHTML = retry + home.replace('%s', retry ? 'secondary' : 'primary');
+    const retryButton = $('retry');
+    if (retryButton) retryButton.addEventListener('click', async () => {
+      const confirmed = await UI.confirm({
+        title: 'Retry this demo transfer?',
+        message: 'Review the sample details again and confirm with the demo PIN or mock biometrics. A new attempt will have a new reference.',
+        details: [['Recipient', receipt.recipient.name], ['Sample amount', T.money(receipt.amount)], ['Previous demo reference', receipt.reference]],
+        confirmLabel: 'Review demo',
+        cancelLabel: 'Not now',
+        iconName: 'i-repeat',
+        destructive: false,
+        opener: retryButton,
+      });
+      if (confirmed) window.location.href = '/screens/send/review/index.html';
+    });
   }
 
   /* ---------- check status (pending only) ---------- */
@@ -134,34 +152,46 @@
   if (checkBtn) {
     checkBtn.addEventListener('click', async () => {
       if (checkBtn.getAttribute('aria-busy') === 'true') return;
+      const checkLabel = checkBtn.querySelector('.ds-btn__label');
+      const checkText = checkLabel.textContent;
       checkBtn.setAttribute('aria-busy', 'true');
       checkBtn.classList.add('is-loading');
       checkBtn.disabled = true;
-      const res = await T.checkStatus();
+      checkLabel.textContent = 'Checking demo status…';
+      // In a preview route there is no stored receipt to poll, so answer from
+      // the previewed record: a preview must never look like a dead button.
+      const res = preview
+        ? await new Promise((resolve) => setTimeout(() => resolve({ status, checkedAt: Date.now() }), 900))
+        : await T.checkStatus();
       checkBtn.classList.remove('is-loading');
       checkBtn.removeAttribute('aria-busy');
       checkBtn.disabled = false;
+      checkLabel.textContent = checkText;
 
-      // Status moved on: show the receipt again so the new status is explicit
-      if (res.status !== 'pending') { window.location.reload(); return; }
+      // Status moved on: show the receipt again so the new status is explicit.
+      // In a preview the record is fixed, so there is nothing to reload.
+      if (res.status !== 'pending') {
+        if (!preview) window.location.reload();
+        else T.toast('Still a preview', 'This sample result stays pending until you pick another outcome.');
+        return;
+      }
       const msg = $('check-msg');
       msg.hidden = false;
-      msg.textContent = `Still processing as of ${T.dateTime(res.checkedAt).split(', ').slice(-1)[0]}. We haven’t received a final status yet. Don’t send this transfer again.`;
+      msg.textContent = `Still pending in this local demo as of ${T.dateTime(res.checkedAt)}. No real transfer was made or checked with a bank.`;
     });
   }
 
   /* ---------- share sheet (mock) ---------- */
 
   function receiptText() {
-    const label = { success: 'Successful', pending: 'Pending', failed: 'Failed' }[status];
+    const label = { success: 'Demo success', pending: 'Demo pending', failed: 'Demo failed' }[status];
     const lines = [
-      'Tallo transfer receipt',
+      'Tallo demo transfer result',
       `Status: ${label}`,
-      `Amount sent: ${T.money(receipt.amount)}`,
+      `Demo amount: ${T.money(receipt.amount)}`,
+      `Demo fee: ${T.money(receipt.fee)}`,
+      `Demo total: ${T.money(receipt.total)}`,
     ];
-    if (status === 'success') {
-      lines.push(`Transfer fee: ${T.money(receipt.fee)}`, `Total debit: ${T.money(receipt.total)}`);
-    }
     lines.push(
       `Recipient: ${receipt.recipient.name}, ${bankLine}`,
       `Reference: ${receipt.reference}`,
@@ -201,7 +231,8 @@
       if (kind === 'copy') {
         const ok = await T.copyText(receiptText());
         closeShare();
-        if (ok) T.toast('Receipt copied', 'The details are on your clipboard.');
+        if (window.TalloStates) window.TalloStates.copyFeedback(ok, 'Receipt');
+        else if (ok) T.toast('Receipt copied', 'The details are on your clipboard.');
         else T.toast('Couldn’t copy', 'Try again in a moment.');
         return;
       }

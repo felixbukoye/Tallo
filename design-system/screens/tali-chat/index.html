@@ -7,8 +7,10 @@
   <title>Tali · AI money assistant · Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="../phone-registration/phone-registration.css">
   <link rel="stylesheet" href="tali-chat.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root prg-body tali-body">
 
@@ -18,14 +20,17 @@
 
     <!-- Top navigation: back + history controls -->
     <header class="prg-nav">
-      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" id="tali-back" href="../welcome/index.html" aria-label="Back">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" id="tali-back" href="/screens/home/index.html" aria-label="Back to Home">
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
       </a>
       <div class="tali-nav-actions">
         <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="history" aria-label="Conversation history">
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-clock"/></svg>
         </button>
-        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-btn-clear" type="button" id="clear" aria-label="Clear conversation">
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="privacy" aria-label="Tali privacy and insights">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-shield-check"/></svg>
+        </button>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-btn-clear" type="button" id="clear" aria-label="Clear all Tali history">
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-delete"/></svg>
         </button>
       </div>
@@ -53,6 +58,8 @@
       </div>
       <p class="tali-greeting" id="tali-greeting">Hi Ada, I'm Tali.</p>
     </div>
+
+    <div class="tali-skeleton-host" id="tali-skeleton" hidden></div>
 
     <!-- Suggested questions -->
     <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
@@ -100,7 +107,8 @@
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
         </button>
       </div>
-      <p class="tali-safety">Tali never moves money without your approval.</p>
+      <p class="tali-safety">Tali is read-only. It won’t initiate a financial transaction without your explicit confirmation.</p>
+      <a class="tali-settings-link" href="/screens/settings/index.html#settings-preferences-title">Privacy &amp; insights settings</a>
     </footer>
 
   </div>
@@ -108,7 +116,11 @@
 </div>
 
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
 <script src="/screens/shared/analytics.js"></script>
+<script src="/screens/shared/preferences.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="tali-chat.js" defer></script>
 </body>
 </html>

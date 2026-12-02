@@ -59,10 +59,10 @@
 .pin__dot.is-filled {
   background: var(--color-neutral-900);
   border-color: var(--color-neutral-900);
-  animation: pin-pop var(--motion-duration-fast) var(--motion-easing-decelerate);
+  animation: pin-pop var(--motion-duration-base) var(--motion-easing-decelerate);
 }
 .pin.is-error .pin__dot { border-color: var(--color-error-600); }
-.pin.is-shake { animation: pin-shake 260ms var(--motion-easing-standard); }
+.pin.is-shake { animation: pin-shake var(--motion-duration-slow) var(--motion-easing-standard); }
 @keyframes pin-pop { from { transform: scale(0.8); } to { transform: none; } }
 @keyframes pin-shake {
   0%, 100% { transform: none; }
@@ -140,7 +140,7 @@
   border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
   box-shadow: var(--shadow-lg);
   text-align: center;
-  animation: app-up var(--motion-duration-base) var(--motion-easing-decelerate);
+  animation: ds-sheet-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
 }
 .dev .ds-sheet__title { margin: 0; font-size: var(--type-heading-section-size); line-height: var(--type-heading-section-line); }
 .dev__icon {
@@ -186,7 +186,7 @@
   stroke-dasharray: 72 260;
   transform-box: view-box;
   transform-origin: 60px 60px;
-  animation: proc-spin 1.1s linear infinite;
+  animation: proc-spin 1.4s linear infinite;
 }
 @keyframes proc-spin { to { transform: rotate(360deg); } }
 .proc__title { margin: 0; }
@@ -238,7 +238,7 @@
   stroke-width: 3;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: rcpt-draw 640ms var(--motion-easing-standard) 80ms forwards;
+  animation: ds-draw var(--motion-duration-slow) var(--motion-easing-standard) 80ms forwards;
 }
 .rcpt-mark__tick {
   fill: none;
@@ -248,9 +248,8 @@
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: rcpt-draw 420ms var(--motion-easing-standard) 560ms forwards;
+  animation: ds-draw var(--motion-duration-base) var(--motion-easing-standard) calc(var(--motion-duration-slow) + 160ms) forwards;
 }
-@keyframes rcpt-draw { to { stroke-dashoffset: 0; } }
 
 /* Pending and failed icons */
 .rcpt-icon {
@@ -263,7 +262,18 @@
 }
 .rcpt-icon .ds-icon { width: 40px; height: 40px; }
 .rcpt-icon--pending { background: var(--color-warning-50); border-color: var(--color-warning-500); color: var(--color-warning-600); }
+@media (prefers-reduced-motion: no-preference) {
+  .rcpt-icon--pending { animation: dst-pending 2.4s var(--motion-easing-standard) infinite; }
+  @keyframes dst-pending {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.18); }
+    50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  }
+}
 .rcpt-icon--failed { background: var(--color-error-50); border-color: var(--color-error-500); color: var(--color-error-600); }
+/* The shake is applied by result.js once a real simulation fails, not on
+   every page load, so a preview never looks like a failure just happened. */
+.rcpt-icon--failed.is-shake { animation: pin-shake var(--motion-duration-slow) var(--motion-easing-standard); }
+@media (prefers-reduced-motion: reduce) { .rcpt-icon--failed.is-shake { animation: none; } }
 
 /* Explicit status label */
 .rcpt-badge {
