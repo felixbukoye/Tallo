@@ -3,7 +3,6 @@
   'use strict';
 
   const T = window.Tallo;
-  const P = window.TalloPreferences;
   const UI = window.TalloUI;
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
@@ -24,8 +23,6 @@
     updated: $('bal-updated'),
     acct: $('acct-num'),
     copy: $('copy'),
-    insight: $('insight'),
-    insightEmpty: $('insight-empty'),
     txns: $('txns'),
     txnsWrap: $('txns-wrap'),
     empty: $('empty'),
@@ -314,7 +311,7 @@
   }
   els.notificationOpen.addEventListener('click', openNotifications);
 
-  /* ---------- transactions and insight ---------- */
+  /* ---------- recent transactions ---------- */
 
   const row = (t) => `
     <a class="txn" href="/screens/activity/transaction/index.html?id=${encodeURIComponent(t.id)}&amp;from=%2Fscreens%2Fhome%2Findex.html">
@@ -327,22 +324,13 @@
     </a>`;
 
   function renderActivity() {
-    const showInsights = !P || P.get().taliInsights;
     if (isEmpty) {
       els.txnsWrap.hidden = true;
       els.empty.hidden = false;
-      els.insight.hidden = true;
-      els.insightEmpty.hidden = !showInsights;
       return;
     }
     els.txns.innerHTML = T.TRANSACTIONS.slice(0, 5).map(row).join('');
-    els.insight.hidden = !showInsights;
-    els.insightEmpty.hidden = true;
   }
-
-  // Settings and the Tali privacy sheet can change insight preferences while
-  // Home is open in another tab. Re-render rather than show a stale card.
-  window.addEventListener('tallo:preferences-changed', renderActivity);
 
   /* ---------- bottom navigation: smooth indicator, then navigate ---------- */
 

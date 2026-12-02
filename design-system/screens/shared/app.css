@@ -834,7 +834,7 @@ body.is-session-locked { overflow: hidden; }
 
 .tali-fab {
   position: absolute;
-  left: 50%;
+  right: var(--space-20);
   bottom: calc(var(--size-tabbar, 64px) + env(safe-area-inset-bottom, 0px) + var(--space-12));
   z-index: calc(var(--z-tabbar) + 1);
   display: grid;
@@ -847,12 +847,11 @@ body.is-session-locked { overflow: hidden; }
   background: var(--gradient-hero);
   color: var(--color-text-inverse);
   box-shadow: var(--shadow-fab);
-  transform: translateX(-50%);
   cursor: pointer;
   transition: transform var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-base) var(--motion-easing-standard);
 }
 .tali-fab .ds-icon { width: 28px; height: 28px; stroke-width: 1.75; }
-.tali-fab:active { transform: translateX(-50%) scale(var(--motion-press-scale)); }
+.tali-fab:active { transform: scale(var(--motion-press-scale)); }
 .tali-fab:focus-visible { outline: none; box-shadow: var(--shadow-fab), var(--shadow-focus); }
 .app:has(.tali-fab) .app-toast { bottom: calc(var(--size-tabbar, 64px) + 96px); }
 

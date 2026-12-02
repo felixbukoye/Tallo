@@ -16,7 +16,6 @@
   const entry = $('pin-entry');
   const entryControls = $('pin-entry-controls');
   const errorState = $('pin-error-state');
-  const successState = $('pin-success-state');
   const status = $('pin-status');
   const feedback = $('pin-feedback');
   const biometric = $('biometric');
@@ -49,16 +48,12 @@
     renderDigits();
   }
 
+  // A correct PIN signs the user in and goes straight to Home, with no confirmation step.
   function showSuccess() {
     busy = false;
     clearDigits();
     status.textContent = '';
-    feedback.hidden = true;
-    entry.hidden = true;
-    entryControls.hidden = true;
-    errorState.hidden = true;
-    successState.hidden = false;
-    $('pin-success-title').focus();
+    window.location.replace('/screens/home/index.html');
   }
 
   function showErrorState() {
@@ -68,7 +63,6 @@
     entry.hidden = true;
     entryControls.hidden = true;
     errorState.hidden = false;
-    successState.hidden = true;
     $('pin-error-title').focus();
   }
 
@@ -113,7 +107,7 @@
   }
 
   function press(value) {
-    if (busy || successState.hidden === false || errorState.hidden === false) return;
+    if (busy || errorState.hidden === false) return;
     if (value === 'delete') digits = digits.slice(0, -1);
     else if (/^\d$/.test(value) && digits.length < 4) digits += value;
     else return;
