@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Your money over time · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" id="back-link" href="/screens/insights/index.html" aria-label="Back to spending insights"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Spending trends</p>
+      <span class="app-top__step"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll analytics-scroll">
+    <h1 class="app-h1">Your money over time.</h1>
+    <p class="analytics-lede">See how your spending has changed.</p>
+
+    <button class="period-trigger period-trigger--wide trends-period" id="month-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="month-sheet">
+      <span class="period-trigger__value"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-calendar"/></svg><span id="period-label">December 2026 vs November 2026</span></span>
+      <svg class="ds-icon ds-icon--16 period-trigger__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg>
+    </button>
+
+    <div class="metric-grid trends-metrics" id="trends-summary" aria-label="Cash flow summary">
+      <div class="metric-tile"><span class="metric-tile__label">Money in</span><span class="metric-tile__value is-income" id="income-total">$0.00</span></div>
+      <div class="metric-tile"><span class="metric-tile__label">Money out</span><span class="metric-tile__value" id="outflow-total">$0.00</span></div>
+      <div class="metric-tile trends-metric-wide"><span class="metric-tile__label">Net cash flow</span><span class="metric-tile__value" id="net-total">$0.00</span></div>
+    </div>
+
+    <section id="spending-chart-section" aria-labelledby="spending-chart-title">
+      <div class="sect"><h2 class="app-h2" id="spending-chart-title">Monthly spending</h2></div>
+      <div class="analytics-card trend-card">
+        <p class="card-caption">Posted purchases and bills · transfers excluded</p>
+        <div class="bar-list" id="comparison-chart" aria-label="Monthly spending comparison"></div>
+      </div>
+    </section>
+
+    <section id="category-comparison-section" aria-labelledby="category-changes-title">
+      <div class="sect"><h2 class="app-h2" id="category-changes-title">Category changes</h2><span class="section-meta" id="category-change-caption">vs previous month</span></div>
+      <div class="change-highlights" id="change-highlights"></div>
+      <div class="list-card" id="category-changes"></div>
+    </section>
+
+    <section class="insight insight--trends" id="trend-insight" aria-labelledby="trend-insight-title">
+      <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
+      <h2 class="insight__title" id="trend-insight-title">Looking for a notable change…</h2>
+      <p class="insight__body" id="trend-insight-copy"></p>
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" id="ask-tali" href="/screens/tali-chat/index.html?context=trends">Ask Tali about this change</a>
+    </section>
+
+    <div class="analytics-empty" id="trends-empty" hidden>
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg>
+      <h2>More history will make this clearer</h2>
+      <p>The available mock history is incomplete, so monthly inflow, outflow, net cash flow and category changes cannot be compared reliably.</p>
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/screens/activity/index.html">View activity</a>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" style="--i:1" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="app-scrim" id="month-scrim" hidden></div>
+  <section class="app-sheet analytics-sheet" id="month-sheet" role="dialog" aria-modal="true" aria-labelledby="month-sheet-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 class="ds-sheet__title" id="month-sheet-title">Compare months</h2><button class="ds-btn ds-btn--icon ds-btn--ghost" id="month-close" type="button" aria-label="Close period selector"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button></div>
+    <div class="app-list" id="month-options" role="listbox" aria-labelledby="month-sheet-title"></div>
+  </section>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/insights/trends/trends.js" defer></script>
+</body>
+</html>

@@ -56,12 +56,28 @@
     'Kola Balogun', 'Aisha Garba', 'David Eze', 'Chinwe Ali', 'Peter Udo',
   ];
 
+  const transaction = (data) => {
+    const isIncoming = data.amount > 0;
+    const reference = data.reference || `TLO-${data.id.toUpperCase()}-MOCK`;
+    return {
+      status: 'posted',
+      type: isIncoming ? 'credit' : 'payment',
+      paymentMethod: 'Tallo account',
+      ...data,
+      reference,
+      direction: isIncoming ? 'incoming' : 'outgoing',
+    };
+  };
+
+  // This is the complete transaction history supplied by the original prototype.
+  // Dates translate its relative labels against the prototype's 2 Dec 2026 date.
+  // Do not add sample activity here: Insights must stay honest about this short history.
   const TRANSACTIONS = [
-    { id: 't1', merchant: 'Tunde Adeyemi', category: 'Transfer', icon: 'i-send', when: 'Today, 9:14 AM', amount: -250.0 },
-    { id: 't2', merchant: 'Ledger Coffee', category: 'Dining', icon: 'i-utensils', when: 'Yesterday, 7:42 PM', amount: -7.99 },
-    { id: 't3', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Yesterday, 6:00 AM', amount: -15.49 },
-    { id: 't4', merchant: 'Northwind Refund', category: 'Income', icon: 'i-banknote', when: 'Nov 28, 11:20 AM', amount: 458.9 },
-    { id: 't5', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.4 },
+    transaction({ id: 't1', merchantId: 'tunde-adeyemi', merchant: 'Tunde Adeyemi', category: 'Transfer', icon: 'i-send', when: 'Today, 9:14 AM', amount: -250.00, date: '2026-12-02', time: '9:14 AM', type: 'transfer' }),
+    transaction({ id: 't2', merchantId: 'ledger-coffee', merchant: 'Ledger Coffee', category: 'Dining', icon: 'i-utensils', when: 'Yesterday, 7:42 PM', amount: -7.99, date: '2026-12-01', time: '7:42 PM' }),
+    transaction({ id: 't3', merchantId: 'netflix', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Yesterday, 6:00 AM', amount: -15.49, date: '2026-12-01', time: '6:00 AM' }),
+    transaction({ id: 't4', merchantId: 'northwind-refund', merchant: 'Northwind Refund', category: 'Income', icon: 'i-banknote', when: 'Nov 28, 11:20 AM', amount: 458.90, date: '2026-11-28', time: '11:20 AM' }),
+    transaction({ id: 't5', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM' }),
   ];
 
   /* ---------- mock account-name resolution ----------

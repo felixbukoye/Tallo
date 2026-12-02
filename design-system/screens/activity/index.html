@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Activity · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/home/index.html" aria-label="Back to home"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Activity</p>
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/insights/index.html" aria-label="View spending insights"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app__scroll analytics-scroll activity-scroll">
+    <h1 class="app-h1">Activity.</h1>
+    <p class="analytics-lede">Every payment, all in one place.</p>
+    <p class="analytics-note" id="activity-data-note">Showing the transactions in the available mock history.</p>
+
+    <div class="activity-search ds-search">
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-search"/></svg>
+      <label class="ds-visually-hidden" for="activity-search">Search transactions</label>
+      <input class="ds-input" id="activity-search" type="search" placeholder="Search transactions" autocomplete="off" enterkeyhint="search">
+      <button class="ds-btn ds-btn--icon ds-btn--ghost activity-search__clear" id="search-clear" type="button" aria-label="Clear search" hidden><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button>
+    </div>
+
+    <div class="filter-actions" role="group" aria-label="Transaction filters">
+      <button class="filter-button" id="date-filter-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filter-sheet"><svg class="ds-icon" aria-hidden="true"><use href="/icons/sprite.svg#i-calendar"/></svg><span>Date</span><svg class="ds-icon filter-chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg></button>
+      <button class="filter-button" id="category-filter-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filter-sheet"><svg class="ds-icon" aria-hidden="true"><use href="/icons/sprite.svg#i-filter"/></svg><span>Category</span><svg class="ds-icon filter-chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg></button>
+      <button class="filter-button" id="type-filter-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filter-sheet"><svg class="ds-icon" aria-hidden="true"><use href="/icons/sprite.svg#i-arrow-left-right"/></svg><span>Type</span><svg class="ds-icon filter-chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg></button>
+    </div>
+    <div class="filter-chips" id="filter-chips" role="group" aria-label="Selected filters" hidden></div>
+
+    <p class="activity-count" id="activity-count" aria-live="polite">Loading transactions…</p>
+    <div class="activity-skeleton" id="activity-skeleton" aria-busy="true" aria-label="Loading transaction history" hidden>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+    </div>
+    <div id="activity-list"></div>
+    <div class="analytics-empty" id="activity-empty" hidden>
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-search"/></svg>
+      <h2>No matching transactions</h2>
+      <p id="activity-empty-copy">Try another search or remove a filter to see more activity.</p>
+      <button class="ds-btn ds-btn--secondary ds-btn--sm" id="clear-filters" type="button">Clear filters</button>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" style="--i:3" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="app-scrim" id="filter-scrim" hidden></div>
+  <section class="app-sheet analytics-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 class="ds-sheet__title" id="filter-sheet-title">Filter activity</h2><button class="ds-btn ds-btn--icon ds-btn--ghost" id="filter-close" type="button" aria-label="Close filters"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button></div>
+    <div class="app-list" id="filter-options" role="listbox" aria-labelledby="filter-sheet-title"></div>
+  </section>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/activity/activity.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
    Frame, top bar, intro and buttons come from ../phone-registration/phone-registration.css. */
 
 .otp-phone { font-variant-numeric: tabular-nums; color: var(--color-text-primary); font-weight: 600; white-space: nowrap; }
+.otp-phone.is-email { white-space: normal; overflow-wrap: anywhere; }
 .otp-edit { margin-left: calc(-1 * var(--space-12)); }
 
 .otp-form { display: flex; flex-direction: column; gap: var(--space-16); margin-top: var(--space-32); }

@@ -15,13 +15,29 @@
   const DEMO_CODE = '123456';
   const RESEND_SECONDS = 30;
   const VALID_SECONDS = 300;
-  const NEXT_STEP_URL = '../identity-verification/index.html';
+  const SIGNIN_IDENTIFIER_KEY = 'tallo.signin.identifier';
 
   const params = new URLSearchParams(window.location.search);
   const preview = params.get('state');
+  const signInMode = params.get('mode') === 'signin';
   const dial = (params.get('dial') || '234').replace(/\D/g, '');
   const e164Digits = (params.get('phone') || '').replace(/\D/g, '');
   const national = e164Digits && e164Digits.startsWith(dial) ? e164Digits.slice(dial.length) : '';
+
+  function readSigninIdentifier() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SIGNIN_IDENTIFIER_KEY));
+      return saved && typeof saved.value === 'string' ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  const signinIdentifier = signInMode ? readSigninIdentifier() : null;
+  const signinKind = (() => {
+    if (!signinIdentifier) return 'phone';
+    if (signinIdentifier.kind === 'email' || signinIdentifier.kind === 'phone') return signinIdentifier.kind;
+    return signinIdentifier.value.includes('@') ? 'email' : 'phone';
+  })();
 
   // Mask everything after the first two digits, grouped 3-3-4 for a 10-digit number.
   function maskNational(n) {
@@ -29,7 +45,29 @@
     if (all.length === 10) return `${all.slice(0, 3)} ${all.slice(3, 6)} ${all.slice(6)}`;
     return all.replace(/(.{3})(?=.)/g, '$1 ');
   }
-  const displayPhone = `+${dial} ${national ? maskNational(national) : '80X XXX XXXX'}`;
+  function maskSigninPhone(value) {
+    const digits = value.replace(/\D/g, '');
+    const prefixLength = Math.min(3, Math.max(1, digits.length - 2));
+    const prefix = digits.slice(0, prefixLength);
+    const ending = digits.slice(-2);
+    const hidden = '•'.repeat(Math.max(2, digits.length - prefix.length - ending.length));
+    return `${value.trim().startsWith('+') ? '+' : ''}${prefix} ${hidden} ${ending}`;
+  }
+  function maskSigninEmail(value) {
+    const at = value.lastIndexOf('@');
+    if (at <= 0) return 'your email address';
+    const local = value.slice(0, at);
+    const domain = value.slice(at + 1);
+    const hidden = '•'.repeat(Math.min(6, Math.max(3, Array.from(local).length - 1)));
+    return `${Array.from(local)[0]}${hidden}@${domain}`;
+  }
+  const signupDisplayPhone = `+${dial} ${national ? maskNational(national) : '80X XXX XXXX'}`;
+  const displayTarget = signInMode
+    ? (signinIdentifier
+      ? (signinKind === 'email' ? maskSigninEmail(signinIdentifier.value) : maskSigninPhone(signinIdentifier.value))
+      : 'your Tallo account')
+    : signupDisplayPhone;
+  const NEXT_STEP_URL = signInMode ? '../home/index.html' : '../identity-verification/index.html';
 
   const $ = (id) => document.getElementById(id);
   const cells = [...document.querySelectorAll('.otp__cell')];
@@ -43,8 +81,13 @@
     msgIcon: $('otp-msg-icon'),
     expiry: $('otp-expiry'),
     phone: $('otp-phone'),
+    progress: $('otp-progress'),
+    heading: $('otp-heading'),
+    lede: $('otp-lede'),
+    verifyLabel: $('verify-label'),
     done: $('otp-done'),
     doneTitle: $('otp-done-title'),
+    doneLede: $('otp-done-lede'),
     content: $('content'),
     toastHost: $('toast-host'),
     back: $('back'),
@@ -147,10 +190,10 @@
     if (state.done) return;
     if (state.resendLeft > 0) {
       els.resend.disabled = true;
-      els.resend.textContent = `Resend code in ${fmt(state.resendLeft)}`;
+      els.resend.textContent = `Resend ${signInMode ? 'sign-in ' : ''}code in ${fmt(state.resendLeft)}`;
     } else {
       els.resend.disabled = false;
-      els.resend.textContent = 'Resend code';
+      els.resend.textContent = `Resend ${signInMode ? 'sign-in ' : ''}code`;
     }
   }
 
@@ -222,6 +265,12 @@
     els.done.hidden = false;
     els.doneTitle.focus();
     if (!preview) setTimeout(() => {
+      if (signInMode) {
+        try { sessionStorage.removeItem(SIGNIN_IDENTIFIER_KEY); } catch (error) { /* Storage is optional in the prototype. */ }
+        window.location.href = NEXT_STEP_URL;
+        return;
+      }
+
       // Carry the phone number forward so identity verification can link back to it
       const carry = new URLSearchParams();
       ['phone', 'iso', 'dial'].forEach((k) => { if (params.get(k)) carry.set(k, params.get(k)); });
@@ -251,7 +300,7 @@
     clearCells();
     renderAll();
     focusCell(0);
-    toast('Code sent again', `A new code was sent to ${displayPhone}.`);
+    toast(signInMode ? 'Sign-in code sent again' : 'Code sent again', `A new code was sent to ${displayTarget}.`);
   }
 
   /* ---------- cell input ---------- */
@@ -313,8 +362,22 @@
   });
   els.resend.addEventListener('click', resend);
 
-  // Keep the edit link carrying the number so the phone screen can prefill it
-  if (e164Digits) {
+  // Returning customers can revise their sign-in identifier without exposing it in the URL.
+  if (signInMode) {
+    document.title = 'Verify your account · Tallo';
+    els.progress.hidden = true;
+    els.heading.textContent = 'Verify it’s you.';
+    els.lede.firstChild.nodeValue = 'Enter the sign-in code sent to ';
+    els.phone.classList.add(signinKind === 'email' ? 'is-email' : 'is-phone');
+    els.edit.textContent = 'Change phone or email';
+    els.edit.href = '../sign-in/index.html';
+    els.back.href = '../sign-in/index.html';
+    els.back.setAttribute('aria-label', 'Back to sign in');
+    els.verifyLabel.textContent = 'Verify and sign in';
+    els.doneTitle.textContent = 'You’re signed in.';
+    els.doneLede.textContent = 'Welcome back. Opening your account…';
+  } else if (e164Digits) {
+    // Keep the edit link carrying the number so the phone screen can prefill it.
     const qs = `?iso=${encodeURIComponent(params.get('iso') || '')}&phone=${encodeURIComponent('+' + e164Digits)}`;
     els.edit.href = `../phone-registration/index.html${qs}`;
     els.back.href = els.edit.href;
@@ -322,7 +385,7 @@
 
   /* ---------- init ---------- */
 
-  els.phone.textContent = displayPhone;
+  els.phone.textContent = displayTarget;
 
   if (preview === 'incomplete') {
     fillFrom(0, '123');

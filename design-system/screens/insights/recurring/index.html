@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Your recurring payments · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/insights/index.html" aria-label="Back to spending insights"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Recurring</p>
+      <span class="app-top__step"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll analytics-scroll">
+    <h1 class="app-h1">Your recurring payments.</h1>
+    <p class="analytics-lede">Here are the payments that appear regularly.</p>
+    <div class="recurring-skeleton" id="recurring-skeleton" aria-busy="true" aria-label="Checking for recurring payments" hidden>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+    </div>
+
+    <section class="recurring-total" id="recurring-total-section" aria-labelledby="recurring-total-label">
+      <div class="recurring-total__head">
+        <p class="recurring-total__label" id="recurring-total-label">Estimated monthly total</p>
+        <p class="recurring-total__amount" id="recurring-total">$0.00</p>
+      </div>
+      <p class="recurring-total__summary" id="recurring-summary">0 detected payments</p>
+      <div class="recurring-bar-list" id="recurring-chart" aria-label="Monthly recurring payment amounts"></div>
+    </section>
+
+    <div id="recurring-list-section">
+      <div class="sect"><h2 class="app-h2">Detected payments</h2><span class="section-meta" id="recurring-count">0 payments</span></div>
+      <div class="list-card" id="recurring-list"></div>
+    </div>
+
+    <div class="recurring-notice" id="recurring-notice" role="note">
+      <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-info"/></svg>
+      <span>Recurring payments are detected from transaction patterns. Tallo can help you understand them, but you’ll need to manage or cancel a subscription with the merchant.</span>
+    </div>
+
+    <a class="ask ask--insights" id="ask-tali" href="/screens/tali-chat/index.html?context=recurring&amp;ask=Explain%20my%20recurring%20payments">
+      <span class="ask__avatar" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
+      <span class="ask__body"><span class="ask__title">Ask Tali about these payments</span><span class="ask__sub">Understand what looks regular</span></span>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+    </a>
+
+    <div class="analytics-empty" id="recurring-empty" hidden>
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-repeat"/></svg>
+      <h2>Not enough history to confirm a pattern</h2>
+        <p>The available mock history is too short to confirm a recurring pattern. Tallo needs repeated, dated payments before it can estimate a typical amount or next date.</p>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" style="--i:1" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/insights/recurring/recurring.js" defer></script>
+</body>
+</html>

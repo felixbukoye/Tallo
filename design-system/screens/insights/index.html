@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Your spending · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/home/index.html" aria-label="Back to home">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Insights</p>
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/screens/insights/trends/index.html?month=2026-12" aria-label="View spending trends">
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="app__scroll insights-scroll" id="insights-scroll">
+    <div class="insights-intro">
+      <h1 class="app-h1">Your spending.</h1>
+      <p class="app-lede">Here's how your money moved this month.</p>
+    </div>
+
+    <button class="period-trigger" id="month-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="month-sheet">
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-calendar"/></svg>
+      <span id="month-label">December 2026</span>
+      <svg class="ds-icon ds-icon--16 period-trigger__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg>
+    </button>
+
+    <section class="spend-summary" aria-labelledby="spend-label">
+      <div class="spend-summary__top">
+        <p class="spend-summary__label" id="spend-label">Recorded spending</p>
+        <span class="change-pill change-pill--neutral" id="spend-change">Not enough history to compare</span>
+      </div>
+      <p class="spend-summary__amount" id="spend-total">$23.48</p>
+      <p class="spend-summary__foot" id="spend-foot">Based on the transactions in the available mock sample.</p>
+    </section>
+
+    <section aria-labelledby="trend-title">
+      <div class="sect">
+        <h2 class="app-h2" id="trend-title">Spending trend</h2>
+        <a id="trend-link" href="/screens/insights/trends/index.html?month=2026-11">Compare</a>
+      </div>
+      <div class="analytics-card trend-card">
+        <p class="card-caption" id="weekly-caption">Recorded spending by date · December 2026</p>
+        <div class="bar-list" id="weekly-chart" aria-label="Recorded spending by date"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="category-title">
+      <div class="sect">
+        <h2 class="app-h2" id="category-title">Categories</h2>
+        <span class="section-meta" id="category-count">0 categories</span>
+      </div>
+      <div class="list-card" id="category-list"></div>
+    </section>
+
+    <section aria-labelledby="merchant-title">
+      <div class="sect">
+        <h2 class="app-h2" id="merchant-title">Top merchants</h2>
+        <a id="merchant-link" href="/screens/insights/merchants/index.html?month=2026-11">See all</a>
+      </div>
+      <div class="list-card" id="top-merchants"></div>
+    </section>
+
+    <section class="recurring-peek" aria-labelledby="recurring-title">
+      <a class="recurring-peek__link" id="recurring-link" href="/screens/insights/recurring/index.html">
+        <span class="recurring-peek__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-repeat"/></svg></span>
+        <span class="recurring-peek__body">
+          <span class="recurring-peek__title" id="recurring-title">Recurring payments</span>
+          <span class="recurring-peek__meta" id="recurring-meta">Loading detected payments…</span>
+        </span>
+        <svg class="ds-icon ds-icon--20 recurring-peek__arrow" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+      </a>
+    </section>
+
+    <a class="ask ask--insights" id="ask-tali" href="/screens/tali-chat/index.html?context=spending&amp;ask=Where%20did%20my%20money%20go%20in%20December%202026%3F">
+      <span class="ask__avatar" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
+      <span class="ask__body">
+        <span class="ask__title">Ask Tali about your spending.</span>
+        <span class="ask__sub">Get a clear answer about this month.</span>
+      </span>
+      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+    </a>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" style="--i:1" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="app-scrim" id="month-scrim" hidden></div>
+  <section class="app-sheet analytics-sheet" id="month-sheet" role="dialog" aria-modal="true" aria-labelledby="month-sheet-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="ds-sheet__title" id="month-sheet-title">Choose a month</h2>
+      <button class="ds-btn ds-btn--icon ds-btn--ghost" id="month-close" type="button" aria-label="Close month selector"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button>
+    </div>
+    <div class="app-list" id="month-options" role="listbox" aria-labelledby="month-sheet-title"></div>
+  </section>
+
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/insights/insights.js" defer></script>
+</body>
+</html>
