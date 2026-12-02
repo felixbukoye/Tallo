@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Tali · AI money assistant · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="tali-chat.css">
+</head>
+<body class="ds-root prg-body tali-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation: back + history controls -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" href="../welcome/index.html" aria-label="Back to welcome">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="tali-nav-actions">
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="history" aria-label="Conversation history">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-clock"/></svg>
+        </button>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-btn-clear" type="button" id="clear" aria-label="Clear conversation">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-delete"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="prg-intro">
+      <div class="tali-brand">
+        <svg class="tali-brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="tali-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--color-brand-primary)"/>
+              <stop offset="50%" stop-color="var(--color-brand-coral)"/>
+              <stop offset="100%" stop-color="var(--color-brand-orange)"/>
+            </linearGradient>
+          </defs>
+          <!-- Abstract brand symbol: stylised speech bubble + spark -->
+          <path d="M12 6 C7.6 6 4 9.6 4 14 L4 26 C4 30.4 7.6 34 12 34 H28 C32.4 34 36 30.4 36 26 L36 14 C36 9.6 32.4 6 28 6 Z" fill="url(#tali-gradient)"/>
+          <path d="M20 10 L24 14 L20 14 Z" fill="#FFFFFF"/>
+          <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
+        </svg>
+        <div class="tali-brand__text">
+          <div class="tali-brand__name">Tali</div>
+          <div class="tali-brand__role">Your money questions, answered.</div>
+        </div>
+      </div>
+      <p class="tali-greeting" id="tali-greeting">Hi Ada, I'm Tali.</p>
+    </div>
+
+    <!-- Suggested questions -->
+    <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
+      <p class="tali-suggestions__label">Try asking:</p>
+      <div class="tali-suggestions__list" id="suggestions-list">
+        <button class="tali-suggestion" type="button" data-q="Where did my money go this month?">
+          <span class="tali-suggestion__q">Where did my money go this month?</span>
+        </button>
+        <button class="tali-suggestion" type="button" data-q="How much did I receive this week?">
+          <span class="tali-suggestion__q">How much did I receive this week?</span>
+        </button>
+        <button class="tali-suggestion" type="button" data-q="Which subscriptions am I paying for?">
+          <span class="tali-suggestion__q">Which subscriptions am I paying for?</span>
+        </button>
+        <button class="tali-suggestion" type="button" data-q="Am I spending more on food?">
+          <span class="tali-suggestion__q">Am I spending more on food?</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Conversation area -->
+    <div class="tali-conversation" id="conversation" role="region" aria-label="Conversation with Tali">
+      <div class="tali-conversation__scroller" id="scroller">
+        <!-- Messages injected here -->
+      </div>
+    </div>
+
+    <!-- Thinking indicator (hidden by default) -->
+    <div class="tali-thinking" id="thinking" hidden aria-live="polite">
+      <div class="tali-msg tali-msg--assistant">
+        <div class="tali-msg__bubble tali-thinking__bubble">
+          <span class="tali-thinking__dot"></span>
+          <span class="tali-thinking__dot"></span>
+          <span class="tali-thinking__dot"></span>
+          <span class="tali-thinking__label">Tali is thinking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom input -->
+    <footer class="tali-input-footer">
+      <div class="tali-input-wrap">
+        <textarea class="tali-input" id="input" placeholder="Ask anything about your money..." rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
+        </button>
+      </div>
+      <p class="tali-safety">Tali never moves money without your approval.</p>
+    </footer>
+
+  </div>
+
+</div>
+
+<script src="tali-chat.js" defer></script>
+</body>
+</html>

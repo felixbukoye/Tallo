@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Where did my money go? · Tali · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="tali-answer.css">
+</head>
+<body class="ds-root prg-body tali-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" href="../tali-chat/index.html" aria-label="Back to Tali">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+    </header>
+
+    <div class="prg-intro">
+      <div class="tali-answer__header">
+        <div class="tali-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <defs>
+              <linearGradient id="ans-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--color-brand-primary)"/>
+                <stop offset="50%" stop-color="var(--color-brand-coral)"/>
+                <stop offset="100%" stop-color="var(--color-brand-orange)"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 6 C7.6 6 4 9.6 4 14 L4 26 C4 30.4 7.6 34 12 34 H28 C32.4 34 36 30.4 36 26 L36 14 C36 9.6 32.4 6 28 6 Z" fill="url(#ans-gradient)"/>
+            <path d="M20 10 L24 14 L20 14 Z" fill="#FFFFFF"/>
+            <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="tali-answer__title">Hi Ada, here's your answer.</h1>
+          <p class="tali-answer__lede">You asked: <span class="tali-answer__q">"Where did my money go this month?"</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear summary -->
+    <section class="tali-summary" id="summary">
+      <p class="tali-summary__text">You spent <strong class="tali-summary__value">$2,450</strong> this month. Food and transport made up most of your spending.</p>
+    </section>
+
+    <!-- Compact spending breakdown -->
+    <section class="tali-breakdown" id="breakdown">
+      <h2 class="tali-breakdown__title">Spending breakdown</h2>
+      <ul class="tali-breakdown__list" id="breakdown-list">
+        <!-- Populated by JS -->
+      </ul>
+      <div class="tali-breakdown__compare">
+        <span class="tali-breakdown__compare__label">vs last month</span>
+        <span class="tali-breakdown__compare__value tali-breakdown__compare--up">+6.2%</span>
+        <span class="tali-breakdown__compare__note">higher than last month ($2,307)</span>
+      </div>
+    </section>
+
+    <!-- Supporting financial values -->
+    <section class="tali-values" id="values">
+      <ul class="tali-values__list">
+        <li class="tali-values__item">
+          <span class="tali-values__label">Total spent</span>
+          <span class="tali-values__amount tali-values__amount--total">$2,450.00</span>
+        </li>
+        <li class="tali-values__item">
+          <span class="tali-values__label">Transactions</span>
+          <span class="tali-values__amount">42</span>
+        </li>
+        <li class="tali-values__item">
+          <span class="tali-values__label">Largest category</span>
+          <span class="tali-values__amount">Food · $980</span>
+        </li>
+        <li class="tali-values__item">
+          <span class="tali-values__label">Average per transaction</span>
+          <span class="tali-values__amount">$58.33</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- "See the data" action -->
+    <div class="tali-actions">
+      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="see-data">
+        <span class="ds-btn__label">See the data</span>
+      </button>
+    </div>
+
+    <!-- Follow-up suggestions -->
+    <section class="tali-followups" id="followups">
+      <h2 class="tali-followups__title">Ask Tali more</h2>
+      <div class="tali-followups__chips" id="followups-chips">
+        <button class="tali-chip" type="button" data-q="Compare with last month.">Compare with last month.</button>
+        <button class="tali-chip" type="button" data-q="Show my top merchants.">Show my top merchants.</button>
+        <button class="tali-chip" type="button" data-q="How can I spend less?">How can I spend less?</button>
+      </div>
+    </section>
+
+    <!-- Evidence section (collapsible) -->
+    <section class="tali-evidence" id="evidence" hidden>
+      <div class="tali-evidence__head">
+        <h2 class="tali-evidence__title">How I worked this out</h2>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="evidence-toggle" aria-expanded="false" aria-controls="evidence-body">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-down"/></svg>
+        </button>
+      </div>
+      <div class="tali-evidence__body" id="evidence-body" hidden>
+        <ul class="tali-evidence__list">
+          <li class="tali-evidence__item">
+            <span class="tali-evidence__label">Reporting period</span>
+            <span class="tali-evidence__value">1 Dec – 31 Dec</span>
+          </li>
+          <li class="tali-evidence__item">
+            <span class="tali-evidence__label">Categories analysed</span>
+            <span class="tali-evidence__value">Food, Transport, Bills, Subscriptions, Entertainment, Other</span>
+          </li>
+          <li class="tali-evidence__item">
+            <span class="tali-evidence__label">Transactions included</span>
+            <span class="tali-evidence__value">42 of 42 account transactions</span>
+          </li>
+          <li class="tali-evidence__item">
+            <span class="tali-evidence__label">Data coverage</span>
+            <span class="tali-evidence__value">Complete — all linked accounts</span>
+          </li>
+          <li class="tali-evidence__item">
+            <span class="tali-evidence__label">Limitations</span>
+            <span class="tali-evidence__value">Cash withdrawals without a merchant tag are grouped under "Other"</span>
+          </li>
+        </ul>
+        <p class="tali-evidence__note">Figures are calculated from your linked account records for this reporting period only.</p>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section class="tali-feedback" id="feedback">
+      <p class="tali-feedback__label">Was this answer helpful?</p>
+      <div class="tali-feedback__actions">
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="feedback-up" aria-label="Helpful">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-check"/></svg>
+        </button>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="feedback-down" aria-label="Not helpful">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Insufficient data state (hidden by default) -->
+    <section class="tali-insufficient" id="insufficient" hidden>
+      <span class="ds-icon-tile ds-icon-tile--warning ds-icon-tile--circle" aria-hidden="true">
+        <svg class="ds-icon ds-icon--24"><use href="../../icons/sprite.svg#i-clock"/></svg>
+      </span>
+      <h2 class="tali-insufficient__title">Not enough data yet</h2>
+      <p class="tali-insufficient__body">I need a little more transaction history to give you a reliable spending breakdown. Keep using your account and I'll be able to answer more precisely.</p>
+    </section>
+
+  </div>
+
+</div>
+
+<script src="tali-answer.js" defer></script>
+</body>
+</html>
