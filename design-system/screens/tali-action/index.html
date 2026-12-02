@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Prepare transfer · Tali · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="tali-action.css">
+</head>
+<body class="ds-root prg-body tali-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" href="../tali-chat/index.html" aria-label="Back to Tali">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+    </header>
+
+    <div class="prg-intro">
+      <div class="tali-action__header">
+        <div class="tali-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <defs>
+              <linearGradient id="act-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--color-brand-primary)"/>
+                <stop offset="50%" stop-color="var(--color-brand-coral)"/>
+                <stop offset="100%" stop-color="var(--color-brand-orange)"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 6 C7.6 6 4 9.6 4 14 L4 26 C4 30.4 7.6 34 12 34 H28 C32.4 34 36 30.4 36 26 L36 14 C36 9.6 32.4 6 28 6 Z" fill="url(#act-gradient)"/>
+            <path d="M20 10 L24 14 L20 14 Z" fill="#FFFFFF"/>
+            <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="tali-action__title">Tali can help prepare that.</h1>
+          <p class="tali-action__lede">"Send $150 to Tunde."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tali response -->
+    <section class="tali-action__response">
+      <p class="tali-action__response__text">I can help prepare that transfer. Please review the details before approving it.</p>
+    </section>
+
+    <!-- Prepared action card -->
+    <section class="tali-action__card" id="action-card">
+      <div class="tali-action__card__head">
+        <span class="tali-action__card__label">Prepared transfer</span>
+        <span class="tali-action__card__status tali-action__card__status--draft">Draft · not sent</span>
+      </div>
+
+      <div class="tali-action__card__body">
+        <!-- Recipient -->
+        <div class="tali-action__field">
+          <span class="tali-action__field__label">Recipient</span>
+          <span class="tali-action__field__value">Tunde</span>
+        </div>
+        <!-- Bank -->
+        <div class="tali-action__field">
+          <span class="tali-action__field__label">Recipient bank</span>
+          <span class="tali-action__field__value">Access Bank · ...4562</span>
+        </div>
+        <!-- Amount -->
+        <div class="tali-action__field tali-action__field--amount">
+          <span class="tali-action__field__label">Amount</span>
+          <span class="tali-action__field__value tali-action__field__value--amount">$150.00</span>
+        </div>
+        <!-- Narration -->
+        <div class="tali-action__field">
+          <span class="tali-action__field__label">Narration</span>
+          <span class="tali-action__field__value tali-action__field__value--muted">—</span>
+        </div>
+        <!-- Unresolved info -->
+        <div class="tali-action__field tali-action__field--warning">
+          <span class="tali-action__field__label">Verification needed</span>
+          <span class="tali-action__field__value tali-action__field__value--warning">Recipient name not yet confirmed with bank</span>
+        </div>
+      </div>
+
+      <div class="tali-action__card__foot">
+        <p class="tali-action__card__note">No money moves until you approve this transfer and complete PIN or biometric authentication.</p>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="tali-action__actions">
+      <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="review">
+        <span class="ds-btn__label">Review transfer</span>
+      </button>
+      <button class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" type="button" id="cancel">
+        <span class="ds-btn__label">Cancel</span>
+      </button>
+    </div>
+
+    <!-- Trust note -->
+    <p class="tali-action__trust">Tali never requests authentication credentials in chat. PIN or biometric authentication remains part of the normal transfer flow.</p>
+
+  </div>
+
+</div>
+
+<script src="tali-action.js" defer></script>
+</body>
+</html>

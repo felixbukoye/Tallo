@@ -1,0 +1,167 @@
+/* Tali action preparation state — layout, states and motion only.
+   Colour, type, spacing and radius come from the design system tokens.
+   Frame, top bar and buttons come from ../phone-registration/phone-registration.css. */
+
+[hidden] { display: none !important; }
+
+.tali-body { margin: 0; background: var(--color-surface-canvas); min-height: 100dvh; }
+
+/* Header */
+.tali-action__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+.tali-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  flex: none;
+}
+.tali-action__title {
+  margin: 0;
+  font-size: var(--type-heading-page-size);
+  line-height: var(--type-heading-page-line);
+  font-weight: var(--type-heading-page-weight);
+  letter-spacing: var(--type-heading-page-tracking);
+  color: var(--color-text-primary);
+}
+.tali-action__lede {
+  margin: 0;
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+  color: var(--color-text-secondary);
+}
+
+/* Tali response */
+.tali-action__response {
+  margin-top: var(--space-24);
+  padding: 0 var(--space-screen-x);
+}
+.tali-action__response__text {
+  margin: 0;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-primary);
+}
+
+/* Prepared action card */
+.tali-action__card {
+  margin-top: var(--space-32);
+  padding: var(--space-24) var(--space-screen-x);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  animation: tali-action-slide 320ms var(--motion-easing-decelerate);
+}
+.tali-action__card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin-bottom: var(--space-20);
+}
+.tali-action__card__label {
+  font-size: var(--type-heading-small-size);
+  line-height: var(--type-heading-small-line);
+  font-weight: var(--type-heading-small-weight);
+  letter-spacing: var(--type-heading-small-tracking);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+.tali-action__card__status {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  font-weight: var(--type-caption-weight);
+  color: var(--color-text-tertiary);
+}
+.tali-action__card__status--draft { color: var(--color-warning-600); }
+
+/* Fields */
+.tali-action__card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-bottom: var(--space-20);
+}
+.tali-action__field {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+.tali-action__field__label {
+  color: var(--color-text-secondary);
+}
+.tali-action__field__value {
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tali-action__field--amount .tali-action__field__value {
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-weight-semibold);
+  color: var(--color-brand-primary);
+}
+.tali-action__field__value--muted { color: var(--color-text-tertiary); }
+.tali-action__field--warning {
+  align-items: center;
+  padding: var(--space-10) var(--space-12);
+  background: var(--color-warning-50);
+  border: 1px solid var(--color-warning-100);
+  border-radius: var(--radius-md);
+}
+.tali-action__field--warning .tali-action__field__label { color: var(--color-warning-700); }
+.tali-action__field--warning .tali-action__field__value { color: var(--color-warning-700); font-weight: var(--type-weight-semibold); }
+
+/* Card foot */
+.tali-action__card__note {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-tertiary);
+}
+
+/* Actions */
+.tali-action__actions {
+  margin-top: var(--space-32);
+  padding: 0 var(--space-screen-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Trust note */
+.tali-action__trust {
+  margin-top: var(--space-32);
+  padding: 0 var(--space-screen-x);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+@keyframes tali-action-slide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tali-action__card { animation: none; }
+}
+
+/* Desktop preview: phone-sized card */
+@media (min-width: 600px) {
+  .tali-body { display: grid; place-items: center; padding: var(--space-40) 0; }
+  .prg {
+    width: 390px;
+    min-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+  }
+}

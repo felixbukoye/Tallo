@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Here's what I used · Tali · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="tali-evidence.css">
+</head>
+<body class="ds-root prg-body tali-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost prg-nav__back" href="../tali-answer/index.html" aria-label="Back to Tali's answer">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+    </header>
+
+    <div class="prg-intro">
+      <div class="tali-evidence__header">
+        <div class="tali-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <defs>
+              <linearGradient id="evd-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--color-brand-primary)"/>
+                <stop offset="50%" stop-color="var(--color-brand-coral)"/>
+                <stop offset="100%" stop-color="var(--color-brand-orange)"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 6 C7.6 6 4 9.6 4 14 L4 26 C4 30.4 7.6 34 12 34 H28 C32.4 34 36 30.4 36 26 L36 14 C36 9.6 32.4 6 28 6 Z" fill="url(#evd-gradient)"/>
+            <path d="M20 10 L24 14 L20 14 Z" fill="#FFFFFF"/>
+            <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="tali-evidence__title">Here's what I used.</h1>
+          <p class="tali-evidence__lede">The actual account records behind Tali's answer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis period & total -->
+    <section class="tali-evidence__meta" id="meta">
+      <ul class="tali-evidence__meta__list">
+        <li class="tali-evidence__meta__item">
+          <span class="tali-evidence__meta__label">Analysis period</span>
+          <span class="tali-evidence__meta__value">1 Dec – 31 Dec</span>
+        </li>
+        <li class="tali-evidence__meta__item">
+          <span class="tali-evidence__meta__label">Total transactions considered</span>
+          <span class="tali-evidence__meta__value tali-evidence__meta__value--big">42</span>
+        </li>
+        <li class="tali-evidence__meta__item">
+          <span class="tali-evidence__meta__label">Total spending analysed</span>
+          <span class="tali-evidence__meta__value tali-evidence__meta__value--big">$2,450.00</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Spending categories -->
+    <section class="tali-evidence__section" id="categories-section">
+      <div class="tali-evidence__section__head">
+        <h2 class="tali-evidence__section__title">Spending categories</h2>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="categories-toggle" aria-expanded="true" aria-controls="categories-body">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-up"/></svg>
+        </button>
+      </div>
+      <div class="tali-evidence__section__body" id="categories-body">
+        <ul class="tali-evidence__category-list" id="categories-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Individual supporting transactions -->
+    <section class="tali-evidence__section" id="transactions-section">
+      <div class="tali-evidence__section__head">
+        <h2 class="tali-evidence__section__title">Supporting transactions</h2>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" type="button" id="transactions-toggle" aria-expanded="true" aria-controls="transactions-body">
+          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-up"/></svg>
+        </button>
+      </div>
+      <div class="tali-evidence__section__body" id="transactions-body">
+        <ul class="tali-evidence__txn-list" id="transactions-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- How the conclusion was reached -->
+    <section class="tali-evidence__conclusion">
+      <h2 class="tali-evidence__conclusion__title">How the conclusion was reached</h2>
+      <p class="tali-evidence__conclusion__body">
+        I added up every transaction tagged to Food, Transport and other spending categories across your linked accounts for 1–31 December.
+        Food ($980) and transport ($612) together made up 65% of your $2,450 total. The remaining 35% is spread across bills, subscriptions
+        and other smaller categories.
+      </p>
+      <p class="tali-evidence__conclusion__note">
+        These are your actual mock account records used in the answer — not invented examples presented as verified figures.
+        Cash withdrawals without a merchant tag are grouped under "Other".
+      </p>
+    </section>
+
+  </div>
+
+</div>
+
+<script src="tali-evidence.js" defer></script>
+</body>
+</html>

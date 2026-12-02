@@ -1,0 +1,265 @@
+/* Tali answer evidence screen — layout, states and motion only.
+   Colour, type, spacing and radius come from the design system tokens.
+   Frame, top bar and buttons come from ../phone-registration/phone-registration.css. */
+
+[hidden] { display: none !important; }
+
+.tali-body { margin: 0; background: var(--color-surface-canvas); min-height: 100dvh; }
+
+/* Header */
+.tali-evidence__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+.tali-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  flex: none;
+}
+.tali-evidence__title {
+  margin: 0;
+  font-size: var(--type-heading-page-size);
+  line-height: var(--type-heading-page-line);
+  font-weight: var(--type-heading-page-weight);
+  letter-spacing: var(--type-heading-page-tracking);
+  color: var(--color-text-primary);
+}
+.tali-evidence__lede {
+  margin: 0;
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+  color: var(--color-text-secondary);
+}
+
+/* Meta strip (period, total txns, total spend) */
+.tali-evidence__meta {
+  margin-top: var(--space-32);
+  padding: 0 var(--space-screen-x);
+}
+.tali-evidence__meta__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-12);
+}
+.tali-evidence__meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-18) var(--space-16);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+}
+.tali-evidence__meta__label {
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+}
+.tali-evidence__meta__value {
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+  font-weight: var(--type-weight-semibold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.tali-evidence__meta__value--big {
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  color: var(--color-brand-primary);
+}
+
+/* Section head (title + collapse toggle) */
+.tali-evidence__section {
+  margin-top: var(--space-32);
+  padding: 0 var(--space-screen-x);
+}
+.tali-evidence__section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.tali-evidence__section__title {
+  margin: 0;
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  letter-spacing: var(--type-heading-section-tracking);
+  color: var(--color-text-primary);
+}
+
+/* Section body */
+.tali-evidence__section__body {
+  margin-top: var(--space-16);
+  padding: var(--space-20) var(--space-screen-x);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  animation: tali-fade 240ms var(--motion-easing-decelerate);
+}
+
+/* Category list */
+.tali-evidence__category-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+.tali-evidence__category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-14);
+  background: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+}
+.tali-evidence__category__name {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+}
+.tali-evidence__category__pct {
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  font-weight: var(--type-weight-semibold);
+  color: var(--color-text-secondary);
+}
+.tali-evidence__category__bar {
+  width: 70px;
+  height: 6px;
+  background: var(--color-neutral-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.tali-evidence__category__bar__fill {
+  height: 100%;
+  background: var(--color-pink-600);
+  border-radius: var(--radius-full);
+  width: 0;
+  transition: width var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* Transaction list */
+.tali-evidence__txn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+.tali-evidence__txn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-14) var(--space-16);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.tali-evidence__txn:hover {
+  border-color: var(--color-neutral-500);
+  box-shadow: var(--shadow-xs);
+}
+.tali-evidence__txn:focus-visible { box-shadow: var(--shadow-focus); }
+.tali-evidence__txn__marker {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex: none;
+}
+.tali-evidence__txn__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.tali-evidence__txn__merchant {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  font-weight: var(--type-weight-semibold);
+  color: var(--color-text-primary);
+}
+.tali-evidence__txn__meta {
+  display: flex;
+  gap: var(--space-8);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+}
+.tali-evidence__txn__amount {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  font-weight: var(--type-weight-semibold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Conclusion */
+.tali-evidence__conclusion {
+  margin-top: var(--space-40);
+  padding: var(--space-24) var(--space-screen-x);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  animation: tali-fade 320ms var(--motion-easing-decelerate);
+}
+.tali-evidence__conclusion__title {
+  margin: 0 0 var(--space-12) 0;
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  letter-spacing: var(--type-heading-section-tracking);
+  color: var(--color-text-primary);
+}
+.tali-evidence__conclusion__body {
+  margin: 0 0 var(--space-12) 0;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-primary);
+}
+.tali-evidence__conclusion__note {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-tertiary);
+}
+
+@keyframes tali-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tali-evidence__category__bar__fill, .tali-evidence__section__body, .tali-evidence__conclusion { animation: none; }
+}
+
+/* Desktop preview: phone-sized card */
+@media (min-width: 600px) {
+  .tali-body { display: grid; place-items: center; padding: var(--space-40) 0; }
+  .prg {
+    width: 390px;
+    min-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+  }
+}
