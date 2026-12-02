@@ -31,7 +31,6 @@
     merchantLink: $('merchant-link'),
     recurringMeta: $('recurring-meta'),
     recurringLink: $('recurring-link'),
-    askTali: $('ask-tali'),
     paused: $('insights-paused'),
   };
 
@@ -43,9 +42,6 @@
     els.trendLink.href = `/screens/insights/trends/index.html?month=${month}`;
     els.merchantLink.href = `/screens/insights/merchants/index.html?month=${month}`;
     els.recurringLink.href = `/screens/insights/recurring/index.html?month=${month}`;
-    const ask = `Where did my money go in ${A.monthLabel(selectedMonth)}?`;
-    const taliParams = new URLSearchParams({ context: 'spending', month: selectedMonth, ask, back: `/screens/insights/index.html?month=${selectedMonth}` });
-    els.askTali.href = `/screens/tali-chat/index.html?${taliParams.toString()}`;
   }
 
   function renderMonthOptions() {
@@ -173,7 +169,6 @@
     if (!els.paused) return;
     const on = P ? P.get().taliInsights : true;
     els.paused.hidden = on;
-    els.askTali.hidden = !on;
   }
   window.addEventListener('tallo:preferences-changed', renderInsightPreference);
   renderInsightPreference();

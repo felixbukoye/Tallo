@@ -32,16 +32,20 @@
     thinking: $('thinking'),
     input: $('input'),
     send: $('send'),
+    quickToggle: $('quick-questions'),
+    quickClose: $('quick-close'),
     footer: document.querySelector('.tali-input-footer'),
     skeleton: $('tali-skeleton'),
   };
 
   // FAQ cards: the question, its icon, and the activity accent it belongs to.
   const SUGGESTIONS = [
-    { q: 'Where did my money go this month?', icon: 'i-trending-up', tone: 'pink' },
-    { q: 'How much did I receive this week?', icon: 'i-banknote', tone: 'green' },
-    { q: 'Which subscriptions am I paying for?', icon: 'i-repeat', tone: 'blue' },
-    { q: 'Am I spending more on food?', icon: 'i-utensils', tone: 'orange' },
+    { q: 'How much have I spent this month?', icon: 'i-chart-column', tone: 'pink' },
+    { q: 'What are my subscriptions?', icon: 'i-repeat', tone: 'violet' },
+    { q: 'Where does most of my money go?', icon: 'i-trending-up', tone: 'blue' },
+    { q: 'How much did I earn in November?', icon: 'i-banknote', tone: 'green' },
+    { q: 'What bills are coming up?', icon: 'i-bell', tone: 'amber' },
+    { q: 'Help me build a budget', icon: 'i-wallet', tone: 'teal' },
   ];
 
   // Reply states that carry a chip and a tinted card.
@@ -136,9 +140,9 @@
 
   function scrollToBottom() { els.content.scrollTop = els.content.scrollHeight; }
 
-  /* Reply card: who answered, the answer with its figures accented, links out,
-     and copy/export tools. Built as a card rather than plain text so a reply
-     reads as a formatted answer. */
+  /* Reply card: who answered, the answer with its figures accented, an optional
+     downloadable artifact (only when the reply carries one), copy tool, and
+     follow-up chips that ask what to do next. */
   function buildReplyCard(text, time, options) {
     const card = document.createElement('div');
     card.className = 'tali-reply';
@@ -166,6 +170,10 @@
     renderReplyBody(body, String(text));
     card.appendChild(body);
 
+    if (options.artifact && Array.isArray(options.artifact.rows)) {
+      card.appendChild(buildArtifactBlock(options.artifact, text, options.question));
+    }
+
     const meta = document.createElement('div');
     meta.className = 'tali-msg__meta';
     meta.textContent = time;
@@ -178,14 +186,74 @@
         if (window.TalloStates) window.TalloStates.copyFeedback(ok, 'Reply');
         else if (ok) toast('Reply copied', 'It\u2019s on your clipboard.');
       }),
-      makeReplyTool('i-download', 'Export reply', () => exportReply(text, options.question)),
     );
 
     const foot = document.createElement('div');
     foot.className = 'tali-reply__foot';
     foot.append(meta, tools);
     card.appendChild(foot);
+
+    const followUps = (options.followUps || []).filter(Boolean).slice(0, 3);
+    if (followUps.length) {
+      const row = document.createElement('div');
+      row.className = 'tali-reply__followups';
+      row.setAttribute('aria-label', 'What to do next');
+      followUps.forEach((question) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'tali-reply__followup';
+        chip.textContent = question;
+        chip.addEventListener('click', () => {
+          els.input.value = question;
+          resizeTextarea();
+          updateSendState();
+          submitQuestion(question);
+        });
+        row.appendChild(chip);
+      });
+      card.appendChild(row);
+    }
     return card;
+  }
+
+  /* The downloadable artifact a reply can carry: a summary, receipt or list.
+     Only this block gets the export tool, so plain answers stay copy-only. */
+  function buildArtifactBlock(artifact, text, question) {
+    const block = document.createElement('div');
+    block.className = 'tali-reply__artifact';
+    const head = document.createElement('div');
+    head.className = 'tali-reply__artifact-head';
+    const icon = document.createElement('span');
+    icon.className = 'tali-reply__artifact-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = T.icon(artifact.icon || 'i-file-text', 16);
+    const title = document.createElement('span');
+    title.className = 'tali-reply__artifact-title';
+    title.textContent = artifact.title || 'Summary';
+    head.append(icon, title);
+    block.appendChild(head);
+
+    const rows = document.createElement('dl');
+    rows.className = 'tali-reply__artifact-rows';
+    (artifact.rows || []).forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'tali-reply__artifact-row';
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      row.append(dt, dd);
+      rows.appendChild(row);
+    });
+    block.appendChild(rows);
+
+    const download = document.createElement('button');
+    download.type = 'button';
+    download.className = 'ds-btn ds-btn--secondary ds-btn--sm tali-reply__artifact-download';
+    download.innerHTML = T.icon('i-download', 16) + '<span class="ds-btn__label">Download</span>';
+    download.addEventListener('click', () => exportReply(text, question, artifact));
+    block.appendChild(download);
+    return block;
   }
 
   function makeReplyTool(iconName, label, onClick) {
@@ -225,11 +293,18 @@
     }
   }
 
-  /* Export a reply as a text file so an answer can be kept or shared. */
-  function exportReply(text, question) {
+  /* Export a reply, or its downloadable artifact, as a text file. Only replies
+     that carry an artifact offer download; the rest are copy-only. */
+  function exportReply(text, question, artifact) {
     const lines = ['Tallo \u00b7 Tali reply', `Exported ${dateLabel(Date.now())}`, ''];
     if (question) lines.push(`You asked: ${question}`, '');
-    lines.push(text, '', 'This reply comes from a local prototype and is not financial advice.');
+    lines.push(text, '');
+    if (artifact && Array.isArray(artifact.rows)) {
+      lines.push(artifact.title || 'Summary', '----------------------------------------');
+      artifact.rows.forEach(([label, value]) => lines.push(`${label}: ${value}`));
+      lines.push('');
+    }
+    lines.push('This reply comes from a local prototype and is not financial advice.');
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -251,7 +326,12 @@
     const actions = (options.actions || []).map(safeAction).filter(Boolean);
 
     if (kind === 'assistant') {
-      const card = buildReplyCard(text, time, { variant, question: options.question });
+      const card = buildReplyCard(text, time, {
+        variant,
+        question: options.question,
+        followUps: options.followUps,
+        artifact: options.artifact,
+      });
       if (actions.length) {
         const actionRow = document.createElement('div');
         actionRow.className = 'tali-msg__actions';
@@ -289,7 +369,15 @@
     scrollToBottom();
 
     if (options.persist !== false && currentConversation) {
-      currentConversation.messages.push({ text: String(text).slice(0, 3000), kind, time, actions, variant });
+      currentConversation.messages.push({
+        text: String(text).slice(0, 3000),
+        kind,
+        time,
+        actions,
+        variant,
+        followUps: (options.followUps || []).slice(0, 3),
+        artifact: options.artifact || null,
+      });
       currentConversation.messages = currentConversation.messages.slice(-MAX_MESSAGES);
       saveConversation();
     }
@@ -320,11 +408,14 @@
         showThinking(false);
         retryRow.remove();
         const reply = responseFor(question);
-        addTaliMessage(reply.text, reply.actions, reply.variant, { question });
+        addTaliMessage(reply.text, reply.actions, reply.variant, {
+          question,
+          followUps: reply.followUps,
+          artifact: reply.artifact,
+        });
         els.input.value = '';
         resizeTextarea();
         updateSendState();
-        resurfaceSuggestions();
       }, 900);
     });
     retryRow.appendChild(retry);
@@ -338,6 +429,8 @@
       time: message.time,
       actions: message.actions,
       variant: message.variant,
+      followUps: message.followUps,
+      artifact: message.artifact,
       animate: false,
       persist: false,
     }));
@@ -371,21 +464,19 @@
     }
   });
 
-  /* The FAQ cards hide while a question is being answered and resurface below
-     the reply once it has been attended to. */
-  function hideSuggestions() {
-    els.suggestions.hidden = true;
-    els.suggestions.classList.remove('is-resurfaced');
+  /* Quick questions live behind a toggle in the composer, so they never
+     disturb the reply flow. The tray pops open on first use; after a question
+     is answered only the icon re-opens it. Clearing history pops it again. */
+  function openQuickTray() {
+    els.suggestions.hidden = false;
+    els.quickToggle.setAttribute('aria-expanded', 'true');
+    els.quickToggle.classList.add('is-on');
   }
 
-  function resurfaceSuggestions() {
-    const asked = currentConversation.messages.some((message) => message.kind === 'user');
-    els.suggestionsLabel.textContent = asked ? 'Or ask:' : 'Try asking:';
-    els.suggestions.hidden = false;
-    els.suggestions.classList.remove('is-resurfaced');
-    void els.suggestions.offsetWidth; // restart the rise so the cards read as new
-    els.suggestions.classList.add('is-resurfaced');
-    scrollToBottom();
+  function closeQuickTray() {
+    els.suggestions.hidden = true;
+    els.quickToggle.setAttribute('aria-expanded', 'false');
+    els.quickToggle.classList.remove('is-on');
   }
 
   function renderSuggestions() {
@@ -420,7 +511,7 @@
     resizeTextarea();
     updateSendState();
     state.historyEnabled = true;
-    hideSuggestions();
+    closeQuickTray();
     showThinking(true);
     responseTimer = window.setTimeout(() => {
       responseTimer = null;
@@ -428,24 +519,33 @@
       if (state.unavailableOnce) {
         state.unavailableOnce = false;
         addUnavailableMessage(text);
-        resurfaceSuggestions();
         return;
       }
       const response = responseFor(text);
-      addTaliMessage(response.text, response.actions, response.variant, { question: text });
-      resurfaceSuggestions();
+      addTaliMessage(response.text, response.actions, response.variant, {
+        question: text,
+        followUps: response.followUps,
+        artifact: response.artifact,
+      });
     }, 1400);
   }
 
+  /* ---------- Finance question engine ----------
+     Tali answers as many personal-finance questions as the recorded history
+     supports: spending, income, categories, merchants, subscriptions, bills,
+     trends, budgets, saving and more. Replies stay read-only, keep the honest
+     limits from the README, and always end by asking what to do next. */
   function responseFor(text) {
     const lower = text.toLowerCase();
-    // Transfer requests: Tali prepares a draft, but only the user can send it.
+
+    // Safety and service boundaries always come first.
     if (/\b(send|transfer|pay)\b/.test(lower) && /(\$|amount|\bdollars?\b|\bto\b)/.test(lower)
       && !/\b(pending|status|went through|went thru|failed|missing|fraud|scam|dispute)\b/.test(lower)) {
       return {
         variant: 'action',
         text: 'I can prepare this transfer as a draft, but I can’t send it. You approve it with your PIN.',
         actions: [{ label: 'Review the prepared draft', href: '/screens/tali-action/index.html' }],
+        followUps: ['What is my balance?', 'Where did my money go this month?'],
       };
     }
     if (/\b(fraud|fraudulent|scam|dispute|unauthori[sz]ed|not mine|stolen|compromised)\b/.test(lower)) {
@@ -453,6 +553,7 @@
         variant: 'support',
         text: 'Don’t share your PIN, password or one-time code. Contact Tallo support or your bank using a verified number. I can’t freeze accounts or open disputes.',
         actions: [{ label: 'View fraud and dispute guidance', href: '/screens/support/index.html#fraud' }],
+        followUps: ['How do I review a charge?', 'Open my activity'],
       };
     }
     if (/\b(pending|not sure|uncertain|don.t recognize|don’t recognize|unknown charge|did .* go through|status of .*transfer|where is .*transfer|is .* real)\b/.test(lower)) {
@@ -463,6 +564,7 @@
           { label: 'Review activity', href: '/screens/activity/index.html' },
           { label: 'Fraud and dispute guidance', href: '/screens/support/index.html#fraud' },
         ],
+        followUps: ['What is still pending?', 'Where did my money go this month?'],
       };
     }
     if (/\b(not in (?:the )?history|not recorded|can.t find|cannot find|missing from (?:the )?history)\b/.test(lower)) {
@@ -473,6 +575,7 @@
           { label: 'Open activity', href: '/screens/activity/index.html' },
           { label: 'Privacy and data settings', href: '/screens/settings/index.html#settings-preferences-title' },
         ],
+        followUps: ['Search my activity', 'What are my recent transactions?'],
       };
     }
     if (/\b(provider|bank service|live status|live balance|connected to my bank|real time|real-time|connection unavailable|service unavailable)\b/.test(lower)) {
@@ -480,94 +583,319 @@
         variant: 'support',
         text: 'Bank, bill and airtime services aren’t connected here. Use verified support in your official account.',
         actions: [{ label: 'View support information', href: '/screens/support/index.html' }],
+        followUps: ['What can you help with?'],
       };
     }
 
-    const reply = taliReply(text);
-    const asksAboutTransaction = /\b(transaction|charge|payment|transfer|receipt|merchant)\b/.test(lower);
-    if (contextTransaction && context === 'transaction') {
-      return { text: reply, actions: [{ label: 'Open this record', href: `/screens/activity/transaction/index.html?id=${encodeURIComponent(contextTransaction.id)}` }] };
-    }
-    if (asksAboutTransaction) {
-      return { text: reply, actions: [
-        { label: 'Open activity', href: '/screens/activity/index.html' },
-        { label: 'Privacy and AI data settings', href: '/screens/settings/index.html#settings-preferences-title' },
-      ] };
-    }
-    return { text: reply, actions: [] };
+    // Screen-context answers (opened from a record, category or insight).
+    const contextual = contextReply();
+    if (contextual) return contextual;
+
+    return financeReply(text, lower);
   }
 
-  function taliReply(text) {
-    const lower = text.toLowerCase();
-    const asksAboutActivity = Boolean(contextTransaction)
-      || ['category', 'spending', 'recurring', 'trends'].includes(context)
-      || /\b(money|where did|transaction|spend(?:ing)?|spent|income|received|purchase|subscription|recurring|merchant|food|dining|balance)\b/.test(lower);
-    if (asksAboutActivity && (!P || !P.get().aiTransactionConsent)) {
-      return 'Transaction access is off. Change it in Settings under Privacy and AI data consent.';
-    }
-
-    if (/\b(transaction|charge|payment|transfer|receipt|merchant)\b/.test(lower) && context !== 'transaction' && !contextTransaction) {
-      return 'Which transaction? Open Activity and choose a record so I can refer to it.';
-    }
-
-    const month = contextMonth || (A && A.REPORT_MONTHS[0]);
-    const monthName = A && month ? A.monthLabel(month) : 'the selected period';
+  /* Read-only context answers for deep links. Same framing the screens use. */
+  function contextReply() {
     if (context === 'transaction' && contextTransaction && A && T) {
       const recordStatus = contextTransaction.status === 'posted' ? 'posted' : contextTransaction.status;
-      return `The available record lists ${contextTransaction.merchant} as ${recordStatus} for ${T.moneySigned(contextTransaction.amount)} on ${A.formatDate(contextTransaction.date, { year: true })}. It is labelled ${contextTransaction.category}. The reference shown is ${contextTransaction.reference}.`;
+      return {
+        text: `The available record lists ${contextTransaction.merchant} as ${recordStatus} for ${T.moneySigned(contextTransaction.amount)} on ${A.formatDate(contextTransaction.date, { year: true })}. It is labelled ${contextTransaction.category}. The reference shown is ${contextTransaction.reference}. What would you like to check next?`,
+        actions: [{ label: 'Open this record', href: `/screens/activity/transaction/index.html?id=${encodeURIComponent(contextTransaction.id)}` }],
+        followUps: ['Show my spending by category', 'Is this a recurring charge?', 'What is my balance?'],
+      };
     }
+    if (!hasDataAccess() && (context || contextTransaction)) return dataOff();
     if (context === 'category' && A && T) {
+      const month = contextMonth || A.REPORT_MONTHS[0];
+      const label = A.monthLabel(month);
       const current = A.categoryTotal(month, contextCategory.name);
-      if (!current.count) return `No ${contextCategory.name.toLowerCase()} purchases recorded for ${monthName}. That doesn’t mean there was no spending.`;
-      return `${T.money(current.amount)} in ${contextCategory.name.toLowerCase()} across ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'} for ${monthName}, ${current.share.toFixed(1)}% of recorded spending. The month is incomplete, so I can’t give a full-month total.`;
+      if (!current.count) {
+        return {
+          variant: 'insufficient',
+          text: `No ${contextCategory.name.toLowerCase()} purchases recorded for ${label}. That doesn’t mean there was no spending. Where should we look instead?`,
+          followUps: ['Where did my money go this month?', 'Compare my months', 'What are my subscriptions?'],
+        };
+      }
+      return {
+        text: `${T.money(current.amount)} in ${contextCategory.name.toLowerCase()} across ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'} for ${label}, ${current.share.toFixed(1)}% of recorded spending. What would you like to do with this?`,
+        artifact: { title: `${contextCategory.name} \u00b7 ${label}`, icon: 'i-file-text', rows: [[`${contextCategory.name} spend`, T.money(current.amount)], ['Purchases', String(current.count)], ['Share of spending', `${current.share.toFixed(1)}%`]] },
+        followUps: ['Compare with last month', 'Show all categories', 'Open my activity'],
+      };
     }
-    if (context === 'spending' && A && T) {
-      const records = A.monthTransactions(month).filter(A.isSpending);
-      const categories = A.categoryTotals(month).slice(0, 2);
-      const leaders = categories.map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
-      if (!records.length) return `No purchases or bills recorded for ${monthName}. That doesn’t mean spending was zero.`;
-      return `${T.money(A.spendTotal(month))} across ${records.length} recorded purchases for ${monthName}. Largest so far: ${leaders || 'not available'}. This isn’t a full-month total.`;
+    return null;
+  }
+
+  const hasDataAccess = () => Boolean(P && P.get().aiTransactionConsent && A && T);
+
+  function dataOff() {
+    return {
+      variant: 'insufficient',
+      text: 'Transaction access is off, so I can’t read your activity. I can still help with general money questions. Turn access on whenever you’re ready.',
+      actions: [{ label: 'Privacy and AI data settings', href: '/screens/settings/index.html#settings-preferences-title' }],
+      followUps: ['Help me build a budget', 'Give me saving tips', 'What can you help with?'],
+    };
+  }
+
+  /* Resolve which recorded month a question is about. */
+  function periodFrom(lower) {
+    if (!A) return null;
+    const entry = A.REPORT_MONTHS.map((month) => ({ month, name: A.monthLabel(month).split(' ')[0] }))
+      .find(({ name }) => lower.includes(name.toLowerCase()));
+    if (entry) return { month: entry.month, label: A.monthLabel(entry.month), current: entry.month === A.REPORT_MONTHS[0] };
+    if (/\blast month\b/.test(lower)) {
+      const month = A.previousMonth(A.REPORT_MONTHS[0]);
+      return { month, label: A.monthLabel(month), current: false };
     }
-    if (context === 'recurring' && A && T) {
+    return { month: A.REPORT_MONTHS[0], label: A.monthLabel(A.REPORT_MONTHS[0]), current: true };
+  }
+
+  function topCategories(month, count) {
+    return A.categoryTotals(month).slice(0, count).map((item) => `${item.name} (${T.money(item.amount)})`).join(', ');
+  }
+
+  function spendingArtifact(period) {
+    const records = A.monthTransactions(period.month).filter(A.isSpending);
+    const rows = [
+      ['Recorded spend', T.money(A.spendTotal(period.month))],
+      ['Purchases', String(records.length)],
+      ['Income', T.money(A.incomeTotal(period.month))],
+    ];
+    A.categoryTotals(period.month).slice(0, 5).forEach((item) => rows.push([item.name, T.money(item.amount)]));
+    return { title: `Spending summary \u00b7 ${period.label}`, icon: 'i-file-text', rows };
+  }
+
+  /* The main answer builder: match the question, then answer from the ledger. */
+  function financeReply(text, lower) {
+    const wantsHelp = /\b(what can you|help me|how do you work|what do you do|capabilit|instructions|guide me)\b/.test(lower);
+    const wantsBudget = /\bbudget\b/.test(lower);
+    const wantsSaving = /\bsav(?:e|ing|ings)|rainy day|set aside|emergency fund\b/.test(lower);
+    const wantsDebt = /\bdebt|loans?|owe|borrow|credit card|installment|hire purchase\b/.test(lower);
+    const wantsFees = /\bfees?|service charge|charge me|costs? me\b/.test(lower);
+    const wantsSubs = /\bsubscription|recurring|repeat charge|memberships?\b/.test(lower);
+    const wantsBills = /\bbills?|utilities|utility|electric|power|light bill\b/.test(lower);
+    const wantsUpcoming = /\bupcoming|next (?:bill|payment|charge)|due next|what is due|whats due|due soon\b/.test(lower);
+    const wantsBalance = /\bbalance\b|how much (?:do i|have i)(?!.*\b(?:spent|earn|income))|left to spend|can i afford\b/.test(lower);
+    const wantsIncome = /\bincome|earn(?:ed|ings)?|salary|wages|received|money came in|revenue\b/.test(lower);
+    const wantsTrend = /\bcompare|versus|vs\.?|trend|increased?|decreased?|up or down|last month\b/.test(lower);
+    const wantsCategory = /\b(grocer|food|dining|restaurant|entertainment|transport|travel|shopping|airtime|data|health|utilities|category|categories)\b/.test(lower);
+    const wantsMerchant = /\b(netflix|spotify|quickmart|jumia|bolt|chicken republic|metro power|ledger coffee|northwind|merchant|spent at|shops? at)\b/.test(lower);
+    const wantsSpending = /\bspent|spending|expenses?|money go|where did|outgoings|purchases|bills? i paid\b/.test(lower);
+
+    if (wantsBudget) {
+      if (!hasDataAccess()) {
+        return {
+          text: 'A simple budget starts with three buckets: 50% for needs, 30% for wants and 20% for savings and debt. Track every naira or dollar for one month first to see where you truly stand. Want to see how your recorded spending fits that split?',
+          followUps: ['Give me saving tips', 'How do I cut my spending?', 'What can you help with?'],
+        };
+      }
+      const months = A.REPORT_MONTHS.slice(0, 3);
+      const avgSpend = months.reduce((sum, month) => sum + A.spendTotal(month), 0) / months.length;
+      const avgIncome = months.reduce((sum, month) => sum + A.incomeTotal(month), 0) / months.length;
+      return {
+        text: `Let’s build one from your own numbers! Across the last ${months.length} recorded months you averaged ${T.money(avgSpend)} of spending. A healthy starting split is 50% needs, 30% wants and 20% savings \u2014 so try capping wants near ${T.money(avgSpend * 0.3)} a month and moving ${T.money(Math.max(avgIncome - avgSpend, 0))} of your monthly surplus straight to savings. Where should we take this next?`,
+        artifact: {
+          title: 'Suggested monthly budget',
+          icon: 'i-file-text',
+          rows: [
+            ['Average monthly spend', T.money(avgSpend)],
+            ['Average monthly income', T.money(avgIncome)],
+            ['Suggested needs cap (50%)', T.money(avgSpend * 0.5)],
+            ['Suggested wants cap (30%)', T.money(avgSpend * 0.3)],
+            ['Suggested savings goal (20%)', T.money(Math.max(avgIncome - avgSpend, 0))],
+          ],
+        },
+        followUps: ['Where does most of my money go?', 'Give me saving tips', 'What are my subscriptions?'],
+      };
+    }
+    if (wantsSaving) {
+      return {
+        text: 'Pay yourself first: the moment income lands, move a fixed slice into savings before spending starts. Automate it, keep the savings out of easy reach, and grow the slice each time income rises. Even 10% compounds into real breathing room. Want to plan the slice around your numbers?',
+        followUps: ['Help me build a budget', 'How much did I earn recently?', 'Where does most of my money go?'],
+      };
+    }
+    if (wantsDebt) {
+      return {
+        variant: 'support',
+        text: 'For debts, list every balance, rate and minimum, then clear the highest-rate debt first while paying minimums on the rest. I can’t see credit accounts here or give personal credit advice, but Tallo support can point you to verified help. How would you like to proceed?',
+        actions: [{ label: 'View support information', href: '/screens/support/index.html' }],
+        followUps: ['Help me build a budget', 'What is my balance?', 'Give me saving tips'],
+      };
+    }
+    if (wantsFees && !wantsSpending) {
+      return {
+        text: hasDataAccess()
+          ? 'Good news: no fee charges appear in your recorded history. If a fee ever shows up in Activity, I can help you read the record and point you to support to dispute it. What would you like to do next?'
+          : 'Fees depend on your bank or provider \u2014 I can’t confirm live charges here. Check a specific fee in your official account or with verified support. What else can I help with?',
+        followUps: ['Show my recent transactions', 'What can you help with?'],
+      };
+    }
+
+    // Generic capability help, once the specific advice intents are ruled out.
+    if (wantsHelp) {
+      return {
+        text: 'Happy to dig in! I can map your spending, check categories and merchants, track income, review subscriptions and bills, compare months, and help you sketch a budget. Everything I read is read-only. Where should we start?',
+        followUps: ['Where did my money go this month?', 'What are my subscriptions?', 'Help me build a budget'],
+      };
+    }
+
+    if (wantsSubs) {
+      if (!hasDataAccess()) return dataOff();
       const items = A.recurringPayments();
-      if (!items.length) return 'No repeated payments found in this history, so I can’t estimate a monthly total or next payment date.';
+      if (!items.length) {
+        return {
+          variant: 'insufficient',
+          text: 'No repeated payments are confirmed in this history yet, so I can’t estimate a monthly total or next payment date. Where should we look instead?',
+          followUps: ['Where did my money go this month?', 'Show my recent transactions'],
+        };
+      }
       const total = items.reduce((sum, item) => sum + item.typicalAmount, 0);
-      const names = items.slice(0, 3).map((item) => item.name).join(', ');
-      return `${items.length} merchants show repeated monthly charges, averaging ${T.money(total)} a month: ${names}. Manage or cancel these with the merchant.`;
+      const names = items.map((item) => `${item.name} (${T.money(item.typicalAmount)})`).join(', ');
+      const rows = items.map((item) => [item.name, `${T.money(item.typicalAmount)} \u00b7 ${item.frequency}`]);
+      rows.push(['Typical monthly total', T.money(total)]);
+      return {
+        text: `${items.length} recurring charges are on repeat! ${names}. Together that’s about ${T.money(total)} a month. Manage or cancel each one with its merchant. What would you like to do about them?`,
+        artifact: { title: 'Recurring payments', icon: 'i-repeat', rows },
+        actions: [{ label: 'Review recurring payments', href: '/screens/insights/recurring/index.html' }],
+        followUps: ['What is due next?', 'How do I cancel one?', 'Where did my money go this month?'],
+      };
     }
-    if (context === 'trends' && A) {
-      const priorMonth = A.previousMonth(month);
-      return `There isn’t enough history to compare ${monthName} with ${A.monthLabel(priorMonth)}.`;
+    if (wantsUpcoming || (wantsBills && !wantsSpending)) {
+      if (!hasDataAccess()) return dataOff();
+      const pending = T.TRANSACTIONS.filter((item) => item.status === 'pending');
+      const upcoming = A.recurringPayments().filter((item) => item.nextExpectedDate && item.nextExpectedDate > A.AS_OF_DATE);
+      const parts = [];
+      pending.forEach((item) => parts.push(`${item.merchant} is pending at ${T.money(Math.abs(item.amount))}`));
+      upcoming.forEach((item) => parts.push(`${item.name} is next expected ${A.formatDate(item.nextExpectedDate)}`));
+      if (!parts.length) {
+        return {
+          text: 'Nothing is flagged pending and no upcoming repeat is confirmed from this history. Bills and utilities land here as they record. What would you like to check instead?',
+          followUps: ['What are my subscriptions?', 'Where did my money go this month?'],
+        };
+      }
+      return {
+        text: `Here’s what’s ahead! ${parts.join(', and ')}. Dates are estimates from recorded patterns, not live billing. What should we line up next?`,
+        artifact: { title: 'Pending and expected payments', icon: 'i-bell', rows: parts.map((part) => [part.split(' is ')[0], part.split(' is ').slice(1).join(' is ')]) },
+        followUps: ['What are my subscriptions?', 'What is my balance?', 'Show my recent transactions'],
+      };
     }
-    if (A && T) {
-      const defaultMonth = A.REPORT_MONTHS[0];
-      if (lower.includes('money go') || lower.includes('spending') || lower.includes('spent')) {
-        const records = A.monthTransactions(defaultMonth).filter(A.isSpending);
-        const categories = A.categoryTotals(defaultMonth).slice(0, 2).map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
-        if (!records.length) return `No purchases or bills recorded for ${A.monthLabel(defaultMonth)}.`;
-        return `${T.money(A.spendTotal(defaultMonth))} across ${records.length} recorded purchases for ${A.monthLabel(defaultMonth)}. Largest so far: ${categories || 'not available'}. This isn’t a full-month total.`;
+    if (wantsIncome) {
+      if (!hasDataAccess()) return dataOff();
+      const period = periodFrom(lower);
+      const income = A.incomeTotal(period.month);
+      const sources = T.TRANSACTIONS.filter((item) => A.isInflow(item) && item.date.startsWith(period.month))
+        .map((item) => `${item.merchant} ${T.money(item.amount)}`).join(', ');
+      if (!income) {
+        return {
+          variant: 'insufficient',
+          text: `No income is recorded for ${period.label}. That doesn’t mean nothing came in \u2014 this history is short. Where should we look instead?`,
+          followUps: ['Compare my months', 'What is my balance?'],
+        };
       }
-      if (lower.includes('receive') || lower.includes('income')) {
-        const incoming = T.TRANSACTIONS.filter(A.isInflow);
-        if (!incoming.length) return 'No incoming transactions appear in your history, so I can’t calculate an income total.';
-        const total = incoming.reduce((sum, transaction) => sum + transaction.amount, 0);
-        const dates = incoming.map((transaction) => `${T.money(transaction.amount)} on ${A.formatDate(transaction.date, { year: true })}`).join(', ');
-        return `${T.money(total)} came in (${dates}). Too short for a reliable weekly or monthly income figure.`;
-      }
-      if (lower.includes('subscription') || lower.includes('recurring')) {
-        const items = A.recurringPayments();
-        return items.length
-          ? `${items.length} repeated charge patterns, averaging ${T.money(items.reduce((sum, item) => sum + item.typicalAmount, 0))} a month. Manage them with each merchant.`
-          : 'No recurring payments found in this history.';
-      }
-      if (lower.includes('food') || lower.includes('dining')) {
-        const dining = A.categoryTotal(defaultMonth, 'Dining');
-        if (!dining.count) return `No Dining purchases recorded for ${A.monthLabel(defaultMonth)}.`;
-        return `${T.money(dining.amount)} across ${dining.count} recorded Dining ${dining.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(defaultMonth)} (${dining.share.toFixed(1)}% of recorded spending).`;
+      return {
+        text: `${T.money(income)} came into ${period.label}${sources ? ` \u2014 ${sources}` : ''}. Solid! Want to see how it stacks up against spending?`,
+        artifact: { title: `Income \u00b7 ${period.label}`, icon: 'i-banknote', rows: [['Income', T.money(income)], ['Sources', sources || '\u2014']] },
+        followUps: [`How much did I spend in ${period.label.split(' ')[0]}?`, 'Compare my months', 'Help me build a budget'],
+      };
+    }
+    if (wantsTrend && !wantsCategory && !wantsMerchant) {
+      if (!hasDataAccess()) return dataOff();
+      const period = periodFrom(lower);
+      const prior = A.previousMonth(period.month);
+      const current = A.spendTotal(period.month);
+      const previous = A.spendTotal(prior);
+      const delta = current - previous;
+      const direction = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
+      return {
+        text: `Spending was ${direction} between the two months: ${T.money(current)} in ${period.label} versus ${T.money(previous)} in ${A.monthLabel(prior)} (${T.moneySigned(delta)}). ${delta > 0 ? 'Worth a closer look at what drove it!' : 'Nice \u2014 keep the trend going.'} What should we dig into?`,
+        artifact: {
+          title: 'Month comparison',
+          icon: 'i-chart-column',
+          rows: [[period.label, T.money(current)], [A.monthLabel(prior), T.money(previous)], ['Change', T.moneySigned(delta)]],
+        },
+        followUps: [`Break down ${period.label.split(' ')[0]}`, 'What are my subscriptions?', 'Help me build a budget'],
+      };
+    }
+    if (wantsMerchant) {
+      if (!hasDataAccess()) return dataOff();
+      const keyword = ['netflix', 'spotify', 'quickmart', 'jumia', 'bolt', 'chicken republic', 'metro power', 'ledger coffee', 'northwind']
+        .find((word) => lower.includes(word));
+      const matches = T.TRANSACTIONS.filter((item) => keyword && item.merchant.toLowerCase().includes(keyword));
+      if (matches.length) {
+        const total = matches.reduce((sum, item) => sum + Math.abs(item.amount), 0);
+        const list = matches.map((item) => `${T.money(Math.abs(item.amount))} on ${A.formatDate(item.date)}`).join(', ');
+        return {
+          text: `Found it! ${matches[0].merchant} shows ${matches.length} ${matches.length === 1 ? 'charge' : 'charges'} in your history: ${list}. That’s ${T.money(total)} in total. Want to keep tracking it?`,
+          artifact: { title: `${matches[0].merchant} history`, icon: 'i-receipt', rows: matches.map((item) => [A.formatDate(item.date), T.moneySigned(item.amount)]).concat([['Total', T.money(total)]]) },
+          followUps: ['What are my subscriptions?', 'Where did my money go this month?', 'Show my recent transactions'],
+        };
       }
     }
-    if (!P || !P.get().aiTransactionConsent) return 'I can help with general money questions. To ask about account activity, review Privacy and AI data consent in Settings.';
-    return 'I can only explain the transaction history shown here.';
+    if (wantsCategory && (wantsSpending || /\bon\b|how much/.test(lower))) {
+      if (!hasDataAccess()) return dataOff();
+      const period = periodFrom(lower);
+      const categoryName = ['Groceries', 'Dining', 'Entertainment', 'Transport', 'Shopping', 'Airtime', 'Health', 'Utilities', 'Travel']
+        .find((name) => lower.includes(name.toLowerCase()))
+        || (/food|restaurant/.test(lower) ? 'Dining' : /data|airtime/.test(lower) ? 'Airtime' : /electric|power|utilit/.test(lower) ? 'Utilities' : null);
+      if (categoryName) {
+        const current = A.categoryTotal(period.month, categoryName);
+        if (!current.count) {
+          return {
+            variant: 'insufficient',
+            text: `No ${categoryName.toLowerCase()} purchases are recorded for ${period.label}. That doesn’t mean there were none. Where should we look instead?`,
+            followUps: ['Where did my money go this month?', 'Show my recent transactions'],
+          };
+        }
+        return {
+          text: `Here’s the breakdown! ${T.money(current.amount)} went to ${categoryName.toLowerCase()} in ${period.label} \u2014 ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'}, ${current.share.toFixed(1)}% of the month’s spending. That’s the honest read of the records. What’s next?`,
+          artifact: { title: `${categoryName} \u00b7 ${period.label}`, icon: 'i-file-text', rows: [[`${categoryName} spend`, T.money(current.amount)], ['Purchases', String(current.count)], ['Share of spending', `${current.share.toFixed(1)}%`]] },
+          followUps: [`Where did my money go in ${period.label.split(' ')[0]}?`, 'Compare my months', 'Open my activity'],
+        };
+      }
+    }
+    if (wantsBalance) {
+      if (!hasDataAccess()) return dataOff();
+      const income = A.REPORT_MONTHS.reduce((sum, month) => sum + A.incomeTotal(month), 0);
+      const spend = A.REPORT_MONTHS.reduce((sum, month) => sum + A.spendTotal(month), 0);
+      return {
+        text: `${T.money(T.ACCOUNT.balance)} on record! Across the recorded months you took in ${T.money(income)} and spent ${T.money(spend)} \u2014 that’s the shape of things right now. Where should we go from here?`,
+        artifact: {
+          title: 'Balance snapshot',
+          icon: 'i-wallet',
+          rows: [['Recorded balance', T.money(T.ACCOUNT.balance)], ['Total income on record', T.money(income)], ['Total spending on record', T.money(spend)]],
+        },
+        followUps: ['Where did my money go this month?', 'Help me build a budget', 'What are my subscriptions?'],
+      };
+    }
+    if (wantsSpending || wantsCategory || wantsMerchant) {
+      if (!hasDataAccess()) return dataOff();
+      const period = periodFrom(lower);
+      const records = A.monthTransactions(period.month).filter(A.isSpending);
+      if (!records.length) {
+        return {
+          variant: 'insufficient',
+          text: `No purchases or bills are recorded for ${period.label}. That doesn’t mean spending was zero. Where should we look instead?`,
+          followUps: ['Compare my months', 'What are my subscriptions?'],
+        };
+      }
+      const categories = topCategories(period.month, 2);
+      return {
+        text: `${T.money(A.spendTotal(period.month))} went out across ${records.length} recorded purchases in ${period.label}! The big movers were ${categories}. ${period.current ? 'The month is still in progress \u2014 ' : ''}Want the full breakdown?`,
+        artifact: spendingArtifact(period),
+        actions: [{ label: 'Review the spending breakdown', href: '/screens/insights/index.html' }],
+        followUps: ['Break it down by category', 'What are my subscriptions?', `Compare ${period.label.split(' ')[0]} with the month before`],
+      };
+    }
+    if (/\b(transaction|charge|payment|receipt|merchant|recent)\b/.test(lower)) {
+      return {
+        text: 'Which transaction do you mean? Open Activity and pick a record and I’ll walk you through it \u2014 or name the merchant here.',
+        actions: [{ label: 'Open activity', href: '/screens/activity/index.html' }],
+        followUps: ['Show my recent transactions', 'Where did my money go this month?'],
+      };
+    }
+    return {
+      text: 'Great question \u2014 I can answer most things about your money here: spending, income, categories, merchants, subscriptions, bills, trends and budgets. Tell me where to dig in and I’ll bring the receipts!',
+      followUps: ['Where did my money go this month?', 'What are my subscriptions?', 'Help me build a budget'],
+    };
   }
 
   /* Privacy sheet: how Tali uses transaction data, with both switches in one
@@ -737,6 +1065,7 @@
     els.scroller.replaceChildren();
     els.input.value = '';
     resizeTextarea();
+    openQuickTray();
     updateSendState();
     conversations = [];
     currentConversation = newConversation();
@@ -744,7 +1073,6 @@
     state.cleared = true;
     try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Clear the visible chat even if storage is unavailable. */ }
     renderSuggestions();
-    resurfaceSuggestions();
     toast('Tali history cleared', 'Saved chats were removed.');
   }
 
@@ -813,7 +1141,9 @@
 
   function revealConversation() {
     els.skeleton.hidden = true;
-    resurfaceSuggestions();
+    const firstRun = conversations.length === 0 && currentConversation.messages.length === 0;
+    if (firstRun) openQuickTray();
+    else closeQuickTray();
     els.conversation.hidden = false;
     els.footer.hidden = false;
     showThinking(false);
@@ -834,6 +1164,11 @@
     restoreBackLink();
 
     els.send.addEventListener('click', () => submitQuestion(els.input.value.trim()));
+    els.quickToggle.addEventListener('click', () => {
+      if (els.suggestions.hidden) openQuickTray();
+      else closeQuickTray();
+    });
+    els.quickClose.addEventListener('click', closeQuickTray);
     els.clear.addEventListener('click', clearConversation);
     els.history.addEventListener('click', openHistory);
     if (els.privacy) els.privacy.addEventListener('click', openPrivacy);

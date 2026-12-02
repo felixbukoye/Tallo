@@ -74,18 +74,26 @@
       </div>
     </div>
 
-    <!-- FAQ: suggested questions, rendered by tali-chat.js.
-         Sits after the conversation so the cards resurface below each answer. -->
-    <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
-      <p class="tali-suggestions__label" id="suggestions-label">Try asking:</p>
-      <div class="tali-suggestions__list" id="suggestions-list"></div>
-    </section>
+    <!-- Quick questions live in the composer tray (tali-chat.js), not in the
+         reply flow, so they never disturb an answer. -->
 
   </div>
 
   <!-- Bottom input -->
   <footer class="tali-input-footer">
+    <section class="tali-quicktray" id="suggestions" aria-labelledby="suggestions-label">
+      <div class="tali-quicktray__head">
+        <p class="tali-quicktray__label" id="suggestions-label">Quick questions</p>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-quicktray__close" type="button" id="quick-close" aria-label="Hide quick questions" title="Hide quick questions">
+          <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="tali-suggestions__list" id="suggestions-list"></div>
+    </section>
     <div class="tali-input-wrap">
+      <button class="tali-quick-toggle" type="button" id="quick-questions" aria-label="Quick questions" title="Quick questions" aria-expanded="false" aria-controls="suggestions">
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-sparkles"/></svg>
+      </button>
       <textarea class="tali-input" id="input" placeholder="Ask about your money" rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
       <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">
         <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
