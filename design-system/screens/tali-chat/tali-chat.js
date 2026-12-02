@@ -32,7 +32,6 @@
     thinking: $('thinking'),
     input: $('input'),
     send: $('send'),
-    quickToggle: $('quick-questions'),
     quickClose: $('quick-close'),
     footer: document.querySelector('.tali-input-footer'),
     skeleton: $('tali-skeleton'),
@@ -464,19 +463,15 @@
     }
   });
 
-  /* Quick questions live behind a toggle in the composer, so they never
-     disturb the reply flow. The tray pops open on first use; after a question
-     is answered only the icon re-opens it. Clearing history pops it again. */
+  /* Quick questions pop up in the composer whenever Tali opens, so they are
+     ready by default. The tray closes when a question is sent or via its close
+     button, so suggestions never disturb the reply flow. */
   function openQuickTray() {
     els.suggestions.hidden = false;
-    els.quickToggle.setAttribute('aria-expanded', 'true');
-    els.quickToggle.classList.add('is-on');
   }
 
   function closeQuickTray() {
     els.suggestions.hidden = true;
-    els.quickToggle.setAttribute('aria-expanded', 'false');
-    els.quickToggle.classList.remove('is-on');
   }
 
   function renderSuggestions() {
@@ -1141,9 +1136,7 @@
 
   function revealConversation() {
     els.skeleton.hidden = true;
-    const firstRun = conversations.length === 0 && currentConversation.messages.length === 0;
-    if (firstRun) openQuickTray();
-    else closeQuickTray();
+    openQuickTray();
     els.conversation.hidden = false;
     els.footer.hidden = false;
     showThinking(false);
@@ -1164,10 +1157,6 @@
     restoreBackLink();
 
     els.send.addEventListener('click', () => submitQuestion(els.input.value.trim()));
-    els.quickToggle.addEventListener('click', () => {
-      if (els.suggestions.hidden) openQuickTray();
-      else closeQuickTray();
-    });
     els.quickClose.addEventListener('click', closeQuickTray);
     els.clear.addEventListener('click', clearConversation);
     els.history.addEventListener('click', openHistory);
