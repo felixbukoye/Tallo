@@ -13,9 +13,19 @@
 (() => {
   'use strict';
 
+  const T = window.Tallo;
+  const A = window.TalloAnalytics;
+  const params = new URLSearchParams(window.location.search);
+  const context = params.get('context') || '';
+  const contextAsk = params.get('ask') || '';
+  const contextMonth = A && A.REPORT_MONTHS.includes(params.get('month')) ? params.get('month') : (A ? A.REPORT_MONTHS[0] : '');
+  const contextCategory = A ? A.getCategory(params.get('category') || 'Dining') : { name: params.get('category') || 'Dining' };
+  const contextTransaction = T && T.TRANSACTIONS.find((item) => item.id === params.get('transaction'));
   const $ = (id) => document.getElementById(id);
 
   const els = {
+    back: $('tali-back'),
+    greeting: $('tali-greeting'),
     navBack: null, // set below
     history: $('history'),
     clear: $('clear'),
@@ -184,19 +194,69 @@
 
   function taliReply(text) {
     const t = text.toLowerCase();
-    if (t.includes('money go') || t.includes('spending') || t.includes('spent')) {
-      return "You spent $2,450 this month. Food and transport made up most of your spending.";
+    const month = contextMonth || (A && A.REPORT_MONTHS[0]);
+    const monthName = A && month ? A.monthLabel(month) : 'the selected period';
+
+    if (context === 'transaction' && contextTransaction && A && T) {
+      const status = contextTransaction.status === 'posted' ? 'posted' : contextTransaction.status;
+      return `The available mock record lists ${contextTransaction.merchant} as ${status} for ${T.moneySigned(contextTransaction.amount)} on ${A.formatDate(contextTransaction.date, { year: true })}. It is labelled ${contextTransaction.category}. The receipt reference shown is ${contextTransaction.reference}.`;
     }
-    if (t.includes('receive') || t.includes('income')) {
-      return "You received $3,120 this week, mostly from your salary deposit.";
+    if (context === 'category' && A && T) {
+      const current = A.categoryTotal(month, contextCategory.name);
+      if (!current.count) {
+        return `There are no ${contextCategory.name.toLowerCase()} purchases in the available mock history for ${monthName}. This short sample is incomplete, so that does not mean there was no spending.`;
+      }
+      return `The available mock history shows ${T.money(current.amount)} in ${contextCategory.name.toLowerCase()} across ${current.count} recorded ${current.count === 1 ? 'purchase' : 'purchases'} for ${monthName}. That is ${current.share.toFixed(1)}% of spending recorded in this sample. The month is incomplete, so I can’t give a full-month total or a reliable month-to-month comparison.`;
     }
-    if (t.includes('subscription')) {
-      return "You're paying for 4 subscriptions this month, totalling $67. Streaming and a gym membership are the largest.";
+    if (context === 'spending' && A && T) {
+      const records = A.monthTransactions(month).filter(A.isSpending);
+      const categories = A.categoryTotals(month).slice(0, 2);
+      const leaders = categories.map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
+      if (!records.length) {
+        return `No purchases or bills for ${monthName} appear in the available mock history. This sample is incomplete, so it can’t confirm that spending was zero.`;
+      }
+      return `The available mock history shows ${T.money(A.spendTotal(month))} across ${records.length} recorded purchases for ${monthName}. The largest categories in this sample are ${leaders || 'not available'}. This is not a full-month total, and there isn’t enough complete history to compare months.`;
     }
-    if (t.includes('food')) {
-      return "You spent $340 on food this month — about 14% of your total spending, down slightly from last month.";
+    if (context === 'recurring' && A && T) {
+      const items = A.recurringPayments();
+      if (!items.length) return 'I can’t confirm a recurring-payment pattern from the available mock history. It doesn’t contain repeated, dated subscription or bill payments across enough months, so I won’t estimate a monthly total or next payment date. That also doesn’t prove there are no recurring payments.';
+      const total = items.reduce((sum, item) => sum + item.typicalAmount, 0);
+      const names = items.slice(0, 3).map((item) => item.name).join(', ');
+      return `I found ${items.length} merchants with repeated monthly charges in the mock history. Together they average ${T.money(total)} a month: ${names}. These are pattern-based estimates; manage or cancel payments directly with the merchant.`;
     }
-    return "I can help with that. Could you tell me a bit more so I can give you an accurate answer?";
+    if (context === 'trends' && A) {
+      const priorMonth = A.previousMonth(month);
+      return `There isn’t enough complete history to compare ${monthName} with ${A.monthLabel(priorMonth)}. The available mock sample spans only a few dates, so I won’t infer a change in spending or cash flow.`;
+    }
+
+    if (A && T) {
+      const defaultMonth = A.REPORT_MONTHS[0];
+      if (t.includes('money go') || t.includes('spending') || t.includes('spent')) {
+        const records = A.monthTransactions(defaultMonth).filter(A.isSpending);
+        const categories = A.categoryTotals(defaultMonth).slice(0, 2).map((item) => `${item.name} (${T.money(item.amount)})`).join(' and ');
+        if (!records.length) return `No purchases or bills for ${A.monthLabel(defaultMonth)} appear in the available mock history. That is not enough to say spending was zero.`;
+        return `The available mock history shows ${T.money(A.spendTotal(defaultMonth))} across ${records.length} recorded purchases for ${A.monthLabel(defaultMonth)}. The largest recorded categories are ${categories || 'not available'}. This is not a full-month total.`;
+      }
+      if (t.includes('receive') || t.includes('income')) {
+        const incoming = T.TRANSACTIONS.filter(A.isInflow);
+        if (!incoming.length) return 'No incoming transactions appear in the available mock history, so I can’t calculate an income total.';
+        const total = incoming.reduce((sum, transaction) => sum + transaction.amount, 0);
+        const dates = incoming.map((transaction) => `${T.money(transaction.amount)} on ${A.formatDate(transaction.date, { year: true })}`).join(', ');
+        return `The available mock history records ${T.money(total)} coming in (${dates}). It is too short to calculate a reliable weekly or monthly income total.`;
+      }
+      if (t.includes('subscription') || t.includes('recurring')) {
+        const items = A.recurringPayments();
+        return items.length
+          ? `I found ${items.length} confirmed repeated charge patterns, averaging ${T.money(items.reduce((sum, item) => sum + item.typicalAmount, 0))} a month. These are detected from the available records, not cancellation controls.`
+          : 'I can’t confirm recurring payments from this short sample. I need repeated, dated subscription or bill payments before estimating a pattern or next date.';
+      }
+      if (t.includes('food') || t.includes('dining')) {
+        const dining = A.categoryTotal(defaultMonth, 'Dining');
+        if (!dining.count) return `No Dining purchases for ${A.monthLabel(defaultMonth)} appear in the available mock history. It is incomplete, so that doesn’t prove there was no spending.`;
+        return `The available sample shows ${T.money(dining.amount)} across ${dining.count} recorded Dining ${dining.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(defaultMonth)} (${dining.share.toFixed(1)}% of recorded spending). There isn’t enough history to compare months.`;
+      }
+    }
+    return "I can explain the transaction history shown in this demo. The sample is limited, so I’ll call out when it isn’t enough to support a total, comparison or recurring-payment estimate.";
   }
 
   /* ---------- history / clear ---------- */
@@ -255,8 +315,38 @@
       toast('History', 'Past conversations with Tali appear here.');
     });
 
-    // Auto-focus input
-    els.input.focus();
+    const back = params.get('back');
+    if (back && els.back) {
+      try {
+        const target = new URL(back, location.origin);
+        if (target.origin === location.origin && target.pathname.startsWith('/screens/')) {
+          els.back.href = `${target.pathname}${target.search}${target.hash}`;
+          els.back.setAttribute('aria-label', 'Back to your account');
+        }
+      } catch (error) { /* Keep the default back route for an invalid return path. */ }
+    }
+
+    if (context) {
+      const name = T && T.USER ? T.USER.firstName : '';
+      const suffix = name ? `, ${name}` : '';
+      const greetings = {
+        spending: `Let’s look at your spending${suffix}.`,
+        category: `Let’s take a closer look at ${contextCategory.name}${suffix}.`,
+        recurring: `Let’s review the payments that look regular${suffix}.`,
+        trends: `Let’s compare the changes in your spending${suffix}.`,
+        transaction: `I have this transaction ready to review${suffix}.`,
+      };
+      if (greetings[context]) els.greeting.textContent = greetings[context];
+    }
+
+    if (contextAsk) {
+      els.input.value = contextAsk;
+      resizeTextarea();
+      updateSendState();
+      setTimeout(() => submitQuestion(contextAsk), 220);
+    } else {
+      els.input.focus();
+    }
   }
 
   init();

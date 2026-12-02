@@ -87,28 +87,39 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 
 - Dark mode (not in the brief).
 - A Figma library. The system is delivered as tokens, CSS and HTML documentation.
-- Screens, dashboards or page layouts, by design.
+- Live banking, email/SMS delivery or production authentication integrations; account and transaction records in this prototype are mock data.
 - Framework bindings (React, Vue, etc.). The CSS classes are framework-agnostic.
 
 ## Screens: phone registration and OTP verification
 
+- `screens/sign-in/`: returning customers enter a phone number or email to start passwordless sign-in. The form validates the identifier and returns to the same value if the user edits it.
 - `screens/phone-registration/`: enter a phone number (country code sheet, inline validation).
-- `screens/otp-verification/`: enter the six-digit code. Prototype rules: **`123456` verifies**; any other code is rejected; the code expires after 5 minutes; resend opens after 30 seconds.
+- `screens/otp-verification/`: enter the six-digit code. Prototype rules: **`123456` verifies**; any other code is rejected; the code expires after 5 minutes; resend opens after 30 seconds. With `?mode=signin`, successful verification opens Home; the sign-up route continues to identity verification.
 - Design-review states on the OTP screen: append `?state=incomplete`, `?state=incorrect`, `?state=expired`, `?state=success` or `?state=countdown` to the URL.
-
 - `screens/identity-verification/`: choose BVN or NIN, enter the 11-digit number, then verify. Prototype rules: the **last digit** decides the outcome: ending in `0` shows pending, ending in `9` shows failed, any other digit verifies. Preview states: append `?state=selected`, `invalid`, `loading`, `pending`, `failed` or `success`.
 - `screens/privacy/`: placeholder for privacy information.
-- Flow order: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4). OTP success goes to identity verification.
+- Sign-up flow: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4) → PIN setup. Returning sign-in: welcome → identifier → OTP → Home.
 
 ## Screens: home and Send Money
 
-- `screens/home/`: dashboard with greeting, balance (hide/show, copy with toast), quick actions, Tali insight, Ask Tali, recent activity, and bottom navigation. Design-review states: `?state=loading`, `?state=empty`, `?state=offline`, `?state=hidden`. Completing a transfer returns here with a success toast.
+- `screens/home/`: dashboard with greeting, balance (hide/show, copy with toast), quick actions, Tali insight, Ask Tali, recent activity, and bottom navigation. Recent rows open transaction details; the Insights and Activity tabs open their complete screens. Design-review states: `?state=loading`, `?state=empty`, `?state=offline`, `?state=hidden`. Completing a transfer returns here with a success toast.
 - `screens/send/recipient/`: choose a bank (searchable sheet), enter an account number checked against the bank's length, and continue. Mock name resolution: an account ending in `0` is not found, one ending in `9` is temporarily unavailable.
 - `screens/send/confirm/`: verified recipient card. Continue goes to amount. Edit details returns to recipient selection.
 - `screens/send/amount/`: keypad in US dollars, quick chips, optional narration, and balance validation (amount plus fee).
 - `screens/send/review/`: summary with amount, fee, and total debit. Confirm transfer opens a mock transaction-PIN sheet. Any 4 digits work except `0000`, which shows an error.
-- `screens/shared/`: mock data and helpers (`tallo.js`) and the shared app shell (`app.css`). The transfer draft is kept in `sessionStorage` for the tab.
-- `screens/placeholder/`: stands in for destinations that are not designed yet (insights, activity, settings, and so on).
+- `screens/shared/`: mock data and helpers (`tallo.js`), spending aggregations (`analytics.js`) and the shared app shell (`app.css`). The transfer draft is kept in `sessionStorage` for the tab.
+- `screens/placeholder/`: stands in for destinations that are not designed yet, such as settings.
+
+## Screens: spending insights and activity
+
+- `screens/insights/`: spending overview with a month sheet, labelled recorded-spend-by-date bars, category shares, top merchants, a recurring-pattern summary and contextual Ask Tali. It uses only the five transactions from the original mock ledger (Nov 26–Dec 2, 2026); those dates are not complete reporting months.
+- `screens/insights/category/`: recorded category totals, share of recorded spend, transaction count, largest available purchases and merchant mix. Previous-month comparisons and trend charts show an insufficient-history state rather than implying that missing activity was zero.
+- `screens/insights/merchants/`: rankings, transaction counts and share of recorded spending for the selected month. The screen identifies its data as a partial sample. Preview the skeleton state with `?state=loading`.
+- `screens/insights/recurring/`: recurring charges require repeated, dated subscription or bill transactions across three consecutive months. The original sample cannot support a recurring estimate or next date, so it shows an explanatory empty state. Preview the detection skeleton with `?state=loading`; Tallo does not cancel subscriptions.
+- `screens/insights/trends/`: period selector with a clear insufficient-history state for full-month incoming, outgoing, net cash-flow and category comparisons. A contextual Tali entry remains available. Preview the empty state with `?state=empty`.
+- `screens/activity/`: searchable, date-grouped transaction history with date, category and money-in/out filters. Loading skeleton preview: `?state=loading`.
+- `screens/activity/transaction/`: receipt-style transaction detail, copy reference, share sheet and contextual Ask Tali. Account/card labels are shown generically; no full account number is exposed.
+- Spending, category and merchant figures describe only recorded mock activity, not a complete monthly total. Incoming amounts are labelled and green; outgoing amounts stay neutral/dark. Posted purchases and bills count as spending; transfers are excluded.
 
 ## Screens: transfer authorization, processing and receipt
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Where you shop · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" id="back-link" href="/screens/insights/index.html" aria-label="Back to spending insights"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Top merchants</p>
+      <span class="app-top__step"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll analytics-scroll">
+    <h1 class="app-h1">Where you shop.</h1>
+    <p class="analytics-lede">Your biggest merchants for the selected period.</p>
+
+    <button class="period-trigger period-trigger--wide" id="month-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="month-sheet">
+      <span class="period-trigger__value"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-calendar"/></svg><span id="month-label">December 2026</span></span>
+      <svg class="ds-icon ds-icon--16 period-trigger__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg>
+    </button>
+    <p class="analytics-note" id="merchant-data-note">Rankings reflect only transactions in the available mock history, not a complete month.</p>
+
+    <div class="merchant-summary" id="merchant-summary">
+      <span class="merchant-avatar merchant-avatar--rose" id="top-avatar" aria-hidden="true">CM</span>
+      <span class="merchant-summary__body"><span class="merchant-summary__label">Highest-spending merchant</span><span class="merchant-summary__name" id="top-name">Netflix</span></span>
+      <span class="merchant-summary__amount" id="top-amount">$15.49</span>
+    </div>
+
+    <div class="sect"><h2 class="app-h2" id="ranked-title">Merchant rankings</h2><span class="section-meta" id="merchant-period-total"></span></div>
+    <div class="list-card merchant-rank-list" id="merchant-list" aria-labelledby="ranked-title"></div>
+
+    <div class="skeleton-list" id="merchant-skeleton" aria-label="Loading merchants" aria-busy="true" hidden>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--rank"></span><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--rank"></span><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+      <div class="skeleton-merchant"><span class="skeleton-block skeleton-block--rank"></span><span class="skeleton-block skeleton-block--avatar"></span><span class="skeleton-block--copy"><span class="skeleton-block skeleton-block--line"></span><span class="skeleton-block skeleton-block--line-short"></span></span><span class="skeleton-block skeleton-block--amount"></span></div>
+    </div>
+
+    <div class="analytics-empty" id="merchant-empty" hidden>
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-shopping-bag"/></svg>
+      <h2>No merchant activity yet</h2>
+      <p>Posted purchases from this period will appear here when there’s more activity.</p>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" style="--i:1" aria-hidden="true"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="app-scrim" id="month-scrim" hidden></div>
+  <section class="app-sheet analytics-sheet" id="month-sheet" role="dialog" aria-modal="true" aria-labelledby="month-sheet-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 class="ds-sheet__title" id="month-sheet-title">Choose a month</h2><button class="ds-btn ds-btn--icon ds-btn--ghost" id="month-close" type="button" aria-label="Close month selector"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button></div>
+    <div class="app-list" id="month-options" role="listbox" aria-labelledby="month-sheet-title"></div>
+  </section>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/insights/merchants/merchants.js" defer></script>
+</body>
+</html>

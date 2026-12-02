@@ -84,7 +84,7 @@
   /* ---------- transactions and insight ---------- */
 
   const row = (t) => `
-    <a class="txn" href="/screens/placeholder/index.html?title=Transaction%20details&amp;id=${t.id}">
+    <a class="txn" href="/screens/activity/transaction/index.html?id=${encodeURIComponent(t.id)}&amp;from=%2Fscreens%2Fhome%2Findex.html">
       <span class="txn__icon">${T.icon(t.icon, 20)}</span>
       <span class="txn__body">
         <span class="txn__merchant">${t.merchant}</span>

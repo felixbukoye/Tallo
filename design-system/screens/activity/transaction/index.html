@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Transaction details · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/shared/analytics.css">
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost" id="detail-back" href="/screens/activity/index.html" aria-label="Back to activity"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg></a>
+      <p class="app-top__title">Activity</p>
+      <span class="app-top__step"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll analytics-scroll transaction-detail" id="transaction-detail" hidden>
+    <h1 class="app-h1">Transaction details.</h1>
+
+    <section class="receipt-hero" aria-labelledby="transaction-merchant">
+      <span class="receipt-hero__icon" id="detail-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
+      <p class="receipt-hero__amount" id="detail-amount">$0.00</p>
+      <p class="receipt-hero__merchant" id="transaction-merchant">Merchant</p>
+      <span class="status-tag" id="transaction-status">Posted</span>
+    </section>
+
+    <section class="receipt-card" aria-label="Transaction information">
+      <h2 class="receipt-card__heading">Receipt</h2>
+      <dl id="receipt-rows"></dl>
+    </section>
+
+    <p class="app-status receipt-copy" id="receipt-description" hidden></p>
+
+    <div class="transaction-actions">
+      <button class="ds-btn ds-btn--secondary ds-btn--lg" id="copy-reference" type="button"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-copy"/></svg><span class="ds-btn__label">Copy reference</span></button>
+      <button class="ds-btn ds-btn--secondary ds-btn--lg" id="share-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="share-sheet"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-share"/></svg><span class="ds-btn__label">Share</span></button>
+      <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block transaction-actions__tali" id="ask-tali" href="/screens/tali-chat/index.html?context=transaction"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span class="ds-btn__label">Ask Tali about this transaction</span></a>
+    </div>
+
+    <div class="analytics-empty" id="transaction-not-found" hidden>
+      <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg>
+      <h2>Transaction not found</h2>
+      <p>This transaction may have been removed from the sample history.</p>
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/screens/activity/index.html">Back to activity</a>
+    </div>
+  </main>
+
+  <div class="app-scrim" id="share-scrim" hidden></div>
+  <section class="app-sheet analytics-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+    <div class="ds-sheet__grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 class="ds-sheet__title" id="share-title">Share transaction</h2><button class="ds-btn ds-btn--icon ds-btn--ghost" id="share-close" type="button" aria-label="Close share options"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button></div>
+    <div class="share-list">
+      <button type="button" class="share-opt" data-share="copy"><span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-copy"/></svg></span><span class="share-opt__label">Copy details</span></button>
+      <button type="button" class="share-opt" data-share="native"><span class="share-opt__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-share"/></svg></span><span class="share-opt__label">More sharing options</span></button>
+    </div>
+  </section>
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
+<script src="/screens/activity/transaction/transaction.js" defer></script>
+</body>
+</html>
