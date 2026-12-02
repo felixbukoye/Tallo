@@ -1,4 +1,4 @@
-/* PIN setup screen — create and confirm a 4-digit transaction PIN (the same demo PIN
+/* PIN setup screen — create and confirm a 4-digit transaction PIN (the same PIN
    used for sign-in and transfer approval), then
    optional biometric authentication. Plain script; no dependencies.
 
@@ -6,7 +6,7 @@
    - PIN digits are never displayed in plain text (type="password" masks them natively).
    - After creating a PIN, the user must confirm it. Mismatch → clear error + retry.
    - On success, a confirmation animation plays, then the biometric section appears.
-   - Choosing "Enable biometrics" requests mock permission, then continues to home.
+   - Choosing "Enable biometrics" requests permission, then continues to home.
    - Choosing "Maybe later" continues to home without biometrics.
    - "Continue to home dashboard" happens after setup is complete.
 

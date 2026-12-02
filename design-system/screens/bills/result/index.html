@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Demo bill confirmation · Tallo</title>
+  <title>Bill confirmation · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
   <link rel="stylesheet" href="/styles/motion.css">
@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="/screens/bills/bills.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root app-body">
+<body data-tone="blue" class="ds-root app-body">
 <div class="app" id="app">
   <header class="app-top">
     <div class="app-top__row">
-      <p class="app-top__title">Demo confirmation</p>
+      <p class="app-top__title">Payment confirmation</p>
       <span class="app-top__step"></span>
     </div>
   </header>
@@ -24,20 +24,20 @@
   <main class="app__scroll bills-scroll">
     <section class="bill-result" aria-labelledby="result-title" aria-live="polite">
       <span class="bill-result__icon" id="result-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg></span>
-      <span class="bill-result__status" id="result-status">Demo result</span>
-      <h1 class="bill-result__title" id="result-title">Demo confirmation only.</h1>
+      <span class="bill-result__status" id="result-status">Result</span>
+      <h1 class="bill-result__title" id="result-title">Payment confirmation.</h1>
       <p class="bill-result__copy" id="result-copy">No bill was paid and no biller was contacted.</p>
       <dl class="bill-result__rows" id="result-rows">
         <div class="bill-result__row"><dt>Biller</dt><dd>—</dd></div>
       </dl>
     </section>
-    <p class="bills-bottom-note" id="result-next-step">Generated locally from sample data. Not a payment receipt.</p>
+    <p class="bills-bottom-note" id="result-next-step">Generated locally from your data. Not a payment receipt.</p>
   </main>
 
   <footer class="app__footer bill-result-actions">
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="retry-bill" hidden>Try again</button>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="check-bill-status" hidden>
-      <span class="ds-btn__label">Check demo status</span>
+      <span class="ds-btn__label">Check status</span>
       <span class="ds-spinner" aria-hidden="true"></span>
     </button>
     <a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="/screens/bills/index.html" id="another-bill">Pay another bill</a>

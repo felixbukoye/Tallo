@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="tali-answer.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root prg-body tali-body">
+<body data-tone="pink" class="ds-root prg-body tali-body">
 
 <div class="prg">
 
@@ -126,14 +126,14 @@
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Data coverage</span>
-            <span class="tali-evidence__value">Partial sample. Earlier months are not included.</span>
+            <span class="tali-evidence__value">Limited history. Earlier months are not included.</span>
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Limitations</span>
             <span class="tali-evidence__value">Pending payments are not counted until they post.</span>
           </li>
         </ul>
-        <p class="tali-evidence__note">Figures come from the sample ledger shown in Activity.</p>
+        <p class="tali-evidence__note">Figures come from the transaction history shown in Activity.</p>
         </div>
       </div>
     </section>
@@ -165,6 +165,7 @@
 </div>
 
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/analytics.js"></script>
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
 <script src="tali-answer.js" defer></script>

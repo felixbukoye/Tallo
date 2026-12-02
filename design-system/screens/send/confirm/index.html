@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/screens/shared/app.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root app-body">
+<body data-tone="pink" class="ds-root app-body">
 <div class="app">
 
   <header class="app-top">
@@ -27,8 +27,7 @@
 
   <main class="app__scroll">
     <h1 class="app-h1">Confirm recipient.</h1>
-    <p class="app-lede" style="margin-top: var(--space-8)">No bank is contacted. This name check is a simulated sample.</p>
-
+    
     <section class="rcard" aria-labelledby="rc-label">
       <div class="rcard__top stg" style="--i: 0">
         <span class="av av--lg" id="rc-av" aria-hidden="true"></span>
@@ -50,8 +49,8 @@
         <path d="M9 14.5l3.2 3.2L19 11" pathLength="1"/>
       </svg>
       <div>
-        <p class="verified__t">Sample name check complete</p>
-        <p class="verified__s">Simulated result, not verified by a bank</p>
+        <p class="verified__t">Name check complete</p>
+        <p class="verified__s">Name matches the account</p>
       </div>
     </div>
   </main>

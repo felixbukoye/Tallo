@@ -1,23 +1,31 @@
-/* Tali AI assistant — main chat screen.
+/* Tali AI assistant: main chat screen.
    Colour, type, spacing and radius come from the design system tokens.
-   Frame, top bar and buttons come from ../phone-registration/phone-registration.css. */
+   Frame, top bar and buttons come from ../phone-registration/phone-registration.css.
+   Accent: pink (Tali and send). Every FAQ card carries its own icon tile. */
 
 [hidden] { display: none !important; }
 
-.tali-body { margin: 0; background: var(--color-surface-canvas); min-height: 100dvh; }
+.tali-body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 48% at 50% 0%, var(--color-pink-50) 0%, rgba(255, 255, 255, 0) 70%),
+    var(--color-surface-canvas);
+}
 
-/* Brand mark in the intro */
+/* Intro: identity mark + greeting */
 .tali-brand {
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  margin: 0 0 var(--space-4) 0;
+  margin: 0 0 var(--space-12) 0;
 }
 .tali-brand__mark {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-lg);
   flex: none;
+  box-shadow: var(--shadow-brand);
   transform-origin: 50% 60%;
 }
 
@@ -39,14 +47,7 @@
   letter-spacing: var(--type-heading-section-tracking);
   color: var(--color-text-primary);
 }
-.tali-brand__role {
-  margin: 0;
-  font-size: var(--type-caption-size);
-  line-height: var(--type-caption-line);
-  font-weight: var(--type-caption-weight);
-  letter-spacing: var(--type-caption-tracking);
-  color: var(--color-text-secondary);
-}
+.tali-brand__role { display: none; }
 .tali-greeting {
   margin: 0;
   font-size: var(--type-heading-page-size);
@@ -58,41 +59,51 @@
 
 /* Top nav actions */
 .tali-nav-actions { display: flex; gap: var(--space-8); margin-left: auto; }
+.tali-nav-actions .ds-btn--icon.ds-btn--ghost {
+  --btn-bg: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-xs);
+}
+.tali-nav-actions .ds-btn--icon.ds-btn--ghost:hover:not(:disabled) { --btn-bg: var(--color-pink-50); }
 .tali-btn-clear .ds-icon { color: var(--color-error-600); }
 
-/* Suggested questions */
+/* FAQ: suggested questions as cards with an icon tile */
 .tali-suggestions {
-  margin-top: var(--space-24);
+  margin-top: var(--space-20);
   padding: 0 var(--space-screen-x);
 }
 .tali-suggestions__label {
   margin: 0 0 var(--space-12) 0;
   font-size: var(--type-label-sm-size);
   line-height: var(--type-label-sm-line);
-  font-weight: var(--type-label-sm-weight);
+  font-weight: 700;
   letter-spacing: var(--type-label-sm-tracking);
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  color: var(--color-pink-700);
 }
 .tali-suggestions__list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-8);
 }
 .tali-suggestion {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: var(--space-12);
-  width: 100%;
-  padding: var(--space-16) var(--space-16);
+  min-height: 112px;
+  padding: var(--space-16);
   background: var(--color-surface-default);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   text-align: left;
-  font-size: var(--type-body-size);
-  line-height: var(--type-body-line);
+  font-family: inherit;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  font-weight: 600;
   color: var(--color-text-primary);
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
@@ -101,12 +112,27 @@
     background-color var(--motion-duration-fast) var(--motion-easing-standard);
   -webkit-tap-highlight-color: transparent;
 }
-.tali-suggestion:hover:not(:disabled) {
-  border-color: var(--color-neutral-500);
-  box-shadow: var(--shadow-xs);
+.tali-suggestion__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--tone-soft, var(--color-pink-50));
+  color: var(--tone, var(--color-pink-600));
 }
-.tali-suggestion:active:not(:disabled) { transform: scale(var(--motion-press-scale)); background: var(--color-interactive-pressed); }
-.tali-suggestion:focus-visible { box-shadow: var(--shadow-focus); }
+.tali-suggestion { --tone: var(--color-category-pink); --tone-soft: var(--color-category-pink-soft); }
+.tali-suggestion[data-tone="pink"] { --tone: var(--color-category-pink); --tone-soft: var(--color-category-pink-soft); }
+.tali-suggestion[data-tone="green"] { --tone: var(--color-category-green); --tone-soft: var(--color-category-green-soft); }
+.tali-suggestion[data-tone="blue"] { --tone: var(--color-category-blue); --tone-soft: var(--color-category-blue-soft); }
+.tali-suggestion[data-tone="orange"] { --tone: var(--color-category-orange); --tone-soft: var(--color-category-orange-soft); }
+.tali-suggestion:hover:not(:disabled) {
+  border-color: var(--color-pink-200);
+  box-shadow: var(--shadow-sm);
+}
+.tali-suggestion:active:not(:disabled) { transform: scale(var(--motion-press-scale)); background: var(--color-pink-50); }
+.tali-suggestion:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .tali-suggestion__q { flex: 1; min-width: 0; }
 
 /* Conversation area */
@@ -115,7 +141,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  margin-top: var(--space-24);
+  margin-top: var(--space-20);
 }
 .tali-conversation__scroller {
   flex: 1;
@@ -134,31 +160,31 @@
 
 .tali-msg__bubble {
   display: inline-block;
-  max-width: 75%;
+  max-width: 80%;
   padding: var(--space-12) var(--space-16);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   font-size: var(--type-body-size);
   line-height: var(--type-body-line);
   color: var(--color-text-primary);
   word-wrap: break-word;
 }
 
-/* User message: subtle pink treatment, right aligned */
+/* User message: pink gradient, right aligned */
 .tali-msg--user .tali-msg__bubble {
-  background: var(--color-pink-50);
-  border: 1px solid var(--color-pink-100);
+  background: var(--gradient-cta);
+  color: #FFFFFF;
   border-bottom-right-radius: var(--radius-sm);
-  color: var(--color-text-primary);
+  box-shadow: var(--shadow-brand);
 }
-/* Assistant message: soft gray, left aligned */
+/* Assistant message: white card, left aligned */
 .tali-msg--assistant .tali-msg__bubble {
-  background: var(--color-neutral-50);
-  border: 1px solid var(--color-neutral-200);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
   border-bottom-left-radius: var(--radius-sm);
-  color: var(--color-text-primary);
+  box-shadow: var(--shadow-xs);
 }
 
-/* Message meta (time / status) */
+/* Message meta (time) */
 .tali-msg__meta {
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-line);
@@ -174,17 +200,18 @@
   align-items: center;
   gap: var(--space-8);
   padding: var(--space-12) var(--space-16);
-  background: var(--color-neutral-50);
-  border: 1px solid var(--color-neutral-200);
-  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
   border-bottom-left-radius: var(--radius-sm);
   width: fit-content;
+  box-shadow: var(--shadow-xs);
 }
 .tali-thinking__dot {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
-  background: var(--color-neutral-500);
+  background: var(--color-pink-600);
   opacity: 0.55;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -197,11 +224,6 @@
   .tali-thinking__dot:nth-child(3) { animation-delay: calc(var(--motion-stagger-step) * 4); }
   .tali-body.is-thinking .tali-brand__mark { animation-play-state: paused; }
 }
-.tali-thinking__label {
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-line);
-  color: var(--color-text-secondary);
-}
 @keyframes tali-pulse {
   0%, 100% { opacity: 0.35; transform: scale(0.9); }
   50% { opacity: 1; transform: scale(1); }
@@ -211,8 +233,8 @@
 .tali-input-footer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
-  padding: var(--space-16) var(--space-screen-x);
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-screen-x) var(--space-16);
   border-top: 1px solid var(--color-border-default);
   background: var(--color-surface-default);
 }
@@ -220,46 +242,53 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: var(--space-12);
+  gap: var(--space-8);
+  padding: var(--space-4);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.tali-input-wrap:focus-within {
+  border-color: var(--color-pink-600);
+  box-shadow: 0 0 0 3px var(--color-pink-100);
 }
 .tali-input {
   flex: 1;
-  min-height: var(--size-input);
+  min-height: 44px;
   max-height: 120px;
-  padding: var(--space-16) var(--space-16);
-  border: 1px solid var(--color-border-control);
+  padding: var(--space-12) var(--space-12);
+  border: 0;
   border-radius: var(--radius-full);
-  background: var(--color-surface-default);
+  background: transparent;
   font: inherit;
   font-size: var(--type-body-size);
   line-height: var(--type-body-line);
   color: var(--color-text-primary);
   resize: none;
   outline: none;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .tali-input::placeholder { color: var(--color-text-tertiary); }
-.tali-input:focus {
-  border-color: var(--color-pink-600);
-  box-shadow: 0 0 0 3px var(--color-pink-100);
-}
 .tali-send {
   flex: none;
   min-height: 44px;
   min-width: 44px;
   padding: 0;
   border-radius: var(--radius-full);
-  color: var(--color-interactive-disabled-text);
+  --btn-bg: var(--gradient-cta);
+  --btn-fg: #FFFFFF;
+  color: var(--btn-fg);
   transition:
     background-color var(--motion-duration-fast) var(--motion-easing-standard),
-    color var(--motion-duration-fast) var(--motion-easing-standard);
+    opacity var(--motion-duration-fast) var(--motion-easing-standard);
 }
-.tali-send:not([disabled]):hover { background: var(--color-interactive-hover); }
+.tali-send:not([disabled]):hover { --btn-bg: var(--gradient-cta); filter: brightness(1.06); }
 .tali-send:not([disabled]):active { transform: scale(var(--motion-press-scale-icon)); }
 .tali-send:not([disabled]):focus-visible { box-shadow: var(--shadow-focus); }
-.tali-send[disabled] { cursor: not-allowed; }
+.tali-send[disabled] { --btn-bg: var(--color-neutral-200); --btn-fg: var(--color-neutral-500); cursor: not-allowed; }
 
 .tali-safety {
   margin: 0;
@@ -267,7 +296,6 @@
   line-height: var(--type-caption-line);
   color: var(--color-text-tertiary);
   text-align: center;
-  padding: 0 var(--space-8);
 }
 
 /* Message appearance: the shared 8 px rise, 200 ms. Assistant bubbles rise a
@@ -277,9 +305,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tali-msg, .tali-thinking__dot, .tali-brand__mark { animation: none; }
-  /* Three still dots: the label carries the state. */
   .tali-thinking__dot { opacity: 0.55; transform: none; }
-  .tali-suggestion, .tali-input, .tali-send { transition: none; }
+  .tali-suggestion, .tali-input-wrap, .tali-send { transition: none; }
   .tali-suggestion:active:not(:disabled), .tali-send:not([disabled]):active { transform: none; }
 }
 
@@ -293,44 +320,73 @@
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 }
-.tali-safety { max-width: 45ch; }
-.tali-settings-link { align-self: center; color: var(--color-text-link); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-decoration: none; }
-.tali-settings-link:hover { text-decoration: underline; }
-.tali-settings-link:focus-visible { outline: none; border-radius: var(--radius-sm); box-shadow: var(--shadow-focus); }
+
+/* Message actions (links back into the app) */
+.tali-msg__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); max-width: 80%; }
+.tali-msg__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-pink-200);
+  border-radius: var(--radius-full);
+  background: var(--color-pink-50);
+  color: var(--color-pink-700);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.tali-msg__action:hover { background: var(--color-pink-100); }
+.tali-msg__action:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* Reply tones: a message's accent travels with its kind */
 .tali-msg--support .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); }
 .tali-msg--action .tali-msg__bubble { border-color: var(--color-pink-200); background: var(--color-pink-50); }
-.tali-msg__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); max-width: 75%; }
-.tali-msg__action { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-12); border: 1px solid var(--color-border-control); border-radius: var(--radius-full); background: var(--color-surface-default); color: var(--color-text-link); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-decoration: none; }
-.tali-msg__action:hover { background: var(--color-interactive-hover); }
-.tali-msg__action:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.tali-msg--insufficient .tali-msg__bubble { border-color: var(--color-info-100); background: var(--color-info-50); }
+.tali-msg--unavailable .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); color: var(--color-warning-700); }
+
+/* Temporary-unavailable reply: retry sits in the same message frame */
+.tali-retry { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-4); }
+
+/* History */
 .tali-history-list { display: flex; flex-direction: column; gap: var(--space-8); }
-.tali-history-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-default); }
+.tali-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-xs);
+}
 .tali-history-item__copy { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .tali-history-item__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
 .tali-history-item__meta { color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+
 .tali-skeleton-host { display: flex; flex: 1; min-height: 0; padding: var(--space-16) var(--space-screen-x); }
 .tali-skeleton-host .tallo-skeleton { justify-content: center; width: 100%; }
 .tali-skeleton-host .tallo-skeleton__bubble { height: 64px; }
-@media (max-width: 360px) { .tali-msg__actions { max-width: 85%; } .tali-history-item { align-items: flex-start; } }
-@media (prefers-reduced-motion: reduce) { .tali-msg__action { transition: none; } }
-.tali-msg--insufficient .tali-msg__bubble { border-color: var(--color-info-100); background: var(--color-info-50); }
-
-/* Temporary-unavailable reply: a normal Tali message with a retry control in
-   the same frame. No full-screen state, the conversation stays readable. */
-.tali-retry { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-4); }
-.tali-retry__note { margin: 0; max-width: 34ch; color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
-.tali-msg--unavailable .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); color: var(--color-warning-700); }
+@media (max-width: 360px) { .tali-msg__actions { max-width: 90%; } .tali-suggestions__list { grid-template-columns: 1fr; } }
 
 /* Privacy and insights sheet */
 .tali-privacy { display: flex; flex-direction: column; gap: var(--space-16); }
-.tali-privacy__facts { display: flex; flex-direction: column; gap: var(--space-12); margin: 0; padding: var(--space-12) var(--space-16); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-muted); }
-.tali-privacy__fact dt { color: var(--color-text-primary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 700; }
+.tali-privacy__facts { display: flex; flex-direction: column; gap: var(--space-12); margin: 0; padding: var(--space-16); border-radius: var(--radius-xl); background: var(--color-pink-50); }
+.tali-privacy__fact dt { color: var(--color-pink-800); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 700; }
 .tali-privacy__fact dd { margin: 2px 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
 .tali-privacy__toggle { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--color-border-default); }
 .tali-privacy__toggle-copy { min-width: 0; }
 .tali-privacy__toggle-title { margin: 0; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; }
 .tali-privacy__toggle-desc { margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
 .tali-privacy__switch { flex: none; margin-top: 2px; }
-.tali-privacy__note { margin: 0; padding: var(--space-8) var(--space-12); border: 1px solid var(--color-info-100); border-radius: var(--radius-md); background: var(--color-info-50); color: var(--color-info-600); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tali-privacy__note { margin: 0; padding: var(--space-12) var(--space-16); border-radius: var(--radius-lg); background: var(--color-info-50); color: var(--color-info-700); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+
+/* Focus ring for the top-bar links */
+.tali-body .prg-nav__back:focus-visible { outline: none; box-shadow: var(--shadow-focus); }

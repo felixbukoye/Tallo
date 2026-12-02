@@ -1,4 +1,4 @@
-/* Device-local demo preferences shared by Settings, Home and Tali. No backend is connected. */
+/* Device-local preferences shared by Settings, Home and Tali. No backend is connected. */
 (() => {
   'use strict';
 

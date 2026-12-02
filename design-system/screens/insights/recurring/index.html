@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/screens/shared/analytics.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root app-body">
+<body data-tone="amber" class="ds-root app-body">
 <div class="app" id="app">
   <header class="app-top">
     <div class="app-top__row">
@@ -58,7 +58,7 @@
     <div class="analytics-empty" id="recurring-empty" hidden>
       <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-repeat"/></svg>
       <h2>Not enough history to confirm a pattern</h2>
-        <p>The available mock history is too short to confirm a recurring pattern. Tallo needs repeated, dated payments before it can estimate a typical amount or next date.</p>
+        <p>Your history is too short to confirm a recurring pattern. Tallo needs repeated, dated payments before it can estimate a typical amount or next date.</p>
     </div>
   </main>
 
@@ -66,7 +66,6 @@
     <span class="tabbar__indicator" style="--i:1" aria-hidden="true"></span>
     <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
     <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
-    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
     <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
     <a class="tabbar__item" href="/screens/settings/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
   </nav>
@@ -77,5 +76,6 @@
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/insights/recurring/recurring.js" defer></script>
+<script src="/screens/shared/tali-fab.js" defer></script>
 </body>
 </html>

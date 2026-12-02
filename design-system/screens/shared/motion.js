@@ -18,7 +18,7 @@
   const PRESSABLE = [
     '.txn', '.person', '.opt', '.category-row', '.merchant-row', '.transaction-row',
     '.recurring-row', '.recurring-peek__link', '.recent-biller', '.bill-provider', '.bill-category',
-    '.airtime-network__card', '.airtime-chip', '.qa__item', '.home-explore__item', '.tali-suggestion',
+    '.airtime-network__card', '.airtime-chip', '.qa__item', '.tali-suggestion',
     '.tali-msg__action', '.tali-history-item', '.notification-card__link', '.notification-card__read',
     '.settings-row', '.settings-inline-link', '.support-link', '.support-card', '.share-opt', '.chip',
     '.key', '.signin-pin__key', '.prg-opt', '.period-trigger', '.filter-button', '.ds-menu__item',
@@ -28,7 +28,7 @@
   document.querySelectorAll(PRESSABLE).forEach((element) => {
     element.classList.add('ds-press');
     // Icon-only controls press a little deeper than full-width rows.
-    if (element.matches('.key, .signin-pin__key, .qa__item, .home-explore__item')) {
+    if (element.matches('.key, .signin-pin__key, .qa__item')) {
       element.classList.add('ds-press--icon');
     }
   });
@@ -41,7 +41,7 @@
           if (!(node instanceof Element)) return;
           const mark = (element) => {
             element.classList.add('ds-press');
-            if (element.matches('.key, .signin-pin__key, .qa__item, .home-explore__item')) {
+            if (element.matches('.key, .signin-pin__key, .qa__item')) {
               element.classList.add('ds-press--icon');
             }
           };

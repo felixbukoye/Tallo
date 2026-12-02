@@ -1,4 +1,4 @@
-/* Recurring charges are inferred from the repeated transactions in the mock ledger. */
+/* Recurring charges are inferred from the repeated transactions in the ledger. */
 (() => {
   'use strict';
 

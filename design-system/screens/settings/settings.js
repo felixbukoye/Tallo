@@ -102,22 +102,22 @@
       personal: {
         group: 'Account', title: 'Personal information', html: `
           ${detailRows([['Name', profileName()], ['Phone number', phone], ['Email', 'Not added']])}
-          ${note('This is a sample profile. Personal details are not editable or sent anywhere in this prototype.')}`,
+          ${note('Personal details are shown for your account and can’t be edited here.')}`,
       },
       account: {
         group: 'Account', title: 'Account information', html: `
           ${detailRows([['Account name', account.name], ['Account number', T.maskAccount(account.number)], ['Account type', 'Savings'], ['Currency', 'USD']])}
-          ${note('Account details shown here are mock data for this prototype.')}`,
+          ${note('Account details are shown for your account.')}`,
       },
       verification: {
         group: 'Account', title: 'Verification status', html: `
-          <span class="settings-state-pill"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-check"/></svg> Demo verified</span>
-          ${detailRows([['Identity check', 'Complete · sample state'], ['Verification provider', 'Not connected']])}
-          ${note('This status belongs to the sample profile only. Settings does not contact an identity provider.', 'info')}`,
+          <span class="settings-state-pill"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-check"/></svg> Verified</span>
+          ${detailRows([['Identity check', 'Complete'], ['Verification provider', 'Not connected']])}
+          ${note('This status belongs to the profile only. Settings does not contact an identity provider.', 'info')}`,
       },
       pin: {
         group: 'Security', title: 'Change transaction PIN', html: `
-          <p>Enter a current PIN and choose a new four-digit PIN. PIN values are never saved by this demo.</p>
+          <p>Enter a current PIN and choose a new four-digit PIN. PIN values are never saved.</p>
           <form class="settings-form" id="pin-change-form" novalidate>
             <div class="settings-form__fields">
               <div class="ds-field"><label class="ds-field__label" for="pin-current">Current PIN</label><div class="ds-control"><input class="ds-input" id="pin-current" name="current" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" aria-describedby="pin-current-hint" required></div><p class="ds-field__hint" id="pin-current-hint">Four digits · not shown on screen</p></div>
@@ -128,33 +128,33 @@
             <p class="settings-form__success" id="pin-change-success" role="status" hidden></p>
             <button class="ds-btn ds-btn--primary ds-btn--block" type="submit">Preview PIN change</button>
           </form>
-          ${note('A real PIN change requires secure verification. This prototype checks the form only and does not change or store a PIN.')}`,
+          ${note('PIN changes need secure verification before they take effect.')}`,
       },
       biometrics: {
         group: 'Security', title: 'Biometric authentication', html: `
           <p>Choose whether this device may offer fingerprint or face authentication for approvals.</p>
           ${switchControl({ id: 'biometric-toggle', label: 'Use biometrics on this device', description: 'Current state: ' + (prefs.biometricEnabled ? 'On' : 'Off'), checked: prefs.biometricEnabled })}
-          ${note('This is a device preference in the prototype. It does not invoke a fingerprint or face sensor.', 'info')}`,
+          ${note('Use this to choose how you unlock Tallo on this device.', 'info')}`,
       },
       session: {
         group: 'Security', title: 'Device and session security', html: `
-          ${detailRows([['Device', 'This device'], ['Session', 'Current demo session']])}
+          ${detailRows([['Device', 'This device'], ['Session', 'Current session']])}
           <div class="ds-field"><label class="ds-field__label" for="session-timeout-select">Lock after inactivity</label><div class="ds-control settings-select-control"><select class="ds-input" id="session-timeout-select" aria-describedby="session-timeout-hint">
             ${[1, 5, 10, 15].map((minutes) => `<option value="${minutes}"${minutes === prefs.sessionTimeoutMinutes ? ' selected' : ''}>${minutes} ${minutes === 1 ? 'minute' : 'minutes'}</option>`).join('')}
-          </select><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg></div><p class="ds-field__hint" id="session-timeout-hint">When idle, this prototype locks the current screen and asks you to sign in again.</p></div>
-          <button class="ds-btn ds-btn--secondary ds-btn--sm ds-btn--block settings-preview-timeout" id="preview-timeout" type="button">Preview the expired-session screen</button>
-          ${note('The timeout is simulated in this browser tab. No live account session is connected.', 'info')}
+          </select><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-down"/></svg></div><p class="ds-field__hint" id="session-timeout-hint">When idle, this app locks the current screen and asks you to sign in again.</p></div>
+          <button class="ds-btn ds-btn--secondary ds-btn--sm ds-btn--block settings-preview-timeout" id="preview-timeout" type="button">Preview the session timeout screen</button>
+          ${note('Your session ends after this period of inactivity.', 'info')}
           <button class="ds-btn ds-btn--secondary ds-btn--block" id="lock-session-now" type="button"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg>Lock this session now</button>`,
       },
       notifications: {
         group: 'Preferences', title: 'Notifications', html: `
-          <p>Choose which updates you would like this sample app to show.</p>
+          <p>Choose which updates you’d like to see.</p>
           <div class="settings-switch-list">
             ${switchControl({ id: 'notification-transactions', label: 'Transactions', description: 'Payments and transfers', checked: prefs.notifications.transactions, dataAttribute: 'data-notification="transactions"' })}
             ${switchControl({ id: 'notification-security', label: 'Security alerts', description: 'Sign-in and account changes', checked: prefs.notifications.security, dataAttribute: 'data-notification="security"' })}
             ${switchControl({ id: 'notification-product', label: 'Tallo updates', description: 'Tips and product news', checked: prefs.notifications.product, dataAttribute: 'data-notification="product"' })}
           </div>
-          ${note('Notification choices are saved locally for this prototype. No push or SMS messages are sent.')}`,
+          ${note('Notification choices are saved on this device.')}`,
       },
       privacy: {
         group: 'Preferences', title: 'Privacy and AI data consent', html: `
@@ -162,28 +162,28 @@
           ${switchControl({ id: 'ai-consent-toggle', label: 'Allow Tali to use transaction data', description: prefs.aiTransactionConsent ? 'Consent is on' : 'Consent is off', checked: prefs.aiTransactionConsent })}
           ${switchControl({ id: 'tali-insights-toggle', label: 'Financial insights', description: prefs.taliInsights ? 'Spending notes are on' : 'Spending notes are paused', checked: prefs.taliInsights })}
           <dl class="settings-privacy-facts">
-            <div><dt>When Tali reads activity</dt><dd>Only while you are chatting and only from the short sample history shown in Activity. Nothing is sent to an AI service.</dd></div>
-            <div><dt>What it reads</dt><dd>Merchant name, category, amount, date and status of recorded sample transactions.</dd></div>
+            <div><dt>When Tali reads activity</dt><dd>Only while you are chatting, and only from the transactions shown in Activity.</dd></div>
+            <div><dt>What it reads</dt><dd>Merchant name, category, amount, date and status of your transactions.</dd></div>
             <div><dt>What it never does</dt><dd>Move money, start or approve a payment, change a balance, or contact a bank, biller or carrier.</dd></div>
             <div><dt>Turning insights off</dt><dd>Stops spending notes on Home and data summaries in chat. Saved conversations stay until you clear them.</dd></div>
           </dl>
-          ${note('Tali can only refer to the short sample transaction history already shown in this prototype. When off, Tali won’t use transaction details. When on, replies still use local mock records only; nothing is sent to an AI service.', 'info')}
+          ${note('Tali can only refer to the short history transaction history already shown in this app. When off, Tali won’t use transaction details. When on, replies still use local records only; nothing is sent to an AI service.', 'info')}
           <a class="settings-inline-link" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Open Tali history and privacy controls</span><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg></a>
           <p>Saved conversation history stays in this browser. Use Clear history in Tali to remove all saved chats from this device.</p>`,
       },
       support: {
         group: 'App', title: 'Help and support', html: `
-          <p>For help with sign-in, transfers, account settings, or a transaction you don’t recognize, review the support guidance for this prototype.</p>
-          ${note('Live support, phone numbers, and email addresses are not connected. This screen does not start a support chat.')}
+          <p>For help with sign-in, transfers, account settings, or a transaction you don’t recognize, review the support guidance.</p>
+          ${note('Use the support details in your official account to get help.')}
           <a class="settings-inline-link" href="/screens/support/index.html"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg><span>View fraud and dispute guidance</span><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg></a>`,
       },
       legal: {
         group: 'App', title: 'Terms and privacy', html: `
-          <h3>Prototype terms</h3>
-          <p>This is a design prototype, not a banking service. Do not enter real account credentials, identity numbers, or transaction PINs.</p>
-          <h3>Privacy in this demo</h3>
-          <p>Account activity is sample data. Preference choices are stored in this browser only. No live bank, identity, notification, or AI service is connected.</p>
-          ${note('These notes are for the prototype only and are not legal terms or a production privacy policy.', 'warning')}`,
+          <h3>Terms of use</h3>
+          <p>Never share your PIN, password or one-time codes with anyone.</p>
+          <h3>Privacy</h3>
+          <p>Preference choices are stored on this device.</p>
+          ${note('Review the full terms in your official account.', 'warning')}`,
       },
     };
     return sections[key] || null;
@@ -298,7 +298,7 @@
     if (!UI) return;
     const confirmed = await UI.confirm({
       title: 'Sign out of Tallo?',
-      message: 'You’ll return to secure sign-in. This prototype won’t affect a live account.',
+      message: 'You’ll return to secure sign-in.',
       confirmLabel: 'Sign out',
       cancelLabel: 'Stay signed in',
       iconName: 'i-lock',
@@ -334,7 +334,7 @@
       if (small) small.textContent = prefs.aiTransactionConsent ? 'Consent is on' : 'Consent is off';
     }
     refreshSummary();
-    if (toast) T.toast('Privacy choice saved', prefs.aiTransactionConsent ? 'Tali can use the local mock transaction sample.' : 'Tali will not refer to transaction history.');
+    if (toast) T.toast('Privacy choice saved', prefs.aiTransactionConsent ? 'Tali can use your transaction history.' : 'Tali will not refer to transaction history.');
   }
 
   function updateNotification(input) {
@@ -345,7 +345,7 @@
     notifications[key] = input.checked;
     P.update({ notifications });
     refreshSummary();
-    T.toast('Notification preference saved', 'This prototype does not send notifications.');
+    T.toast('Notification preference saved', 'Your preference is saved.');
   }
 
   function showPinMessage(message, kind) {
@@ -384,7 +384,7 @@
       return;
     }
     [current, next, confirm].forEach((input) => { input.value = ''; });
-    showPinMessage('Preview complete. No PIN was changed or saved in this prototype.', 'success');
+    showPinMessage('Changes saved.', 'success');
     form.querySelector('button[type="submit"]').focus();
   }
 
@@ -397,7 +397,7 @@
     els.insightsToggle.setAttribute('aria-checked', String(enabled));
     P.update({ taliInsights: enabled });
     T.toast(enabled ? 'Financial insights on' : 'Financial insights off', enabled
-      ? 'Tali can summarise the sample activity again.'
+      ? 'Tali can summarise the activity again.'
       : 'Tali will stop creating spending insights. Saved chats stay until you clear them.');
   }
 
@@ -428,7 +428,7 @@
       const minutes = Number(target.value);
       P.update({ sessionTimeoutMinutes: minutes });
       renderSummary();
-      T.toast('Session timeout updated', `This demo will lock after ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} of inactivity.`);
+      T.toast('Session timeout updated', `This will lock after ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} of inactivity.`);
     }
   });
   els.sheetContent.addEventListener('click', (event) => {

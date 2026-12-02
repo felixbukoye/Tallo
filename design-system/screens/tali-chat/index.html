@@ -51,33 +51,16 @@
           <path d="M20 10 L24 14 L20 14 Z" fill="#FFFFFF"/>
           <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
         </svg>
-        <div class="tali-brand__text">
-          <div class="tali-brand__name">Tali</div>
-          <div class="tali-brand__role">Your money questions, answered.</div>
-        </div>
       </div>
       <p class="tali-greeting" id="tali-greeting">Hi Ada, I'm Tali.</p>
     </div>
 
     <div class="tali-skeleton-host" id="tali-skeleton" hidden></div>
 
-    <!-- Suggested questions -->
+    <!-- FAQ: suggested questions, rendered by tali-chat.js -->
     <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
       <p class="tali-suggestions__label">Try asking:</p>
-      <div class="tali-suggestions__list" id="suggestions-list">
-        <button class="tali-suggestion" type="button" data-q="Where did my money go this month?">
-          <span class="tali-suggestion__q">Where did my money go this month?</span>
-        </button>
-        <button class="tali-suggestion" type="button" data-q="How much did I receive this week?">
-          <span class="tali-suggestion__q">How much did I receive this week?</span>
-        </button>
-        <button class="tali-suggestion" type="button" data-q="Which subscriptions am I paying for?">
-          <span class="tali-suggestion__q">Which subscriptions am I paying for?</span>
-        </button>
-        <button class="tali-suggestion" type="button" data-q="Am I spending more on food?">
-          <span class="tali-suggestion__q">Am I spending more on food?</span>
-        </button>
-      </div>
+      <div class="tali-suggestions__list" id="suggestions-list"></div>
     </section>
 
     <!-- Conversation area -->
@@ -94,7 +77,7 @@
           <span class="tali-thinking__dot"></span>
           <span class="tali-thinking__dot"></span>
           <span class="tali-thinking__dot"></span>
-          <span class="tali-thinking__label">Tali is thinking</span>
+          <span class="ds-visually-hidden">Tali is thinking</span>
         </div>
       </div>
     </div>
@@ -102,13 +85,12 @@
     <!-- Bottom input -->
     <footer class="tali-input-footer">
       <div class="tali-input-wrap">
-        <textarea class="tali-input" id="input" placeholder="Ask anything about your money..." rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
+        <textarea class="tali-input" id="input" placeholder="Ask about your money" rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
         <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
         </button>
       </div>
-      <p class="tali-safety">Tali is read-only. It won’t initiate a financial transaction without your explicit confirmation.</p>
-      <a class="tali-settings-link" href="/screens/settings/index.html#settings-preferences-title">Privacy &amp; insights settings</a>
+      <p class="tali-safety">Tali is read-only and can’t move money.</p>
     </footer>
 
   </div>
@@ -122,5 +104,6 @@
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
 <script src="tali-chat.js" defer></script>
+<script>document.body.classList.toggle('is-embedded', new URLSearchParams(window.location.search).get('embed') === '1');</script>
 </body>
 </html>

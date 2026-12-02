@@ -1,4 +1,4 @@
-/* Bill form is a local demo only. It never performs a lookup or provider request. */
+/* Bill form is local only. It never performs a lookup or provider request. */
 (() => {
   'use strict';
 
@@ -16,7 +16,7 @@
     : (category.id === 'other' ? null : choices[0] || null);
   const state = {
     biller: initialBiller,
-    customerReference: initialBiller ? initialBiller.demoReference : '',
+    customerReference: initialBiller ? initialBiller.exampleReference : '',
     amount: '',
     error: '',
   };
@@ -57,34 +57,34 @@
     els.providers.innerHTML = choices.map((biller) => `
       <button class="bill-provider" type="button" data-biller="${biller.id}" aria-pressed="${Boolean(state.biller && state.biller.id === biller.id)}">
         <span class="bill-provider__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#${category.icon}"/></svg></span>
-        <span class="bill-provider__copy"><span class="bill-provider__name">${biller.name}</span><span class="bill-provider__meta">${biller.service} · fictional demo biller</span></span>
+        <span class="bill-provider__copy"><span class="bill-provider__name">${biller.name}</span><span class="bill-provider__meta">${biller.service}</span></span>
         <span class="bill-provider__mark" aria-hidden="true"><svg class="ds-icon ds-icon--16"><use href="/icons/sprite.svg#i-check"/></svg></span>
       </button>`).join('');
     els.providers.querySelectorAll('[data-biller]').forEach((button) => button.addEventListener('click', () => {
       const selected = B.billerById(button.dataset.biller);
       if (!selected || selected.category !== category.id) return;
       state.biller = selected;
-      state.customerReference = selected.demoReference;
+      state.customerReference = selected.exampleReference;
       state.error = '';
       render();
     }));
   }
 
   function render() {
-    document.title = `${category.name} bill · Tallo demo`;
+    document.title = `${category.name} bill · Tallo`;
     els.title.textContent = `Pay ${category.name.toLowerCase()}.`;
     els.copy.textContent = category.id === 'other'
-      ? 'Choose a supported sample service, then enter a demo reference and amount.'
-      : 'Choose a sample biller and enter a demo reference and amount.';
-    els.selectedCategory.innerHTML = `${T.icon(category.icon, 20)}<span>${category.name}</span><span class="bill-category-selected__tag">Demo</span>`;
+      ? 'Choose a supported service, then enter a reference and amount.'
+      : 'Choose a biller and enter a reference and amount.';
+    els.selectedCategory.innerHTML = `${T.icon(category.icon, 20)}<span>${category.name}</span>`;
     renderProviders();
     els.customerLabel.textContent = state.biller ? state.biller.accountLabel : 'Customer or account reference';
     if (els.customerReference.value !== state.customerReference) els.customerReference.value = state.customerReference;
-    els.customerReference.placeholder = state.biller ? `e.g. ${state.biller.demoReference}` : 'Select a biller first';
+    els.customerReference.placeholder = state.biller ? `e.g. ${state.biller.exampleReference}` : 'Select a biller first';
     els.customerReference.disabled = !state.biller;
     els.customerHint.textContent = state.biller
-      ? 'Fictional sample reference. You can edit it for this demo.'
-      : 'Choose a sample biller to continue.';
+      ? 'Use the reference from your bill.'
+      : 'Choose a biller to continue.';
     if (els.amount.value !== state.amount) els.amount.value = state.amount;
     els.amount.disabled = !state.biller;
     els.submit.disabled = !state.biller || !validReference() || !validAmount();
@@ -111,9 +111,9 @@
 
   els.form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!state.biller) { state.error = 'Choose a sample biller first.'; render(); return; }
-    if (!validReference()) { state.error = 'Enter a demo reference with 4 to 32 letters or numbers.'; render(); els.customerReference.focus(); return; }
-    if (!validAmount()) { state.error = 'Enter a demo amount from $1.00 to $10,000.00.'; render(); els.amount.focus(); return; }
+    if (!state.biller) { state.error = 'Choose a biller first.'; render(); return; }
+    if (!validReference()) { state.error = 'Enter a reference with 4 to 32 letters or numbers.'; render(); els.customerReference.focus(); return; }
+    if (!validAmount()) { state.error = 'Enter an amount from $1.00 to $10,000.00.'; render(); els.amount.focus(); return; }
     const formUrl = `/screens/bills/form/index.html?${new URLSearchParams({ category: category.id, biller: state.biller.id }).toString()}`;
     const saved = B.saveDraft({
       category: category.id,
@@ -122,7 +122,7 @@
       amount: Math.round(normalizedAmount() * 100) / 100,
       formUrl,
     });
-    if (!saved) { state.error = 'This browser could not save the demo form. Please try again.'; render(); return; }
+    if (!saved) { state.error = 'This browser could not save the form. Please try again.'; render(); return; }
     window.location.href = '/screens/bills/review/index.html';
   });
 

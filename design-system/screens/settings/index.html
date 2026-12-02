@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/screens/settings/settings.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
-<body class="ds-root app-body">
+<body data-tone="pink" class="ds-root app-body">
 <div class="app" id="app">
   <header class="app-top">
     <div class="app-top__row">
@@ -59,7 +59,7 @@
         <button class="settings-row" type="button" data-sheet="verification" aria-haspopup="dialog">
           <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg></span>
           <span class="settings-row__body"><span class="settings-row__name">Verification status</span><span class="settings-row__description">Identity checks for this profile</span></span>
-          <span class="settings-row__status settings-row__status--demo">Demo verified</span>
+          <span class="settings-row__status settings-row__status--demo">Verified</span>
           <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
         </button>
       </div>
@@ -123,7 +123,7 @@
         </button>
         <button class="settings-row" type="button" data-sheet="legal" aria-haspopup="dialog">
           <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-file-text"/></svg></span>
-          <span class="settings-row__body"><span class="settings-row__name">Terms and privacy</span><span class="settings-row__description">How this prototype handles data</span></span>
+          <span class="settings-row__body"><span class="settings-row__name">Terms and privacy</span><span class="settings-row__description">How Tallo handles your data</span></span>
           <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
         </button>
         <button class="settings-row settings-row--danger" type="button" id="signout-open">
@@ -134,14 +134,13 @@
       </div>
     </section>
 
-    <p class="settings-footnote">Settings are saved on this device for this prototype.</p>
+    <p class="settings-footnote">Settings are saved on this device.</p>
   </main>
 
   <nav class="tabbar" aria-label="Main">
     <span class="tabbar__indicator" aria-hidden="true" style="--i:4"></span>
     <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
     <a class="tabbar__item" href="/screens/insights/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
-    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
     <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
     <a class="tabbar__item" href="/screens/settings/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
   </nav>
@@ -169,5 +168,6 @@
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/settings/settings.js" defer></script>
+<script src="/screens/shared/tali-fab.js" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
   function renderOptions() {
     els.options.innerHTML = A.REPORT_MONTHS.map((month) => `
       <button class="opt period-option" type="button" role="option" data-month="${month}" aria-selected="${month === selectedMonth}">
-        <span class="opt__body"><span class="opt__name">${A.monthLabel(month)} vs ${A.monthLabel(A.previousMonth(month))}</span><span class="opt__meta">Full-month comparison unavailable in this sample</span></span>
+        <span class="opt__body"><span class="opt__name">${A.monthLabel(month)} vs ${A.monthLabel(A.previousMonth(month))}</span><span class="opt__meta">Full-month comparison unavailable yet</span></span>
         <svg class="ds-icon ds-icon--20 opt__check" aria-hidden="true"><use href="/icons/sprite.svg#i-check"/></svg>
       </button>`).join('');
     els.options.querySelectorAll('[data-month]').forEach((button) => button.addEventListener('click', () => {

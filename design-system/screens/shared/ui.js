@@ -172,7 +172,7 @@
     }
   }
 
-  function openSheet({ title, eyebrow = 'Tallo', description = '', iconName = '', content, opener = document.activeElement, closeLabel = 'Close', onClose } = {}) {
+  function openSheet({ title, eyebrow = '', description = '', iconName = '', content, opener = document.activeElement, closeLabel = 'Close', onClose } = {}) {
     const id = `tallo-sheet-${Math.random().toString(36).slice(2, 8)}`;
     const panel = create('section', 'tallo-sheet');
     panel.setAttribute('role', 'dialog');
@@ -184,15 +184,15 @@
     grabber.setAttribute('aria-hidden', 'true');
     const header = create('header', 'tallo-sheet__header');
     const heading = create('div', 'tallo-sheet__heading');
-    const label = create('p', 'tallo-sheet__eyebrow', eyebrow);
+    const label = eyebrow ? create('p', 'tallo-sheet__eyebrow', eyebrow) : null;
     const titleNode = create('h2', 'tallo-sheet__title', title || 'Details');
     titleNode.id = `${id}-title`;
     if (iconName) {
       const mark = create('span', 'tallo-sheet__icon');
       mark.appendChild(icon(iconName, 20));
-      heading.append(label, mark, titleNode);
+      heading.append(...[label, mark, titleNode].filter(Boolean));
     } else {
-      heading.append(label, titleNode);
+      heading.append(...[label, titleNode].filter(Boolean));
     }
     const closeButton = create('button', 'ds-btn ds-btn--icon ds-btn--ghost');
     closeButton.type = 'button';
