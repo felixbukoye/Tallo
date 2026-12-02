@@ -1,5 +1,4 @@
 {
-  "framework": null,
   "outputDirectory": "design-system",
   "redirects": [
     { "source": "/", "destination": "/screens/welcome/index.html", "permanent": false },
