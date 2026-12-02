@@ -18,18 +18,18 @@
   const copy = {
     success: {
       status: 'Simulated success', icon: 'i-circle-check', title: 'Demo payment simulated successfully.',
-      message: 'This is a simulated success only. No biller was contacted and no money moved.',
-      next: 'The sample flow is complete. This reference is not a live provider confirmation.',
+      message: 'This is a simulated success. No biller was contacted and no money moved.',
+      next: 'This reference is not a live provider confirmation.',
     },
     pending: {
       status: 'Simulated pending', icon: 'i-clock', title: 'Demo payment is still pending.',
-      message: 'The local simulation returned a pending state. No biller was contacted and no money moved.',
-      next: 'The demo cannot check a provider. Keep this reference for this screen, and do not treat it as a live payment status.',
+      message: 'The simulation returned a pending state. No biller was contacted and no money moved.',
+      next: 'This screen cannot check a provider, so this is not a live payment status.',
     },
     failed: {
       status: 'Simulated failure', icon: 'i-circle-x', title: 'Demo payment failed.',
-      message: 'The local simulation did not complete. No biller was contacted and no money moved.',
-      next: 'You can review the same sample details and create a new mock attempt, or return Home.',
+      message: 'The simulation did not complete. No biller was contacted and no money moved.',
+      next: 'You can review the same details and try again, or return Home.',
     },
   }[result.status];
 
@@ -47,10 +47,10 @@
     ['Service', biller.service],
     ['Category', category.name],
     ['Customer reference', B.maskReference(result.customerReference)],
-    ['Demo amount', T.money(result.amount)],
-    ['Demo fee', T.money(result.fee)],
-    ['Demo total (amount + fee)', T.money(result.total)],
-    ['Mock reference', result.reference],
+    ['Amount', T.money(result.amount)],
+    ['Service fee', T.money(result.fee)],
+    ['Total (amount + fee)', T.money(result.total)],
+    ['Demo reference', result.reference],
     ['Created', T.dateTime(result.createdAt)],
   ];
   $('result-rows').replaceChildren();
@@ -77,7 +77,7 @@
     const confirmed = await UI.confirm({
       title: 'Retry this demo payment?',
       message: 'This only creates a new local simulation. Review the bill details again first; no live payment will be made.',
-      details: [['Biller', biller.name], ['Demo amount', T.money(result.amount)], ['Previous reference', result.reference]],
+      details: [['Biller', biller.name], ['Amount', T.money(result.amount)], ['Previous reference', result.reference]],
       confirmLabel: 'Review demo payment',
       cancelLabel: 'Not now',
       iconName: 'i-repeat',

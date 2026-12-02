@@ -1,9 +1,12 @@
 /* Tali financial answer screen — prototype behaviour only, no backend.
 
+   Every figure is computed from the shared mock ledger (window.Tallo.TRANSACTIONS)
+   through window.TalloAnalytics, so the answer always matches Activity and Insights.
+
    Interactions:
    - Breakdown bars animate into view.
    - "See the data" opens the evidence detail screen.
-   - Follow-up chips submit their respective questions.
+   - Follow-up chips open Tali chat with the question prefilled.
    - Thumbs-up / thumbs-down feedback.
    - Evidence section expands and collapses.
    - Insufficient data state shown when there is no data.
@@ -12,14 +15,14 @@
 (() => {
   'use strict';
 
-  const $ = (id) => document.getElementById(document.getElementById(id) ? id : id);
+  const T = window.Tallo;
+  const A = window.TalloAnalytics;
+  const $ = (id) => document.getElementById(id);
 
   const els = {
     breakdownList: $('breakdown-list'),
-    bars: null, // set after render
     seeData: $('see-data'),
     followups: $('followups'),
-    chips: null, // set after render
     evidence: $('evidence'),
     evidenceToggle: $('evidence-toggle'),
     evidenceBody: $('evidence-body'),
@@ -32,28 +35,51 @@
     evidenceExpanded: false,
   };
 
-  /* ---------- data (mock) ---------- */
+  /* ---------- data (computed from the sample ledger) ---------- */
 
-  const BREAKDOWN = [
-    { category: 'Food', amount: 980, pct: 40, color: '#DD2580' },
-    { category: 'Transport', amount: 612, pct: 25, color: '#D12A4D' },
-    { category: 'Bills', amount: 410, pct: 17, color: '#B80B60' },
-    { category: 'Subscriptions', amount: 248, pct: 10, color: '#840845' },
-    { category: 'Other', amount: 200, pct: 8, color: '#6B7280' },
-  ];
+  // Token-driven bar tones. Index-mapped so bars stay on the brand palette.
+  const BAR_TONES = ['var(--color-brand-primary)', 'var(--color-brand-coral)', 'var(--color-brand-primary-dark)', 'var(--color-pink-800)', 'var(--color-text-secondary)'];
 
-  /* ---------- render ---------- */
+  const month = A.REPORT_MONTHS[0];
+  const monthName = A.monthLabel(month);
+  const records = A.monthTransactions(month).filter(A.isSpending);
+  const categories = A.categoryTotals(month);
+  const total = records.reduce((sum, item) => sum + Math.abs(item.amount), 0);
+
+  function renderSummary() {
+    if (!records.length) return;
+    $('answer-total').textContent = T.money(total);
+    $('answer-period').textContent = `in ${monthName}`;
+    const names = categories.slice(0, 2).map((item) => item.name.toLowerCase());
+    const top = $('answer-top');
+    if (names.length === 2) top.textContent = `${cap(names[0])} and ${names[1]} made up most of your recorded spending.`;
+    else if (names.length === 1) top.textContent = `${cap(names[0])} made up all of your recorded spending.`;
+    else top.textContent = 'Here is what your recorded spending looks like.';
+
+    $('val-total').textContent = T.money(total);
+    $('val-count').textContent = String(records.length);
+    if (categories.length) {
+      $('val-largest').textContent = `${categories[0].name} · ${T.money(categories[0].amount)}`;
+      $('val-average').textContent = T.money(T.round2(total / records.length));
+    }
+    $('ev-period').textContent = `${monthName}, recorded purchases`;
+    $('ev-categories').textContent = categories.map((item) => item.name).join(', ') || 'None recorded';
+    $('ev-count').textContent = `${records.length} recorded ${records.length === 1 ? 'purchase' : 'purchases'}`;
+  }
+
+  const cap = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
   function renderBreakdown() {
-    BREAKDOWN.forEach((item) => {
+    categories.slice(0, 5).forEach((item, index) => {
       const li = document.createElement('li');
       li.className = 'tali-breakdown__item';
+      const pct = records.length ? Math.round((item.amount / total) * 100) : 0;
       li.innerHTML = `
-        <span class="tali-breakdown__item__name">${escapeHtml(item.category)}</span>
+        <span class="tali-breakdown__item__name">${escapeHtml(item.name)}</span>
         <div class="tali-breakdown__item__bar">
-          <div class="tali-breakdown__item__bar__fill" style="background-color: ${item.color}; width: 0;" data-pct="${item.pct}"></div>
+          <div class="tali-breakdown__item__bar__fill" style="background-color: ${BAR_TONES[index % BAR_TONES.length]}; width: 0;" data-pct="${pct}" role="presentation"></div>
         </div>
-        <span class="tali-breakdown__item__pct">${item.pct}% <span class="tali-breakdown__item__amount">${formatMoney(item.amount)}</span></span>
+        <span class="tali-breakdown__item__pct">${pct}% <span class="tali-breakdown__item__amount">${T.money(item.amount)}</span></span>
       `;
       els.breakdownList.appendChild(li);
     });
@@ -66,12 +92,8 @@
     });
   }
 
-  function formatMoney(n) {
-    return '$' + n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-  }
-
   function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   /* ---------- interactions ---------- */
@@ -82,9 +104,9 @@
   }
 
   function submitFollowup(q) {
-    // In a real app this would post the question and load the answer screen.
-    // Prototype: show a toast then stay on this page.
-    toast('Question sent', '"' + q + '"');
+    // Continue the conversation in Tali chat with the question prefilled.
+    const back = encodeURIComponent('/screens/tali-answer/index.html');
+    window.location.href = `/screens/tali-chat/index.html?ask=${encodeURIComponent(q)}&back=${back}`;
   }
 
   function toggleFeedback(kind) {
@@ -139,6 +161,21 @@
   /* ---------- init ---------- */
 
   function init() {
+    // Design-review state: ?state=insufficient previews the answer without data.
+    const forcedEmpty = new URLSearchParams(window.location.search).get('state') === 'insufficient';
+    if (!records.length || forcedEmpty) {
+      // Nothing recorded in the sample ledger for the reporting month.
+      document.querySelector('.tali-summary').hidden = true;
+      document.getElementById('breakdown').hidden = true;
+      document.getElementById('values').hidden = true;
+      document.getElementById('followups').hidden = true;
+      document.getElementById('evidence').hidden = true;
+      document.getElementById('feedback').hidden = true;
+      els.insufficient.hidden = false;
+      return;
+    }
+
+    renderSummary();
     renderBreakdown();
 
     els.seeData.addEventListener('click', openEvidence);
@@ -152,18 +189,6 @@
     els.feedbackDown.addEventListener('click', () => toggleFeedback('down'));
 
     els.evidenceToggle.addEventListener('click', toggleEvidence);
-
-    // Design-review state: insufficient data
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('state') === 'insufficient') {
-      document.querySelector('.tali-summary').hidden = true;
-      document.getElementById('breakdown').hidden = true;
-      document.getElementById('values').hidden = true;
-      document.getElementById('followups').hidden = true;
-      document.getElementById('evidence').hidden = true;
-      document.getElementById('feedback').hidden = true;
-      els.insufficient.hidden = false;
-    }
   }
 
   init();

@@ -40,7 +40,7 @@
         <div class="ds-control" id="customer-control">
           <input class="ds-input" id="customer-reference" name="customer-reference" type="text" inputmode="text" autocomplete="off" maxlength="32" placeholder="Enter a demo reference" aria-describedby="customer-hint">
         </div>
-        <p class="ds-field__hint" id="customer-hint">Sample references begin with DEMO. Do not enter real account credentials.</p>
+        <p class="ds-field__hint" id="customer-hint">Sample references begin with DEMO.</p>
       </div>
 
       <div class="ds-field">
@@ -49,12 +49,12 @@
           <span class="bill-form__currency-symbol" aria-hidden="true">$</span>
           <input class="ds-input" id="bill-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amount-hint">
         </div>
-        <p class="ds-field__hint" id="amount-hint">Demo amount only; no invoice balance is checked. A $1.50 demo fee appears at review.</p>
+        <p class="ds-field__hint" id="amount-hint">A $1.50 service fee is added at review.</p>
       </div>
 
       <div class="bill-mock-alert" role="note">
         <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-        <span>This form uses fictional biller data. Tallo will not look up your account or contact a provider.</span>
+        <span>Fictional biller data. Don't enter real account credentials.</span>
       </div>
       <p class="bill-form__error" id="bill-form-error" role="alert" hidden></p>
     </form>
@@ -62,7 +62,7 @@
 
   <footer class="app__footer">
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="review-bill" type="submit" form="bill-form" disabled>
-      <span class="ds-btn__label">Review demo payment</span>
+      <span class="ds-btn__label">Review payment</span>
     </button>
   </footer>
 </div>

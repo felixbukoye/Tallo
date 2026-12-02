@@ -53,10 +53,10 @@
     {
       id: 'bill-pending', tone: 'pending', icon: 'i-clock',
       title: 'Metro Power payment is pending',
-      body: 'A $62.40 demo payment is still marked pending. No biller was contacted.',
-      time: 'Today · 8:52 AM', group: 'Today',
-      href: '/screens/bills/result/index.html',
-      action: 'See demo result',
+      body: 'A $62.40 payment is pending. It is not counted in Insights until it posts.',
+      time: 'Nov 26 · 8:05 AM', group: 'This week',
+      href: '/screens/activity/transaction/index.html?id=t5&from=%2Fscreens%2Fhome%2Findex.html',
+      action: 'View pending payment',
     },
     {
       id: 'airtime-failed', tone: 'failed', icon: 'i-circle-x',
@@ -223,42 +223,39 @@
     [
       ['Sample account', `${T.ACCOUNT.name} · ${T.maskAccount(T.ACCOUNT.number)}`],
       ['Available balance', T.money(T.ACCOUNT.balance)],
-      ['Deposits allowed', 'No — prototype only'],
+      ['Deposits allowed', 'Not in this prototype'],
     ].forEach(([label, value]) => {
       const row = textNode('div', 'funding-availability__row', '');
       row.append(textNode('dt', 'funding-availability__label', label), textNode('dd', 'funding-availability__value', value));
       availability.appendChild(row);
     });
 
-    const notice = textNode('p', 'funding-disclosure', 'Prototype only. None of these methods accepts money, connects to a bank, card processor, mobile wallet or cash agent, or changes your balance.');
+    const notice = textNode('p', 'funding-disclosure', 'No funding method is connected, so none of these can accept money or change your balance.');
     const items = [
       {
         title: 'Bank transfer', status: 'Not connected', tone: 'unavailable',
-        description: 'Would show a dedicated receiving account and a reference to quote, then credit the account once your bank confirms the deposit.',
-        note: 'Needs a verified bank partner and a real deposit account. Neither exists in this demo, so no transfer details are generated.',
+        description: 'Would show a receiving account and reference to quote, then credit the deposit once your bank confirms it.',
+        note: 'Needs a verified bank partner and a real deposit account.',
         iconName: 'i-landmark',
       },
       {
         title: 'Debit card', status: 'Unavailable', tone: 'unavailable',
-        description: 'Would open a secure, hosted card form and add the amount after the issuer approves it.',
-        note: 'Needs a PCI-compliant payment provider. Never enter real card details in a prototype.',
+        description: 'Would open a secure card form and add the amount once the issuer approves it.',
+        note: 'Needs a PCI-compliant payment provider. Never enter real card details here.',
         iconName: 'i-credit-card',
       },
       {
         title: 'Mobile wallet or cash deposit', status: 'Unsupported', tone: 'unavailable',
-        description: 'Would credit the account from a wallet transfer or an agent cash-in with a printed receipt.',
-        note: 'No wallet, agent network, or third-party provider is connected here.',
+        description: 'Would credit the account from a wallet transfer or an agent cash-in.',
+        note: 'No wallet or agent network is connected.',
         iconName: 'i-wallet',
       },
     ];
     content.append(availability, notice, ...items.map(fundingOption));
 
-    const footer = textNode('p', 'funding-disclosure', 'In a live account, deposits can take minutes to appear and limits apply per method. This prototype has no limits to show because it has no funding rails.');
-    content.appendChild(footer);
-
     UI.openSheet({
       title: 'Add money', eyebrow: 'Funding options', iconName: 'i-plus',
-      description: 'How funding would work, and what is unavailable in this prototype.',
+      description: 'How funding would work, and what is not connected yet.',
       content,
     });
   }
@@ -406,7 +403,7 @@
       <span class="txn__icon">${T.icon(t.icon, 20)}</span>
       <span class="txn__body">
         <span class="txn__merchant">${t.merchant}</span>
-        <span class="txn__meta">${t.category} · ${t.when}</span>
+        <span class="txn__meta">${t.category} · ${t.when}${t.status !== 'posted' ? ' · Pending' : ''}</span>
       </span>
       <span class="txn__amount${t.amount > 0 ? ' is-in' : ''}">${T.moneySigned(t.amount)}</span>
     </a>`;

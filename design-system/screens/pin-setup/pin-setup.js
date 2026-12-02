@@ -1,4 +1,5 @@
-/* PIN setup screen — create and confirm a 6-digit transaction PIN, then
+/* PIN setup screen — create and confirm a 4-digit transaction PIN (the same demo PIN
+   used for sign-in and transfer approval), then
    optional biometric authentication. Plain script; no dependencies.
 
    Prototype behaviour (no backend):
@@ -16,7 +17,7 @@
 (() => {
   'use strict';
 
-  const PIN_LENGTH = 6;
+  const PIN_LENGTH = 4;
   const NEXT_STEP_URL = '../home/index.html';
 
   const params = new URLSearchParams(window.location.search);
@@ -125,7 +126,7 @@
     if (state.error && state.step === 'create') {
       setMsg(els.createStatus, els.createMsgText, els.createMsgIcon, state.error, 'error');
     } else if (n === 0) {
-      setMsg(els.createStatus, els.createMsgText, els.createMsgIcon, 'Set a 6-digit PIN.', 'neutral');
+      setMsg(els.createStatus, els.createMsgText, els.createMsgIcon, 'Set a 4-digit PIN.', 'neutral');
     } else if (n < PIN_LENGTH) {
       setMsg(els.createStatus, els.createMsgText, els.createMsgIcon, `${n} of ${PIN_LENGTH} digits entered.`, 'neutral');
     } else {
@@ -358,15 +359,15 @@
 
     // Preview states for design review
     if (preview === 'created') {
-      fillFrom(els.createCells, 0, '123456');
-      state.createdPin = '123456';
+      fillFrom(els.createCells, 0, '1234');
+      state.createdPin = '1234';
       els.createGroup.classList.add('is-success');
       els.createForm.hidden = true;
       setTimeout(showConfirmStep, 0);
     } else if (preview === 'confirmed') {
-      fillFrom(els.createCells, 0, '123456');
-      fillFrom(els.confirmCells, 0, '123456');
-      state.createdPin = '123456';
+      fillFrom(els.createCells, 0, '1234');
+      fillFrom(els.confirmCells, 0, '1234');
+      state.createdPin = '1234';
       els.createGroup.classList.add('is-success');
       els.createForm.hidden = true;
       els.confirmGroup.classList.add('is-success');

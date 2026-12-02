@@ -113,19 +113,12 @@
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
-.tali-breakdown__compare {
-  margin-top: var(--space-16);
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
+.tali-breakdown__note {
+  margin: var(--space-16) 0 0;
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-line);
   color: var(--color-text-secondary);
 }
-.tali-breakdown__compare__value {
-  font-weight: var(--type-weight-semibold);
-}
-.tali-breakdown__compare--up { color: var(--color-error-600); }
 
 /* Supporting financial values */
 .tali-values {

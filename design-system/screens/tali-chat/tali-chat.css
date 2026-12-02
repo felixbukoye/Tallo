@@ -300,6 +300,7 @@
 .tali-settings-link:hover { text-decoration: underline; }
 .tali-settings-link:focus-visible { outline: none; border-radius: var(--radius-sm); box-shadow: var(--shadow-focus); }
 .tali-msg--support .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); }
+.tali-msg--action .tali-msg__bubble { border-color: var(--color-pink-200); background: var(--color-pink-50); }
 .tali-msg__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); max-width: 75%; }
 .tali-msg__action { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-12); border: 1px solid var(--color-border-control); border-radius: var(--radius-full); background: var(--color-surface-default); color: var(--color-text-link); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-decoration: none; }
 .tali-msg__action:hover { background: var(--color-interactive-hover); }

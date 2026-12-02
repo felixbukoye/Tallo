@@ -25,38 +25,38 @@
   </header>
 
   <main class="app__scroll bills-scroll">
-    <h1 class="app-h1">Review demo payment.</h1>
-    <p class="app-lede bills-lede">Check the sample details before confirming the simulation.</p>
+    <h1 class="app-h1">Review your bill payment.</h1>
+    <p class="app-lede bills-lede">Check the details before you confirm.</p>
 
     <article class="bill-review-card" aria-label="Demo bill payment summary">
       <div class="bill-review-card__head">
         <span class="bill-review-card__icon" id="review-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
         <div>
           <p class="bill-review-card__name" id="review-biller">Sample biller</p>
-          <p class="bill-review-card__service" id="review-service">Demo service</p>
+          <p class="bill-review-card__service" id="review-service">Sample service</p>
         </div>
       </div>
       <dl class="bill-review-rows">
         <div class="bill-review-row"><dt>Category</dt><dd id="review-category">—</dd></div>
         <div class="bill-review-row"><dt>Reference</dt><dd id="review-reference">—</dd></div>
-        <div class="bill-review-row"><dt>Payment type</dt><dd>Simulated demo</dd></div>
+        <div class="bill-review-row"><dt>Payment type</dt><dd>Simulated</dd></div>
       </dl>
       <dl class="bill-review-fees">
-        <div class="bill-review-row"><dt>Demo amount</dt><dd id="review-amount">$0.00</dd></div>
-        <div class="bill-review-row"><dt>Demo service fee</dt><dd id="review-fee">$0.00</dd></div>
-        <div class="bill-review-row bill-review-row--total"><dt>Demo total (amount + fee)</dt><dd id="review-total">$0.00</dd></div>
+        <div class="bill-review-row"><dt>Amount</dt><dd id="review-amount">$0.00</dd></div>
+        <div class="bill-review-row"><dt>Service fee</dt><dd id="review-fee">$0.00</dd></div>
+        <div class="bill-review-row bill-review-row--total"><dt>Total (amount + fee)</dt><dd id="review-total">$0.00</dd></div>
       </dl>
     </article>
 
     <div class="bill-confirm-note" role="note">
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-      <span>This is a prototype confirmation only. No bill will be paid, no money will move, and no utility provider will be contacted. <strong>Sample outcome:</strong> a whole-dollar amount ending in 7 shows pending, 9 shows failed, anything else shows success.</span>
+      <span>Simulated payment. No bill is paid and no provider is contacted. <strong>Sample outcome:</strong> whole-dollar amounts ending in 7 show pending, 9 show failed, anything else succeeds.</span>
     </div>
   </main>
 
   <footer class="app__footer">
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="confirm-demo" type="button">
-      <span class="ds-btn__label">Confirm demo payment</span>
+      <span class="ds-btn__label">Confirm payment</span>
       <span class="ds-spinner" aria-hidden="true"></span>
     </button>
     <a class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" id="edit-bill" href="/screens/bills/index.html">Edit bill details</a>

@@ -39,6 +39,7 @@
     'How much did I receive this week?',
     'Which subscriptions am I paying for?',
     'Am I spending more on food?',
+    'Send $150 to Tunde.',
   ];
 
   // ?state=tali-unavailable simulates a failed local reply so the retry path
@@ -295,6 +296,15 @@
 
   function responseFor(text) {
     const lower = text.toLowerCase();
+    // Transfer requests: Tali prepares a draft, but only the user can send it.
+    if (/\b(send|transfer|pay)\b/.test(lower) && /(\$|amount|\bdollars?\b|\bto\b)/.test(lower)
+      && !/\b(pending|status|went through|went thru|failed|missing|fraud|scam|dispute)\b/.test(lower)) {
+      return {
+        variant: 'action',
+        text: 'I can prepare that transfer as a draft, but I can’t send it. Review the details, then finish it yourself in the normal flow with your PIN. Nothing moves until you approve it.',
+        actions: [{ label: 'Review the prepared draft', href: '/screens/tali-action/index.html' }],
+      };
+    }
     if (/\b(fraud|fraudulent|scam|dispute|unauthori[sz]ed|not mine|stolen|compromised)\b/.test(lower)) {
       return {
         variant: 'support',

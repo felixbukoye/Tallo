@@ -115,10 +115,13 @@
   const home = '<a class="ds-btn ds-btn--%s ds-btn--lg ds-btn--block" href="/screens/home/index.html"><span class="ds-btn__label">Back to home</span></a>';
 
   if (status === 'success') {
+    // A simulated completion lands on Home with a short confirmation toast.
+    const sent = encodeURIComponent(`${T.money(receipt.amount)} to ${receipt.recipient.name}`);
+    const homeLink = `<a class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" href="/screens/home/index.html?sent=${sent}"><span class="ds-btn__label">Back to home</span></a>`;
     actions.innerHTML = `
       <button type="button" class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" id="share-open">
         <span class="ds-btn__label">Share receipt</span>
-      </button>` + home.replace('%s', 'primary');
+      </button>` + homeLink;
   } else if (status === 'pending') {
     actions.innerHTML = `
       <button type="button" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="check" aria-live="polite">

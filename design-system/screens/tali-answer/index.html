@@ -50,7 +50,7 @@
 
     <!-- Clear summary -->
     <section class="tali-summary" id="summary">
-      <p class="tali-summary__text">You spent <strong class="tali-summary__value">$2,450</strong> this month. Food and transport made up most of your spending.</p>
+      <p class="tali-summary__text">You spent <strong class="tali-summary__value" id="answer-total">$23.48</strong> <span id="answer-period">in December</span>. <span id="answer-top">Entertainment and dining made up most of your recorded spending.</span></p>
     </section>
 
     <!-- Compact spending breakdown -->
@@ -59,11 +59,7 @@
       <ul class="tali-breakdown__list" id="breakdown-list">
         <!-- Populated by JS -->
       </ul>
-      <div class="tali-breakdown__compare">
-        <span class="tali-breakdown__compare__label">vs last month</span>
-        <span class="tali-breakdown__compare__value tali-breakdown__compare--up">+6.2%</span>
-        <span class="tali-breakdown__compare__note">higher than last month ($2,307)</span>
-      </div>
+      <p class="tali-breakdown__note">Not enough history yet for a month-over-month comparison.</p>
     </section>
 
     <!-- Supporting financial values -->
@@ -71,19 +67,19 @@
       <ul class="tali-values__list">
         <li class="tali-values__item">
           <span class="tali-values__label">Total spent</span>
-          <span class="tali-values__amount tali-values__amount--total">$2,450.00</span>
+          <span class="tali-values__amount tali-values__amount--total" id="val-total">$23.48</span>
         </li>
         <li class="tali-values__item">
-          <span class="tali-values__label">Transactions</span>
-          <span class="tali-values__amount">42</span>
+          <span class="tali-values__label">Recorded purchases</span>
+          <span class="tali-values__amount" id="val-count">2</span>
         </li>
         <li class="tali-values__item">
           <span class="tali-values__label">Largest category</span>
-          <span class="tali-values__amount">Food · $980</span>
+          <span class="tali-values__amount" id="val-largest">Entertainment · $15.49</span>
         </li>
         <li class="tali-values__item">
-          <span class="tali-values__label">Average per transaction</span>
-          <span class="tali-values__amount">$58.33</span>
+          <span class="tali-values__label">Average per purchase</span>
+          <span class="tali-values__amount" id="val-average">$11.74</span>
         </li>
       </ul>
     </section>
@@ -118,26 +114,26 @@
         <ul class="tali-evidence__list">
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Reporting period</span>
-            <span class="tali-evidence__value">1 Dec – 31 Dec</span>
+            <span class="tali-evidence__value" id="ev-period">December 2026, recorded purchases</span>
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Categories analysed</span>
-            <span class="tali-evidence__value">Food, Transport, Bills, Subscriptions, Entertainment, Other</span>
+            <span class="tali-evidence__value" id="ev-categories">Entertainment, Dining</span>
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Transactions included</span>
-            <span class="tali-evidence__value">42 of 42 account transactions</span>
+            <span class="tali-evidence__value" id="ev-count">2 recorded purchases</span>
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Data coverage</span>
-            <span class="tali-evidence__value">Complete — all linked accounts</span>
+            <span class="tali-evidence__value">Partial sample. Earlier months are not included.</span>
           </li>
           <li class="tali-evidence__item">
             <span class="tali-evidence__label">Limitations</span>
-            <span class="tali-evidence__value">Cash withdrawals without a merchant tag are grouped under "Other"</span>
+            <span class="tali-evidence__value">Pending payments are not counted until they post.</span>
           </li>
         </ul>
-        <p class="tali-evidence__note">Figures are calculated from your linked account records for this reporting period only.</p>
+        <p class="tali-evidence__note">Figures come from the sample ledger shown in Activity.</p>
         </div>
       </div>
     </section>
