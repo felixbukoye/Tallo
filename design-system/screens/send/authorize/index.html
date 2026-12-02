@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Demo authorization · Tallo</title>
+  <title>authorization · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
   <link rel="stylesheet" href="/styles/motion.css">
@@ -20,7 +20,7 @@
       <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/send/review/index.html" aria-label="Back to review">
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
       </a>
-      <p class="app-top__title">Demo authorization</p>
+      <p class="app-top__title">authorization</p>
       <span style="min-width:44px" aria-hidden="true"></span>
     </div>
   </header>
@@ -28,7 +28,7 @@
   <main class="app__scroll auth" id="scroll">
 
     <!-- Transaction summary -->
-    <section class="auth__summary" aria-label="Demo transfer summary">
+    <section class="auth__summary" aria-label="transfer summary">
       <p class="auth__label">Amount</p>
       <p class="auth__amount" id="auth-amount"></p>
       <p class="auth__to" id="auth-to"></p>
@@ -36,13 +36,13 @@
     </section>
 
     <div class="auth__head">
-      <h1 class="app-h1" id="auth-title">Confirm the demo.</h1>
-      <p class="app-lede">Enter the demo PIN to continue. No real payment is made.</p>
-      <p class="app-status" style="margin-top: var(--space-8)">Demo PIN: 1234. Never use a real PIN here.</p>
+      <h1 class="app-h1" id="auth-title">Confirm the.</h1>
+      <p class="app-lede">Enter the PIN to continue. No real payment is made.</p>
+      <p class="app-status" style="margin-top: var(--space-8)">PIN: 1234. Never use a real PIN here.</p>
     </div>
 
     <!-- PIN indicators: dots only. Digits are never rendered. -->
-    <div class="pin" id="pin" role="group" aria-label="Demo PIN, 4 digits">
+    <div class="pin" id="pin" role="group" aria-label="PIN, 4 digits">
       <span class="pin__dot"></span><span class="pin__dot"></span><span class="pin__dot"></span><span class="pin__dot"></span>
     </div>
 
@@ -51,11 +51,11 @@
       <p class="auth__error" id="auth-error" role="alert" hidden></p>
       <div class="auth-note auth-note--warning" id="auth-warning" hidden>
         <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg>
-        <p><strong>Demo check</strong>One more incorrect demo PIN will pause this local simulation.</p>
+        <p><strong>check</strong>One more incorrect PIN will pause this transfer.</p>
       </div>
       <div class="auth-note auth-note--error" id="auth-locked" role="alert" hidden>
         <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg>
-        <p><strong>Demo paused</strong>Too many incorrect demo PINs. This local simulation is paused for this session; no payment or account is affected.</p>
+        <p><strong>paused</strong>Too many incorrect PINs. Transfers are paused for this session. No payment or account is affected.</p>
       </div>
     </div>
 
@@ -80,7 +80,7 @@
     <!-- Optional biometric action, shown where the device supports it -->
     <button type="button" class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block auth__bio" id="bio" hidden>
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg>
-      <span class="ds-btn__label">Use mock biometrics</span>
+      <span class="ds-btn__label">Use biometrics</span>
     </button>
 
     <p class="app-status" id="auth-status" role="status" aria-live="polite"></p>
@@ -93,7 +93,7 @@
       <svg class="ds-icon ds-icon--32" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg>
     </div>
       <h2 class="ds-sheet__title" id="dev-title">Mock device check</h2>
-    <p class="app-lede" id="dev-copy" style="font-size: var(--type-body-sm-size)" role="status">This simulated device prompt does not access a fingerprint or face sensor. No real transfer is approved.</p>
+    <p class="app-lede" id="dev-copy" style="font-size: var(--type-body-sm-size)" role="status">Use your device’s fingerprint or face check to approve. No real transfer is approved.</p>
     <button type="button" class="ds-btn ds-btn--ghost ds-btn--lg ds-btn--block" id="dev-cancel">Cancel</button>
   </section>
 

@@ -22,12 +22,12 @@
   $('sum-amount').textContent = T.money(amount);
   $('sum-fee').textContent = T.money(fee);
   $('sum-narr').textContent = draft.narration || 'Not added';
-  $('sum-eta').textContent = 'Not estimated (local demo)';
+  $('sum-eta').textContent = 'Not estimated';
   $('sum-total').textContent = T.money(total);
 
   if (total > T.ACCOUNT.balance) {
     elements.error.hidden = false;
-    elements.error.textContent = `Insufficient sample balance. The total is ${T.money(total)} including the ${T.money(fee)} fee; the sample balance is ${T.money(T.ACCOUNT.balance)}.`;
+    elements.error.textContent = `Insufficient balance. The total is ${T.money(total)} including the ${T.money(fee)} fee; your balance is ${T.money(T.ACCOUNT.balance)}.`;
     elements.confirm.disabled = true;
   }
 
@@ -40,8 +40,8 @@
     const button = event.currentTarget;
     const confirmed = await UI.confirm({
       title: 'Cancel this transfer?',
-      message: 'Your unfinished sample transfer details will be discarded. Nothing has been sent and no money has moved.',
-      details: [['Recipient', recipient.name], ['Sample amount', T.money(amount)]],
+      message: 'Your unfinished transfer will be discarded. Nothing has been sent and no money has moved.',
+      details: [['Recipient', recipient.name], ['Amount', T.money(amount)]],
       confirmLabel: 'Cancel transfer',
       cancelLabel: 'Continue transfer',
       iconName: 'i-triangle-alert',

@@ -1,4 +1,4 @@
-/* Home dashboard — mock balance/activity, funding options, notifications, coming-soon sheets and system previews. */
+/* Home dashboard — balance, activity, notifications and system states. */
 (() => {
   'use strict';
 
@@ -31,24 +31,22 @@
     empty: $('empty'),
     notificationOpen: $('notifications-open'),
     notificationDot: $('notification-dot'),
-    addMoney: $('add-money-open'),
-    emptyAddMoney: $('empty-add-money'),
     systemError: $('home-system-error'),
     tabs: [...document.querySelectorAll('.tabbar__item')],
     indicator: $('tab-ind'),
   };
 
   const NOTIFICATION_KEY = 'tallo.notifications.read.v1';
-  // Notifications mirror the sample activity used across the prototype:
+  // Notifications mirror the activity used across Tallo:
   // the same recipient, merchant, amount and date appear in Activity.
   const NOTIFICATIONS = [
     {
       id: 'transfer-t1', tone: 'success', icon: 'i-send',
       title: 'Transfer to Tunde Adeyemi recorded',
-      body: 'A $250.00 demo transfer appears in your sample activity.',
+      body: 'A $250.00 transfer to Tunde Adeyemi is in your activity.',
       time: 'Today · 9:14 AM', group: 'Today',
       href: '/screens/activity/transaction/index.html?id=t1&from=%2Fscreens%2Fhome%2Findex.html',
-      action: 'View sample transfer',
+      action: 'View transfer',
     },
     {
       id: 'bill-pending', tone: 'pending', icon: 'i-clock',
@@ -60,24 +58,24 @@
     },
     {
       id: 'airtime-failed', tone: 'failed', icon: 'i-circle-x',
-      title: 'Airtime top-up failed in the demo',
-      body: 'The $10.00 top-up simulation did not complete. No carrier was contacted.',
+      title: 'Airtime top-up didn’t go through',
+      body: 'The $10.00 top-up didn’t complete. No airtime was sent and no balance was debited.',
       time: 'Today · 8:40 AM', group: 'Today',
       href: '/screens/airtime/index.html',
       action: 'Open airtime',
     },
     {
       id: 'activity-t3', tone: 'info', icon: 'i-tv',
-      title: 'New transaction in your sample history',
+      title: 'New transaction recorded',
       body: 'Netflix · $15.49 was recorded on Dec 1 at 6:00 AM.',
       time: 'Yesterday · 6:00 AM', group: 'Yesterday',
       href: '/screens/activity/transaction/index.html?id=t3&from=%2Fscreens%2Fhome%2Findex.html',
-      action: 'View sample record',
+      action: 'View details',
     },
     {
       id: 'insight-weekly', tone: 'insight', icon: 'i-sparkles',
       title: 'Tali: Dining is your largest recorded category',
-      body: 'A $7.99 Ledger Coffee purchase is the largest in the short sample.',
+      body: 'A $7.99 Ledger Coffee purchase is the largest so far.',
       time: 'Yesterday · 7:00 AM', group: 'Yesterday',
       href: '/screens/insights/index.html',
       action: 'Open insights',
@@ -85,14 +83,14 @@
     {
       id: 'refund-t4', tone: 'success', icon: 'i-banknote',
       title: 'Incoming activity recorded',
-      body: 'Northwind Refund · $458.90 appears in the sample history.',
+      body: 'Northwind Refund · $458.90 is in your activity.',
       time: 'Nov 28 · 11:20 AM', group: 'This week',
       href: '/screens/activity/transaction/index.html?id=t4&from=%2Fscreens%2Fhome%2Findex.html',
-      action: 'View sample record',
+      action: 'View details',
     },
     {
       id: 'budget-reminder', tone: 'info', icon: 'i-calendar',
-      title: 'December sample report is ready',
+      title: 'Your December spending summary is ready',
       body: 'See how $23.48 of recorded spending is split by category.',
       time: 'Nov 26 · 9:00 AM', group: 'This week',
       href: '/screens/insights/index.html',
@@ -101,7 +99,7 @@
     {
       id: 'security-reminder', tone: 'info', icon: 'i-shield-check',
       title: 'Keep your sign-in private',
-      body: 'This demo never asks for a real PIN or one-time code.',
+      body: 'Tallo will never ask for your PIN or a one-time code by message or call.',
       time: 'Nov 25 · 4:32 PM', group: 'Earlier',
       href: '/screens/settings/index.html',
       action: 'Open settings',
@@ -164,11 +162,11 @@
     if (on) {
       els.updated.textContent = `Last updated ${T.ACCOUNT.lastUpdated}`;
       (window.TalloStates ? window.TalloStates.renderBanner : UI.showNetworkBanner)({
-        message: `You’re offline. Showing the last known sample data from ${T.ACCOUNT.lastUpdated}.`,
+        message: `You’re offline. Showing your last update from ${T.ACCOUNT.lastUpdated}.`,
         onRetry: async () => {
           await new Promise((resolve) => setTimeout(resolve, 900));
           els.updated.hidden = true;
-          T.toast('Back online', 'The mock balance and activity are ready.');
+          T.toast('Back online', 'Your balance and activity are up to date.');
           return true;
         },
       });
@@ -178,7 +176,7 @@
   }
 
   // The shared system-states listener asks pages with bespoke wording first,
-  // so Home keeps its "last known sample data" line wherever offline is seen.
+  // so Home keeps its "last known your data" line wherever offline is seen.
   window.TalloPageBanner = {
     offline() {
       showOffline(true);
@@ -189,86 +187,6 @@
     },
   };
 
-  /* ---------- Add Money and Coming Soon sheets ---------- */
-
-  function textNode(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    node.textContent = text;
-    return node;
-  }
-
-  function fundingOption({ title, status, description, iconName, note, tone = 'unavailable' }) {
-    const card = textNode('article', `funding-option${tone === 'supported' ? ' funding-option--supported' : ''}`);
-    const mark = textNode('span', 'funding-option__icon', '');
-    mark.innerHTML = T.icon(iconName, 20);
-    const copy = textNode('span', 'funding-option__copy', '');
-    const head = textNode('span', 'funding-option__head', '');
-    head.append(
-      textNode('strong', 'funding-option__title', title),
-      textNode('span', `funding-option__status funding-option__status--${tone}`, status),
-    );
-    copy.append(head, textNode('span', 'funding-option__description', description), textNode('span', 'funding-option__note', note));
-    card.append(mark, copy);
-    return card;
-  }
-
-  function openAddMoney() {
-    const content = document.createElement('div');
-    content.className = 'funding-options';
-
-    // What the sample account looks like today. Read-only information, no action.
-    const availability = document.createElement('dl');
-    availability.className = 'funding-availability';
-    [
-      ['Sample account', `${T.ACCOUNT.name} · ${T.maskAccount(T.ACCOUNT.number)}`],
-      ['Available balance', T.money(T.ACCOUNT.balance)],
-      ['Deposits allowed', 'Not in this prototype'],
-    ].forEach(([label, value]) => {
-      const row = textNode('div', 'funding-availability__row', '');
-      row.append(textNode('dt', 'funding-availability__label', label), textNode('dd', 'funding-availability__value', value));
-      availability.appendChild(row);
-    });
-
-    const notice = textNode('p', 'funding-disclosure', 'No funding method is connected, so none of these can accept money or change your balance.');
-    const items = [
-      {
-        title: 'Bank transfer', status: 'Not connected', tone: 'unavailable',
-        description: 'Would show a receiving account and reference to quote, then credit the deposit once your bank confirms it.',
-        note: 'Needs a verified bank partner and a real deposit account.',
-        iconName: 'i-landmark',
-      },
-      {
-        title: 'Debit card', status: 'Unavailable', tone: 'unavailable',
-        description: 'Would open a secure card form and add the amount once the issuer approves it.',
-        note: 'Needs a PCI-compliant payment provider. Never enter real card details here.',
-        iconName: 'i-credit-card',
-      },
-      {
-        title: 'Mobile wallet or cash deposit', status: 'Unsupported', tone: 'unavailable',
-        description: 'Would credit the account from a wallet transfer or an agent cash-in.',
-        note: 'No wallet or agent network is connected.',
-        iconName: 'i-wallet',
-      },
-    ];
-    content.append(availability, notice, ...items.map(fundingOption));
-
-    UI.openSheet({
-      title: 'Add money', eyebrow: 'Funding options', iconName: 'i-plus',
-      description: 'How funding would work, and what is not connected yet.',
-      content,
-    });
-  }
-
-  function openComingSoon(feature, opener) {
-    // One sheet for Cards, Loans and Savings goals, with the fixed copy.
-    if (window.TalloStates) window.TalloStates.comingSoonSheet(feature, opener);
-  }
-
-  els.addMoney.addEventListener('click', openAddMoney);
-  if (els.emptyAddMoney) els.emptyAddMoney.addEventListener('click', openAddMoney);
-  document.querySelectorAll('[data-coming-soon]').forEach((button) => button.addEventListener('click', () => openComingSoon(button.dataset.comingSoon, button)));
-
   /* ---------- Notifications: local sample events with persistent read state ---------- */
 
   function renderNotifications(body) {
@@ -276,7 +194,7 @@
     if (mode === 'notifications-empty') {
       body.appendChild(UI.emptyState({
         title: 'No notifications right now',
-        message: 'Transfer updates, payment results and Tali insights will appear here. This preview shows the empty state.',
+        message: 'Transfer updates, payment results and Tali insights will appear here.',
         iconName: 'i-bell',
       }));
       const home = textNode('a', 'ds-btn ds-btn--secondary ds-btn--block', 'Back to your account');
@@ -287,14 +205,14 @@
     if (mode === 'notifications-error' && !recovered) {
       body.appendChild(UI.showError({
         title: 'Notifications aren’t available',
-        message: 'We couldn’t load the local notification sample. Your read state is unchanged and no alerts were missed.',
+        message: 'We couldn’t load your notifications. Nothing was missed, so try again in a moment.',
         retryLabel: 'Retry',
         onRetry: async () => {
           // One simulated failure: the retry succeeds and shows the list.
           await new Promise((resolve) => setTimeout(resolve, 500));
           recovered = true;
           renderNotifications(body);
-          T.toast('Notifications loaded', 'The local sample is available again.');
+          T.toast('Notifications loaded', 'Your updates are up to date.');
           return true;
         },
       }));
@@ -305,7 +223,7 @@
     const summary = textNode('div', 'notifications-summary', '');
     summary.append(
       textNode('p', 'notifications-summary__count', unread ? `${unread} unread` : 'All caught up'),
-      textNode('p', 'notifications-summary__note', 'Local prototype events only. No push, SMS or account alert was sent.'),
+      textNode('p', 'notifications-summary__note', 'Your read status is saved on this device.'),
     );
     const markAll = textNode('button', 'ds-btn ds-btn--secondary ds-btn--sm notification-mark-all', unread ? 'Mark all as read' : 'All caught up');
     markAll.type = 'button';
@@ -315,7 +233,7 @@
       saveNotifications(readIds);
       renderNotificationBadge();
       renderNotifications(body);
-      T.toast('All notifications marked as read', 'This only changes the local sample. No alerts were sent.');
+      T.toast('All notifications marked as read', 'Your list is up to date.');
     });
     summary.appendChild(markAll);
     body.appendChild(summary);
@@ -373,7 +291,7 @@
     const residual = NOTIFICATIONS.filter((item) => !readIds.includes(item.id)).length;
     const note = textNode('p', 'notification-disclosure', residual
       ? 'Unread state is saved in this browser only. Clear it with “Mark all as read”.'
-      : 'Everything in this sample is marked read. Historic notifications stay visible above.');
+      : 'You’re all caught up. Earlier updates stay listed above.');
     body.appendChild(note);
     window.TalloMotion && window.TalloMotion.stagger('.notification-card', 8);
   }
@@ -382,8 +300,8 @@
     const body = document.createElement('div');
     body.className = 'notifications-sheet-body';
     const sheet = UI.openSheet({
-      title: 'Notifications', eyebrow: 'Sample activity', iconName: 'i-bell',
-      description: 'Recent events from the local Tallo prototype.', content: body,
+      title: 'Notifications', eyebrow: 'Updates', iconName: 'i-bell',
+      description: 'Recent updates on your account.', content: body,
     });
     notificationSheet = sheet;
     renderNotificationBadge();
@@ -400,7 +318,7 @@
 
   const row = (t) => `
     <a class="txn" href="/screens/activity/transaction/index.html?id=${encodeURIComponent(t.id)}&amp;from=%2Fscreens%2Fhome%2Findex.html">
-      <span class="txn__icon">${T.icon(t.icon, 20)}</span>
+      <span class="txn__icon" data-tone="${t.tone}">${T.icon(t.icon, 20)}</span>
       <span class="txn__body">
         <span class="txn__merchant">${t.merchant}</span>
         <span class="txn__meta">${t.category} · ${t.when}${t.status !== 'posted' ? ' · Pending' : ''}</span>
@@ -452,6 +370,9 @@
     }, 900);
   }
   if (mode === 'offline') showOffline(true);
+  const hour = new Date().getHours();
+  const timeEl = $('home-time');
+  if (timeEl) timeEl.textContent = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   renderBalance();
   renderActivity();
   renderNotificationBadge();
@@ -460,15 +381,15 @@
     els.live.hidden = true;
     els.systemError.hidden = false;
     els.systemError.appendChild(UI.showError({
-      title: 'We couldn’t load Home',
-      message: 'The local sample data did not load. Nothing was changed. Try again when you’re ready.',
+      title: 'We couldn’t load your account',
+      message: 'Your account details didn’t load. Nothing was changed. Try again when you’re ready.',
       retryLabel: 'Retry',
       onRetry: async () => {
         await new Promise((resolve) => setTimeout(resolve, 650));
         els.systemError.hidden = true;
         els.systemError.replaceChildren();
         els.live.hidden = false;
-        T.toast('Home loaded', 'The local mock data is ready.');
+        T.toast('Home loaded', 'Your account is up to date.');
         return true;
       },
     }));
@@ -477,6 +398,6 @@
   const sent = params.get('sent');
   if (sent) {
     window.history.replaceState(null, '', window.location.pathname);
-    setTimeout(() => T.toast('Demo transfer complete', `${sent} was simulated locally. No real money moved.`), 300);
+    setTimeout(() => T.toast('Transfer complete', `${sent} was sent.`), 300);
   }
 })();

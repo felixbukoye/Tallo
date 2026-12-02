@@ -12,7 +12,6 @@
      searchEmpty(options)   → no-results block with a clear-search action
      error(options)         → generic recoverable error with retry/return
      copyFeedback(ok, what) → the one toast used by every copy action
-     comingSoonSheet(feature) → the shared "Coming soon." bottom sheet
      initGlobal()           → banner + connectivity listeners + session guard
 */
 (() => {
@@ -76,7 +75,7 @@
   }
 
   function renderBanner({
-    message = 'You’re offline. Some sample information may be out of date.',
+    message = 'You’re offline. Some information may be out of date.',
     tone = 'offline',
     retryLabel = 'Retry',
     onRetry,
@@ -151,10 +150,10 @@
     const eyebrow = create('p', 'tallo-timeout__eyebrow', 'Secure session');
     const heading = create('h1', 'tallo-timeout__title', 'Your session has expired');
     heading.id = 'tallo-timeout-title';
-    const copy = create('p', 'tallo-timeout__copy', 'For your security, this demo locks after a period of inactivity. Nothing you entered was saved to an account or sent anywhere.');
+    const copy = create('p', 'tallo-timeout__copy', 'For your security, this view locks after a period of inactivity. Nothing you entered was saved to an account or sent anywhere.');
     copy.id = 'tallo-timeout-copy';
     const note = create('p', 'tallo-timeout__note');
-    note.append(icon('i-shield-check', 16), create('span', '', 'Sign in again with the sample phone number and demo PIN 1234.'));
+    note.append(icon('i-shield-check', 16), create('span', '', 'Sign in again with the phone number and PIN 1234.'));
 
     const actions = create('div', 'tallo-timeout__actions');
     const again = create('a', 'ds-btn ds-btn--primary ds-btn--lg ds-btn--block');
@@ -165,7 +164,7 @@
     home.appendChild(create('span', 'ds-btn__label', 'Back to welcome'));
     actions.append(again, home);
 
-    const fineprint = create('p', 'tallo-timeout__fineprint', 'Prototype only. No real banking session was started or ended.');
+    const fineprint = create('p', 'tallo-timeout__fineprint', 'Your session ended to keep your account safe.');
     panel.append(mark, eyebrow, heading, copy, note, actions, fineprint);
     overlay.appendChild(panel);
     container().appendChild(overlay);
@@ -189,7 +188,7 @@
     const mark = create('span', 'tallo-empty-state__icon');
     mark.appendChild(icon(iconName, 24));
     const heading = create('h2', 'tallo-empty-state__title', title);
-    const copy = create('p', 'tallo-empty-state__copy', message || (query ? `Nothing in this sample matches “${query}”. Check the spelling or try a shorter word.` : 'Nothing matches the current filters. Remove one to see more.'));
+    const copy = create('p', 'tallo-empty-state__copy', message || (query ? `Nothing yet matches “${query}”. Check the spelling or try a shorter word.` : 'Nothing matches the current filters. Remove one to see more.'));
     block.append(mark, heading, copy);
     if (onClear) {
       const clear = create('button', 'ds-btn ds-btn--secondary ds-btn--sm', clearLabel);
@@ -213,34 +212,8 @@
      One wording for every copy action: account number, reference, receipt. */
 
   function copyFeedback(ok, what = 'Details') {
-    if (ok) T.toast(`${what} copied`, 'It’s on your clipboard. This is sample prototype data.');
+    if (ok) T.toast(`${what} copied`, 'It’s on your clipboard.');
     else T.toast('Couldn’t copy', `Select the ${what.toLowerCase()} and copy it manually.`);
-  }
-
-  /* ---------- 6. Coming soon sheet ----------
-     The four feature sheets share one heading and one sentence, verbatim. */
-
-  const COMING_SOON_ICONS = { Cards: 'i-credit-card', Loans: 'i-landmark', 'Savings goals': 'i-piggy-bank' };
-
-  function comingSoonSheet(feature, opener) {
-    const body = create('div', 'coming-soon');
-    const mark = create('span', 'coming-soon__icon');
-    mark.appendChild(icon(COMING_SOON_ICONS[feature] || 'i-sparkles', 24));
-    const copy = create('p', 'coming-soon__copy', 'We’re working on something useful. You’ll be able to explore this feature here soon.');
-    const note = create('p', 'coming-soon__note', 'This prototype does not open accounts, issue cards, lend money or create savings goals. Nothing you enter is sent anywhere.');
-    const dismiss = create('button', 'ds-btn ds-btn--secondary ds-btn--block', 'Got it');
-    dismiss.type = 'button';
-    body.append(mark, copy, note);
-    const sheet = UI.openSheet({
-      title: 'Coming soon.',
-      eyebrow: feature,
-      iconName: COMING_SOON_ICONS[feature] || 'i-sparkles',
-      content: body,
-      opener,
-    });
-    dismiss.addEventListener('click', () => sheet.close(false));
-    sheet.body.appendChild(dismiss);
-    return sheet;
   }
 
   /* ---------- 7. Init ----------
@@ -263,11 +236,11 @@
       const offline = () => {
         if (page && typeof page.offline === 'function' && page.offline() !== false) return;
         renderBanner({
-          message: 'You’re offline. Your entered details are safe; sample data may be out of date.',
+          message: 'You’re offline. Your entered details are safe; your data may be out of date.',
           onRetry: async () => {
             if (navigator.onLine === false) return false;
             clearBanner();
-            T.toast('Back online', 'The prototype is ready again.');
+            T.toast('Back online', 'Your connection is back.');
             return true;
           },
         });
@@ -285,7 +258,7 @@
     return { guard };
   }
 
-  window.TalloStates = { timeout, renderBanner, clearBanner, searchEmpty, error, copyFeedback, comingSoonSheet, initGlobal };
+  window.TalloStates = { timeout, renderBanner, clearBanner, searchEmpty, error, copyFeedback, initGlobal };
 
   /* Boot: every page that loads this file gets the offline banner listener and
      the session guard. Home keeps its richer "last updated" copy by passing its

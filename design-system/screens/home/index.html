@@ -19,13 +19,15 @@
     <!-- Top: profile, greeting, notifications -->
     <header class="home-top">
       <a class="home-avatar" href="/screens/settings/index.html" aria-label="Profile, Ada">A</a>
-      <p class="home-greeting">Good evening, Ada.</p>
+      <div class="home-hello">
+        <p class="home-hello__time" id="home-time">Good evening</p>
+        <p class="home-greeting">Ada</p>
+      </div>
       <button class="home-bell" id="notifications-open" type="button" aria-haspopup="dialog" aria-label="Notifications, 2 unread">
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-bell"/></svg>
         <span class="home-bell__dot" id="notification-dot" aria-hidden="true"></span>
       </button>
     </header>
-    <p class="home-demo-label"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-info"/></svg> Prototype only · mock balance and sample activity</p>
 
     <!-- Loading skeleton (state=loading) -->
     <div class="skel-wrap" id="skeleton" aria-busy="true" aria-label="Loading your account" hidden>
@@ -40,79 +42,65 @@
 
     <div id="live">
 
-      <!-- Balance card -->
-      <section class="bal" aria-labelledby="bal-label">
-        <div class="bal__head">
-          <p class="bal__label" id="bal-label">Sample balance</p>
-          <button class="ds-btn ds-btn--icon ds-btn--ghost" id="bal-toggle" type="button" aria-label="Hide balance">
+      <!-- Wallet card -->
+      <section class="wallet" aria-labelledby="bal-label">
+        <span class="wallet__ring wallet__ring--a" aria-hidden="true"></span>
+        <span class="wallet__ring wallet__ring--b" aria-hidden="true"></span>
+        <div class="wallet__head">
+          <p class="wallet__label" id="bal-label">Wallet balance</p>
+          <button class="ds-btn ds-btn--icon ds-btn--ghost wallet__eye" id="bal-toggle" type="button" aria-label="Hide balance">
             <svg class="ds-icon ds-icon--20" aria-hidden="true"><use id="bal-icon" href="/icons/sprite.svg#i-eye"/></svg>
           </button>
         </div>
-        <p class="bal__amount"><span class="bal__value" id="bal-value">$24,850.00</span></p>
-        <p class="bal__updated" id="bal-updated" hidden>Last updated today at 9:41 AM</p>
-        <div class="bal__foot">
-          <div class="bal__acct">
-            <span class="bal__name">Tallo Savings</span>
-            <span class="bal__num" id="acct-num">••••••1625</span>
+        <p class="wallet__amount"><span class="bal__value" id="bal-value">$24,850.00</span></p>
+        <p class="wallet__updated" id="bal-updated" hidden>Updated today at 9:41 AM</p>
+        <div class="wallet__foot">
+          <div class="wallet__acct">
+            <span class="wallet__name">Tallo Savings</span>
+            <span class="wallet__num" id="acct-num">•••• 1625</span>
           </div>
-          <button class="ds-btn ds-btn--sm ds-btn--secondary" id="copy" type="button" aria-label="Copy account number">
+          <button class="wallet__copy" id="copy" type="button" aria-label="Copy account number">
             <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-copy"/></svg>
             Copy number
           </button>
         </div>
       </section>
 
-      <!-- Quick actions: icon-led, equal columns -->
+      <!-- Quick actions: each activity has its own accent -->
       <nav class="qa" aria-label="Quick actions">
-        <a class="qa__item" href="/screens/send/recipient/index.html?new=1">
+        <a class="qa__item" data-tone="pink" href="/screens/send/recipient/index.html?new=1">
           <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-send"/></svg></span>
-          <span>Send</span>
+          <span class="qa__label">Send</span>
         </a>
-        <a class="qa__item" href="/screens/bills/index.html">
+        <a class="qa__item" data-tone="blue" href="/screens/bills/index.html">
           <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
-          <span>Pay bills</span>
+          <span class="qa__label">Pay bills</span>
         </a>
-        <a class="qa__item" href="/screens/airtime/index.html">
+        <a class="qa__item" data-tone="teal" href="/screens/airtime/index.html">
           <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-smartphone"/></svg></span>
-          <span>Airtime</span>
+          <span class="qa__label">Airtime</span>
         </a>
-        <button class="qa__item" id="add-money-open" type="button" aria-haspopup="dialog">
-          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-plus"/></svg></span>
-          <span>Add money</span>
-        </button>
+        <a class="qa__item" data-tone="violet" href="/screens/activity/index.html">
+          <span class="qa__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-arrow-left-right"/></svg></span>
+          <span class="qa__label">Activity</span>
+        </a>
       </nav>
-
-      <section class="home-explore" aria-labelledby="home-explore-title">
-        <div class="sect"><h2 class="app-h2" id="home-explore-title">Explore</h2><span class="section-meta">More from Tallo</span></div>
-        <div class="home-explore__grid">
-          <button class="home-explore__item" type="button" data-coming-soon="Cards" aria-haspopup="dialog"><span class="home-explore__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-credit-card"/></svg></span><span>Cards</span><span class="home-explore__soon">Soon</span></button>
-          <button class="home-explore__item" type="button" data-coming-soon="Loans" aria-haspopup="dialog"><span class="home-explore__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-landmark"/></svg></span><span>Loans</span><span class="home-explore__soon">Soon</span></button>
-          <button class="home-explore__item" type="button" data-coming-soon="Savings goals" aria-haspopup="dialog"><span class="home-explore__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-piggy-bank"/></svg></span><span>Savings goals</span><span class="home-explore__soon">Soon</span></button>
-        </div>
-      </section>
 
       <!-- Tali insight -->
       <article class="insight" id="insight" aria-labelledby="ins-title">
         <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
-        <h2 class="insight__title" id="ins-title">There isn’t enough history for a monthly insight yet.</h2>
-        <p class="insight__body">The available sample has only a few transactions, so spending trends aren’t reliable. Explore Insights to see recorded activity with its limits clearly marked.</p>
-        <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/screens/insights/index.html">Explore insights</a>
+        <h2 class="insight__title" id="ins-title">Not enough history for a monthly insight yet.</h2>
+        <p class="insight__body">There are only a few transactions so far, so spending trends aren’t reliable yet. Insights shows what’s recorded so far.</p>
+        <a class="insight__cta" href="/screens/insights/index.html">
+          Explore insights
+          <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </a>
       </article>
       <article class="insight" id="insight-empty" hidden aria-labelledby="ins-empty-title">
         <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
         <h2 class="insight__title" id="ins-empty-title">Insights will appear here.</h2>
         <p class="insight__body">Tali shares a simple observation once money starts moving in and out of your account.</p>
       </article>
-
-      <!-- Ask Tali entry point -->
-      <a class="ask" href="/screens/tali-chat/index.html">
-        <span class="ask__avatar" aria-hidden="true"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
-        <span class="ask__body">
-          <span class="ask__title">Ask Tali</span>
-          <span class="ask__sub">Your assistant for everyday money questions</span>
-        </span>
-        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
-      </a>
 
       <!-- Recent transactions -->
       <section aria-labelledby="recent-h">
@@ -126,8 +114,7 @@
         <div class="empty-card" id="empty" hidden>
           <svg class="ds-icon ds-icon--32" aria-hidden="true" style="color: var(--color-neutral-500)"><use href="/icons/sprite.svg#i-arrow-left-right"/></svg>
           <h3>No transactions yet</h3>
-          <p>This is an empty activity preview. Prototype actions do not add money or send real transfers.</p>
-          <button class="ds-btn ds-btn--primary ds-btn--sm" id="empty-add-money" type="button">Add money</button>
+          <p>Payments and transfers you make will show up here.</p>
         </div>
       </section>
 
@@ -144,15 +131,12 @@
     <a class="tabbar__item" href="/screens/insights/index.html">
       <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span>
     </a>
-    <a class="tabbar__item" href="/screens/tali-chat/index.html">
-      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span>
-    </a>
     <a class="tabbar__item" href="/screens/activity/index.html">
       <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span>
     </a>
-      <a class="tabbar__item" href="/screens/settings/index.html">
-        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span>
-      </a>
+    <a class="tabbar__item" href="/screens/settings/index.html">
+      <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span>
+    </a>
   </nav>
 
   <div class="app-toast" id="toast-host"></div>
@@ -163,6 +147,7 @@
 <script src="/screens/shared/ui.js"></script>
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
+<script src="/screens/shared/tali-fab.js" defer></script>
 <script src="/screens/home/home.js"></script>
 </body>
 </html>

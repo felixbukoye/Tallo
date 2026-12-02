@@ -19,13 +19,13 @@
   const maskAccount = (num) => '••••••' + num.slice(-4);
   const initials = (name) => name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
-  /* ---------- mock configuration ---------- */
+  /* ---------- configuration ---------- */
 
   const USER = { firstName: 'Ada', initial: 'A', unread: 2 };
 
   const ACCOUNT = {
     name: 'Tallo Savings',
-    number: '2038471625',           // mock account number
+    number: '2038471625',           // account number
     balance: 24850,
     lastUpdated: 'today at 9:41 AM',
   };
@@ -60,6 +60,14 @@
     'Kola Balogun', 'Aisha Garba', 'David Eze', 'Chinwe Ali', 'Peter Udo',
   ];
 
+  // Each activity type has one accent colour (see components.css, data-tone).
+  const TONE_BY_CATEGORY = {
+    Transfer: 'pink', Dining: 'orange', Entertainment: 'violet', Income: 'green',
+    Utilities: 'blue', Shopping: 'amber', Airtime: 'teal', Bills: 'blue',
+    Groceries: 'amber', Transport: 'blue', Health: 'coral', Travel: 'teal',
+  };
+  const toneFor = (category) => TONE_BY_CATEGORY[category] || 'neutral';
+
   const transaction = (data) => {
     const isIncoming = data.amount > 0;
     const reference = data.reference || `TLO-${data.id.toUpperCase()}-MOCK`;
@@ -69,13 +77,14 @@
       paymentMethod: 'Tallo account',
       ...data,
       reference,
+      tone: toneFor(data.category),
       direction: isIncoming ? 'incoming' : 'outgoing',
     };
   };
 
   // This is the complete transaction history supplied by the original prototype.
-  // Dates translate its relative labels against the prototype's 2 Dec 2026 date.
-  // Do not add sample activity here: Insights must stay honest about this short history.
+  // Dates translate its relative labels against Tallo's 2 Dec 2026 date.
+  // Do not add activity here: Insights must stay honest about this short history.
   const TRANSACTIONS = [
     transaction({ id: 't1', merchantId: 'tunde-adeyemi', merchant: 'Tunde Adeyemi', category: 'Transfer', icon: 'i-send', when: 'Today, 9:14 AM', amount: -250.00, date: '2026-12-02', time: '9:14 AM', type: 'transfer' }),
     transaction({ id: 't2', merchantId: 'ledger-coffee', merchant: 'Ledger Coffee', category: 'Dining', icon: 'i-utensils', when: 'Yesterday, 7:42 PM', amount: -7.99, date: '2026-12-01', time: '7:42 PM' }),
@@ -85,7 +94,7 @@
     transaction({ id: 't5', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM', status: 'pending' }),
   ];
 
-  /* ---------- mock account-name resolution ----------
+  /* ---------- account-name resolution ----------
      Prototype rule: the last digit decides the outcome.
        0 → unresolved (no account found)
        9 → unavailable (name check failed, try again)
@@ -166,11 +175,11 @@
   }
 
   /* ---------- device, authorization and transfer (mock) ----------
-     Prototype only. Nothing here moves real money.
+     Secure preview. Nothing here moves real money.
      - PIN 1234 is correct. Three incorrect PINs pause authorization for this session.
-     - Biometrics always succeed (mock device check).
+     - Biometrics always succeed (device check).
      - Outcome rule on the whole-dollar amount: ends in 7 → pending, ends in 9 → failed, otherwise success.
-     - Processing latency is a fixed mock delay. It is never shown to the user as a countdown. */
+     - Processing latency is a fixed delay. It is never shown to the user as a countdown. */
 
   const savedPreferences = readSavedPreferences();
   const DEVICE = {
@@ -185,11 +194,11 @@
   const writeJSON = (key, value) => sessionStorage.setItem(key, JSON.stringify(value));
   const round2 = (n) => Math.round(n * 100) / 100;
 
-  // Local-only failure used by the demo outcome rule. No bank is contacted.
+  // Local-only failure used by the outcome rule. No bank is contacted.
   const MOCK_ERROR = {
     code: 'DEMO_SIMULATION_FAILED',
-    title: 'The local simulation returned a failure',
-    message: 'No bank was contacted and no money moved.',
+    title: 'We couldn’t complete this transfer',
+    message: 'No money was moved.',
     retryable: true,
   };
 
@@ -260,7 +269,7 @@
     return attempt;
   }
 
-  // Resolves the current attempt after the mock latency. Reloading resumes the same transfer; it never restarts it.
+  // Resolves the current attempt after the latency. Reloading resumes the same transfer; it never restarts it.
   function settleTransfer() {
     const attempt = getAttempt();
     if (!attempt) return Promise.resolve(null);
@@ -361,7 +370,7 @@
 
   window.Tallo = {
     ICON, money, moneySigned, icon, maskAccount, initials,
-    USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS,
+    USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS, toneFor,
     resolveAccount, getDraft, setDraft, clearDraft,
     copyText, toast,
     DEVICE, AUTH, MOCK_ERROR, round2, dateTime, makeReference,

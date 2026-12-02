@@ -58,7 +58,7 @@
 
     els.keys.forEach((k) => { k.disabled = locked || busy; });
     els.bio.disabled = locked || busy;
-    els.status.textContent = busy ? 'Checking the demo PIN.' : '';
+    els.status.textContent = busy ? 'Checking the PIN.' : '';
   }
 
   // Brief sideways movement on a wrong PIN. Subtle, and disabled under reduced motion in CSS.
@@ -82,7 +82,7 @@
     if (res.ok) { grant(); return; }
 
     busy = false;
-    error = res.locked ? null : `Incorrect demo PIN. ${res.attemptsLeft} ${res.attemptsLeft === 1 ? 'attempt' : 'attempts'} left.`;
+    error = res.locked ? null : `Incorrect PIN. ${res.attemptsLeft} ${res.attemptsLeft === 1 ? 'attempt' : 'attempts'} left.`;
     shake();
     render();
   }
@@ -110,13 +110,13 @@
     else if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
   });
 
-  /* ---------- biometrics (mock device prompt) ---------- */
+  /* ---------- biometrics (device prompt) ---------- */
 
   function openDevice() {
     els.dev.hidden = false;
     els.scrim.hidden = false;
     els.devIcon.classList.add('is-busy');
-    els.devCopy.textContent = 'This simulated device prompt does not access a fingerprint or face sensor. No real transfer is approved.';
+    els.devCopy.textContent = 'Use your device’s fingerprint or face check to approve. No real transfer is approved.';
     els.devCancel.focus();
   }
 

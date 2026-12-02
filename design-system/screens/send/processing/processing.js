@@ -1,4 +1,4 @@
-/* Processing: runs the mock transfer exactly once.
+/* Processing: runs the transfer exactly once.
    - Needs a one-time grant from authorization, or an existing attempt to resume.
    - Reloading resumes the same transfer and reference. It never starts a second one.
    - Only a settled outcome leaves this screen, and it goes to the receipt. */

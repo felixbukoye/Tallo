@@ -227,7 +227,7 @@
         <h3 class="prg-empty__title">No countries found</h3>
         <p class="prg-empty__copy"></p>
         <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button">Clear search</button>`;
-      card.querySelector('.prg-empty__copy').textContent = `Nothing in this sample list matches “${query.trim()}”. Try a country name or a dialling code like +44.`;
+      card.querySelector('.prg-empty__copy').textContent = `Nothing matches “${query.trim()}”. Try a country name or a dialling code like +44.`;
       card.querySelector('button').addEventListener('click', () => {
         els.search.value = '';
         renderList('');

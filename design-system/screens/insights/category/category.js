@@ -70,7 +70,7 @@
     els.chartCaption.textContent = `Monthly comparison · ${category.name}`;
     els.chart.hidden = true;
     els.trendEmpty.hidden = false;
-    els.trendEmpty.querySelector('p').textContent = `The available sample is too short to show a meaningful ${category.name.toLowerCase()} trend. Monthly history is incomplete, so no comparison is shown.`;
+    els.trendEmpty.querySelector('p').textContent = `Your history is too short to show a meaningful ${category.name.toLowerCase()} trend. Monthly history is incomplete, so no comparison is shown.`;
   }
 
   function renderTransactions(transactions) {
@@ -117,14 +117,14 @@
     els.icon.innerHTML = T.icon(category.icon, 20);
     els.emptyIcon.className = `category-icon category-icon--${category.tone}`;
     els.emptyIcon.innerHTML = T.icon(category.icon, 24);
-    els.summary.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(selectedMonth)} · partial sample`;
+    els.summary.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(selectedMonth)} · so far`;
     els.total.textContent = money(total);
     els.share.textContent = `${details.share.toFixed(1)}% of recorded spending`;
     els.change.textContent = 'Not enough history to compare';
     els.change.className = 'change-pill change-pill--neutral';
     els.frequency.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'}`;
     els.average.textContent = details.count ? money(total / details.count) : '—';
-    els.emptyCopy.textContent = `No ${category.name.toLowerCase()} purchases appear in the available mock history for ${A.monthLabel(selectedMonth)}. The sample is incomplete, so this does not mean there was no spending.`;
+    els.emptyCopy.textContent = `No ${category.name.toLowerCase()} purchases appear in your history for ${A.monthLabel(selectedMonth)}. The history is incomplete, so this does not mean there was no spending.`;
     els.ask.querySelector('.ask__title').textContent = `Ask Tali about ${category.name}`;
     els.ask.querySelector('.ask__sub').textContent = `Explore your ${category.name.toLowerCase()} spending in ${A.monthLabel(selectedMonth)}.`;
     const ask = `How much did I spend on ${category.name} in ${A.monthLabel(selectedMonth)}?`;

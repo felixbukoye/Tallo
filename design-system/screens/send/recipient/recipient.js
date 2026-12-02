@@ -1,5 +1,5 @@
 /* Send money — recipient selection.
-   Bank dropdown, account validation by bank length, recent recipients, mock name resolution. */
+   Bank dropdown, account validation by bank length, recent recipients, name resolution. */
 (() => {
   'use strict';
 
@@ -83,7 +83,7 @@
     els.cta.classList.toggle('is-loading', state.busy);
     els.cta.setAttribute('aria-busy', String(state.busy));
     const ctaLabel = els.cta.querySelector('.ds-btn__label');
-    if (ctaLabel) ctaLabel.textContent = state.busy ? 'Checking sample name…' : 'Continue';
+    if (ctaLabel) ctaLabel.textContent = state.busy ? 'Checking name…' : 'Continue';
     els.status.hidden = !state.busy;
 
     els.people.querySelectorAll('.person').forEach((p) => {
@@ -156,7 +156,7 @@
       const saved = T.getDraft().recipient;
       const confirmed = await UI.confirm({
         title: 'Cancel this transfer?',
-        message: 'Your unfinished sample transfer details will be discarded. Nothing has been sent and no money has moved.',
+        message: 'Your unfinished transfer will be discarded. Nothing has been sent and no money has moved.',
         details: [
           ['Recipient', saved ? saved.name : 'Not checked yet'],
           ['Bank', state.bank ? state.bank.name : 'Not chosen yet'],
@@ -194,7 +194,7 @@
     if (!list.length) {
       els.empty.appendChild(UI.emptyState({
         title: 'No banks match that search',
-        message: `Nothing in the sample bank list matches “${query.trim()}”. Check the spelling, or clear the search to see all ${T.BANKS.length} banks.`,
+        message: `Nothing in the bank list matches “${query.trim()}”. Check the spelling, or clear the search to see all ${T.BANKS.length} banks.`,
         iconName: 'i-search',
         actionLabel: 'Clear search',
         onAction: () => {
@@ -254,7 +254,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* ---------- continue: mock account-name resolution ---------- */
+  /* ---------- continue: account-name resolution ---------- */
 
   els.form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -288,8 +288,8 @@
     }
 
     state.error = result.status === 'unavailable'
-      ? 'The sample name check is unavailable for this demo number. Try a different sample number.'
-      : `The sample check found no name for this number at ${state.bank.name}. No bank was contacted; adjust the demo number and try again.`;
+      ? 'We couldn’t check the name for this number. Try a different number.'
+      : `We couldn’t find a name for this number at ${state.bank.name}. Check the number and try again.`;
     render();
     els.acct.focus();
   });

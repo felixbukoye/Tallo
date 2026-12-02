@@ -148,8 +148,10 @@
   font-weight: 600;
   text-decoration: none;
 }
+.home-hello { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.home-hello__time { margin: 0; font-size: var(--type-caption-size); line-height: var(--type-caption-line); color: var(--color-text-secondary); }
 .home-greeting {
-  flex: 1;
+  flex: none;
   min-width: 0;
   margin: 0;
   font-size: var(--type-heading-component-size);
@@ -183,55 +185,75 @@
 }
 
 /* Offline banner */
-/* Balance card: white, restrained pink detailing */
-.bal {
+/* Wallet card: brand gradient, white type, decorative rings */
+.wallet {
   position: relative;
   overflow: hidden;
-  margin-top: var(--space-16);
-  padding: var(--space-20);
-  background: var(--color-surface-default);
-  border: 1px solid var(--color-border-default);
+  margin-top: var(--space-12);
+  padding: var(--space-20) var(--space-20) var(--space-16);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-xs);
+  background: var(--gradient-hero);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-brand);
 }
-.bal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-brand); }
-.bal::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--color-pink-600) 7%, transparent) 0%, transparent 60%);
-}
-.bal > * { position: relative; }
-.bal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.bal__label { margin: 0; font-size: var(--type-label-size); line-height: var(--type-label-line); font-weight: 500; color: var(--color-text-secondary); }
-.bal__amount { margin: var(--space-4) 0 0; }
+.wallet__ring { position: absolute; border-radius: var(--radius-full); border: 26px solid rgba(255, 255, 255, 0.12); pointer-events: none; }
+.wallet__ring--a { width: 210px; height: 210px; right: -92px; top: -118px; }
+.wallet__ring--b { width: 150px; height: 150px; right: -36px; bottom: -104px; border-width: 20px; border-color: rgba(255, 255, 255, 0.09); }
+.wallet > :not(.wallet__ring) { position: relative; }
+.wallet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.wallet__label { margin: 0; font-size: var(--type-label-size); line-height: var(--type-label-line); font-weight: 500; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.wallet__eye.ds-btn { --btn-fg: #FFFFFF; margin-right: -8px; }
+.wallet__eye.ds-btn:hover:not(:disabled) { --btn-bg: rgba(255, 255, 255, 0.16); }
+.wallet__eye.ds-btn:active:not(:disabled) { --btn-bg: rgba(255, 255, 255, 0.24); }
+.wallet__amount { margin: var(--space-4) 0 0; }
 .bal__value {
   display: inline-block;
   font-size: var(--type-amount-hero-size);
   line-height: var(--type-amount-hero-line);
   font-weight: var(--type-amount-hero-weight);
   letter-spacing: var(--type-amount-hero-tracking);
-  color: var(--color-text-primary);
+  color: #FFFFFF;
   font-variant-numeric: tabular-nums;
   transition: opacity 180ms var(--motion-easing-standard), transform 180ms var(--motion-easing-decelerate);
 }
 .bal__value.is-fading { opacity: 0; transform: translateY(4px); }
-.bal__updated { margin: var(--space-4) 0 0; font-size: var(--type-caption-size); color: var(--color-text-secondary); }
-.bal__foot {
+.wallet__updated { margin: var(--space-4) 0 0; font-size: var(--type-caption-size); line-height: var(--type-caption-line); color: rgba(255, 255, 255, 0.82); }
+.wallet__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
   margin-top: var(--space-20);
   padding-top: var(--space-16);
-  border-top: 1px solid var(--color-border-default);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
-.bal__acct { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bal__name { font-size: var(--type-body-sm-size); font-weight: 600; color: var(--color-text-primary); }
-.bal__num { font-size: var(--type-body-sm-size); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.wallet__acct { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wallet__name { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; white-space: nowrap; }
+.wallet__num { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); color: rgba(255, 255, 255, 0.88); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wallet__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  color: var(--color-pink-700);
+  font: inherit;
+  font-size: var(--type-button-sm-size);
+  line-height: var(--type-button-sm-line);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.wallet__copy:hover { background: var(--color-pink-50); }
+.wallet__copy:active { transform: scale(var(--motion-press-scale)); }
+.wallet__copy:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7); }
 
-/* Quick actions: four equal columns, icon-led */
+/* Quick actions: each action carries its activity accent (data-tone) */
 .qa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-24); }
 .qa__item {
   display: flex;
@@ -243,7 +265,7 @@
   text-decoration: none;
   font-size: var(--type-label-sm-size);
   line-height: var(--type-label-sm-line);
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
 }
 .qa__icon {
@@ -252,43 +274,61 @@
   width: 60px;
   height: 60px;
   border-radius: var(--radius-xl);
-  background: var(--color-neutral-100);
-  color: var(--color-neutral-900);
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard);
+  background: var(--tone-soft);
+  color: var(--tone);
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
-.qa__item:hover .qa__icon { background: var(--color-neutral-200); }
-.qa__item:active .qa__icon { transform: scale(var(--motion-press-scale)); }
+.qa__label { white-space: nowrap; }
+.qa__item:hover .qa__icon { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent); }
+.qa__item:active .qa__icon { transform: scale(var(--motion-press-scale-icon)); }
 .qa__item:focus-visible { outline: none; }
 .qa__item:focus-visible .qa__icon { box-shadow: var(--shadow-focus); }
 
 /* Section headings */
 .sect { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin: var(--space-32) 0 var(--space-12); }
-.sect a { font-size: var(--type-label-size); font-weight: 600; color: var(--color-text-link); text-decoration: none; }
+.sect a { font-size: var(--type-label-size); font-weight: 600; color: var(--color-text-link); text-decoration: none; white-space: nowrap; }
 
-/* Tali insight */
+/* Tali insight: soft brand card with a solid pink tag */
 .insight {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-8);
-  margin-top: var(--space-32);
+  margin-top: var(--space-24);
   padding: var(--space-20);
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border-default);
+  background: linear-gradient(180deg, var(--color-pink-50) 0%, var(--color-surface-default) 100%);
+  border: 1px solid var(--color-pink-100);
   border-radius: var(--radius-xl);
 }
 .insight__tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  height: 24px;
   margin: 0;
-  font-size: var(--type-caption-size);
+  padding: 0 var(--space-12) 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-pink-600);
+  color: var(--color-text-inverse);
+  font-size: var(--type-label-sm-size);
+  line-height: var(--type-label-sm-line);
   font-weight: 600;
-  color: var(--color-pink-700);
+  white-space: nowrap;
 }
 .insight__title { margin: 0; font-size: var(--type-heading-component-size); line-height: var(--type-heading-component-line); font-weight: var(--type-heading-component-weight); color: var(--color-text-primary); }
 .insight__body { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); color: var(--color-text-secondary); }
-.insight .ds-btn { margin-top: var(--space-4); }
+.insight__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-4);
+  color: var(--color-pink-700);
+  font-size: var(--type-label-size);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.insight__cta:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
 
 /* Ask Tali entry point */
 .ask {
@@ -342,8 +382,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md);
-  background: var(--color-neutral-100);
-  color: var(--color-neutral-700);
+  background: var(--tone-soft, var(--color-neutral-100));
+  color: var(--tone, var(--color-neutral-700));
 }
 .txn__body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .txn__merchant { font-size: var(--type-body-sm-size); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -390,7 +430,7 @@
   bottom: 0;
   z-index: var(--z-tabbar);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   height: calc(var(--size-tabbar, 64px) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--color-surface-default);
@@ -399,7 +439,7 @@
 .tabbar__indicator {
   position: absolute;
   top: 0;
-  left: calc(var(--i, 0) * 20% + 10% - 16px);
+  left: calc(var(--i, 0) * 25% + 12.5% - 16px);
   width: 32px;
   height: 3px;
   border-radius: 0 0 3px 3px;
@@ -694,15 +734,6 @@
 /* Home feature previews and accessible notification / funding sheets. */
 .home-bell { border: 0; background: transparent; font: inherit; cursor: pointer; }
 .qa__item { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
-.home-explore { margin-top: var(--space-24); }
-.home-explore .sect { margin: 0 0 var(--space-12); }
-.home-explore__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
-.home-explore__item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8); min-width: 0; min-height: 100px; padding: var(--space-12) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-default); color: var(--color-text-primary); font: inherit; font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-align: center; cursor: pointer; transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard); }
-.home-explore__item:hover { background: var(--color-interactive-hover); border-color: var(--color-border-control); }
-.home-explore__item:active { transform: scale(var(--motion-press-scale)); }
-.home-explore__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-.home-explore__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-neutral-100); color: var(--color-neutral-800); }
-.home-explore__soon { position: absolute; top: var(--space-4); right: var(--space-4); padding: 1px var(--space-4); border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-text-secondary); font-size: 10px; line-height: 14px; font-weight: 600; }
 .home-system-error { padding: var(--space-24) var(--space-screen-x); }
 .funding-options { display: flex; flex-direction: column; gap: var(--space-8); }
 .funding-disclosure { margin: 0; padding: var(--space-12); border: 1px solid var(--color-info-100); border-radius: var(--radius-md); background: var(--color-info-50); color: var(--color-info-600); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
@@ -714,7 +745,6 @@
 .funding-option__status { padding: 2px var(--space-8); border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-text-secondary); font-size: 10px; line-height: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 .funding-option__description, .funding-option__note { color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
 .funding-option__note { color: var(--color-text-tertiary); }
-.coming-soon-copy { margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-size); line-height: var(--type-body-line); }
 .notifications-sheet-body { display: flex; flex-direction: column; gap: var(--space-12); }
 .notification-mark-all { align-self: flex-end; min-height: 36px; }
 .notification-list { display: flex; flex-direction: column; gap: var(--space-8); }
@@ -733,11 +763,6 @@
 .notification-card__link:hover, .notification-card__read:hover { text-decoration: underline; }
 .notification-card__link:focus-visible, .notification-card__read:focus-visible { outline: none; border-radius: var(--radius-sm); box-shadow: var(--shadow-focus); }
 .notification-disclosure { margin: 0; color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
-@media (max-width: 360px) { .home-explore__grid { gap: var(--space-4); } .home-explore__item { font-size: 11px; } }
-@media (prefers-reduced-motion: reduce) { .home-explore__item { transition: none; } }
-.home-demo-label { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
-.home-demo-label .ds-icon { flex: none; color: var(--color-info-600); }
-
 /* ---------- Support states (system-states.js) ---------- */
 
 /* Network banner: leaving state and the recovered tone */
@@ -766,12 +791,6 @@
 .tallo-empty-state--error { border-style: solid; border-color: var(--color-error-200); background: var(--color-error-50); }
 .tallo-empty-state--error .tallo-empty-state__icon--error { background: var(--color-surface-default); color: var(--color-error-600); }
 .tallo-empty-state--search { border-style: solid; background: var(--color-surface-default); }
-
-/* Coming soon sheet */
-.coming-soon { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); text-align: center; }
-.coming-soon__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-pink-50); color: var(--color-pink-700); }
-.coming-soon__copy { margin: 0; max-width: 32ch; color: var(--color-text-primary); font-size: var(--type-body-size); line-height: var(--type-body-line); }
-.coming-soon__note { margin: 0; max-width: 36ch; color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
 
 /* Funding options: supported vs unavailable is a labelled, colour-coded badge,
    never colour alone. */
@@ -810,3 +829,78 @@
 .activity-empty__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-700); }
 .activity-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
 body.is-session-locked { overflow: hidden; }
+
+/* ---------- Tali assistant: floating action button and near-full-page modal ---------- */
+
+.tali-fab {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--size-tabbar, 64px) + env(safe-area-inset-bottom, 0px) + var(--space-12));
+  z-index: calc(var(--z-tabbar) + 1);
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--gradient-hero);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-fab);
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-base) var(--motion-easing-standard);
+}
+.tali-fab .ds-icon { width: 28px; height: 28px; stroke-width: 1.75; }
+.tali-fab:active { transform: translateX(-50%) scale(var(--motion-press-scale)); }
+.tali-fab:focus-visible { outline: none; box-shadow: var(--shadow-fab), var(--shadow-focus); }
+.app:has(.tali-fab) .app-toast { bottom: calc(var(--size-tabbar, 64px) + 96px); }
+
+.tali-modal { position: absolute; inset: 0; z-index: var(--z-modal); }
+.tali-modal[hidden] { display: none; }
+.tali-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface-scrim);
+  animation: ds-fade-in var(--motion-duration-base) var(--motion-easing-standard) both;
+}
+.tali-modal__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface-default);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  box-shadow: var(--shadow-lg);
+  animation: ds-sheet-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
+}
+.tali-modal__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex: none;
+  padding: var(--space-16) var(--space-12) var(--space-12) var(--space-20);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.tali-modal__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-hero);
+  color: var(--color-text-inverse);
+}
+.tali-modal__title { flex: 1; min-width: 0; margin: 0; font-size: var(--type-heading-component-size); line-height: var(--type-heading-component-line); font-weight: var(--type-heading-component-weight); color: var(--color-text-primary); white-space: nowrap; }
+.tali-modal__close { flex: none; }
+.tali-modal__frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--color-surface-default); }
+@media (prefers-reduced-motion: reduce) { .tali-modal__scrim, .tali-modal__panel { animation: none; } }
+
+/* Tali inside the modal: the modal provides the header and the tab bar is hidden */
+body.is-embedded { background: var(--color-surface-default); }
+body.is-embedded .tabbar, body.is-embedded .prg-nav__back { display: none !important; }

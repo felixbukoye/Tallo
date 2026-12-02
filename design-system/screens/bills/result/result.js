@@ -17,18 +17,18 @@
 
   const copy = {
     success: {
-      status: 'Simulated success', icon: 'i-circle-check', title: 'Demo payment simulated successfully.',
-      message: 'This is a simulated success. No biller was contacted and no money moved.',
+      status: 'Successful', icon: 'i-circle-check', title: 'Payment successful.',
+      message: 'Your bill payment is complete.',
       next: 'This reference is not a live provider confirmation.',
     },
     pending: {
-      status: 'Simulated pending', icon: 'i-clock', title: 'Demo payment is still pending.',
-      message: 'The simulation returned a pending state. No biller was contacted and no money moved.',
+      status: 'Pending', icon: 'i-clock', title: 'Your payment is still pending.',
+      message: 'Your payment is still being processed.',
       next: 'This screen cannot check a provider, so this is not a live payment status.',
     },
     failed: {
-      status: 'Simulated failure', icon: 'i-circle-x', title: 'Demo payment failed.',
-      message: 'The simulation did not complete. No biller was contacted and no money moved.',
+      status: 'Failed', icon: 'i-circle-x', title: 'This payment failed.',
+      message: 'We couldn’t complete this payment. Your balance wasn’t debited.',
       next: 'You can review the same details and try again, or return Home.',
     },
   }[result.status];
@@ -50,7 +50,7 @@
     ['Amount', T.money(result.amount)],
     ['Service fee', T.money(result.fee)],
     ['Total (amount + fee)', T.money(result.total)],
-    ['Demo reference', result.reference],
+    ['Reference', result.reference],
     ['Created', T.dateTime(result.createdAt)],
   ];
   $('result-rows').replaceChildren();
@@ -75,10 +75,10 @@
 
   retry.addEventListener('click', async () => {
     const confirmed = await UI.confirm({
-      title: 'Retry this demo payment?',
-      message: 'This only creates a new local simulation. Review the bill details again first; no live payment will be made.',
+      title: 'Retry this payment?',
+      message: 'Review the bill details again before you pay.',
       details: [['Biller', biller.name], ['Amount', T.money(result.amount)], ['Previous reference', result.reference]],
-      confirmLabel: 'Review demo payment',
+      confirmLabel: 'Review payment',
       cancelLabel: 'Not now',
       iconName: 'i-repeat',
       destructive: false,
@@ -94,13 +94,13 @@
     check.setAttribute('aria-busy', 'true');
     check.classList.add('is-loading');
     check.disabled = true;
-    label.textContent = 'Checking demo status…';
+    label.textContent = 'Checking status…';
     window.setTimeout(() => {
       check.classList.remove('is-loading');
       check.removeAttribute('aria-busy');
       check.disabled = false;
       label.textContent = text;
-      T.toast('Still pending in this demo', 'No biller or live status service is connected.');
+      T.toast('Still pending', 'No biller or live status service is connected.');
     }, 600);
   });
 

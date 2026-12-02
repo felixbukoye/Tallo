@@ -1222,3 +1222,66 @@
 @media (prefers-reduced-motion: reduce) {
   .tallo-overlay__scrim::after { transition: none; }
 }
+
+/* ==========================================================================
+   Category accents
+   Each kind of activity has one accent. Put data-tone on the element that
+   carries the colour: tiles, icons, bars and badges read --tone (foreground)
+   and --tone-soft (fill). Colour always comes with a label or icon, never alone.
+   ========================================================================== */
+[data-tone] { --tone: var(--color-category-neutral); --tone-soft: var(--color-category-neutral-soft); }
+[data-tone="pink"] { --tone: var(--color-category-pink); --tone-soft: var(--color-category-pink-soft); }
+[data-tone="orange"] { --tone: var(--color-category-orange); --tone-soft: var(--color-category-orange-soft); }
+[data-tone="amber"] { --tone: var(--color-category-amber); --tone-soft: var(--color-category-amber-soft); }
+[data-tone="green"] { --tone: var(--color-category-green); --tone-soft: var(--color-category-green-soft); }
+[data-tone="blue"] { --tone: var(--color-category-blue); --tone-soft: var(--color-category-blue-soft); }
+[data-tone="violet"] { --tone: var(--color-category-violet); --tone-soft: var(--color-category-violet-soft); }
+[data-tone="teal"] { --tone: var(--color-category-teal); --tone-soft: var(--color-category-teal-soft); }
+[data-tone="coral"] { --tone: var(--color-category-coral); --tone-soft: var(--color-category-coral-soft); }
+
+/* Standalone accent tile: 40px, soft fill, accent icon */
+.tone-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: var(--radius-md);
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+/* ==========================================================================
+   Labels stay on one line
+   Buttons, badges, chips and tabs never wrap their text. Shorten the copy
+   rather than letting a label break across lines.
+   ========================================================================== */
+.ds-btn,
+.ds-badge,
+.ds-count,
+.ds-status,
+[class*="__badge"],
+[class*="__tag"],
+[class*="__pill"],
+[class*="chip"],
+[class*="filter-button"],
+[class*="tone--"],
+.tabbar__item,
+.notification-card__link,
+.notification-card__read,
+.notification-tone,
+.sect a {
+  white-space: nowrap;
+}
+
+/* Primary actions get the brand shadow so they read as the main action */
+.ds-btn--primary:not(:disabled) { box-shadow: var(--shadow-brand); }
+.ds-card { border-radius: var(--radius-xl); }
+
+/* Pills and status labels in screens keep their text on one line too */
+.change-pill,
+[class*="-pill"],
+[class*="-badge"],
+[class*="-status"]:not([class*="__body"]) {
+  white-space: nowrap;
+}

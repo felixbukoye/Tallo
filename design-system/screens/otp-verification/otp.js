@@ -266,7 +266,7 @@
     els.doneTitle.focus();
     if (!preview) setTimeout(() => {
       if (signInMode) {
-        try { sessionStorage.removeItem(SIGNIN_IDENTIFIER_KEY); } catch (error) { /* Storage is optional in the prototype. */ }
+        try { sessionStorage.removeItem(SIGNIN_IDENTIFIER_KEY); } catch (error) { /* Storage is optional in Tallo. */ }
         window.location.href = NEXT_STEP_URL;
         return;
       }

@@ -41,7 +41,7 @@
     els.hint.classList.toggle('signin__hint--error', Boolean(error));
     els.hint.classList.toggle('ds-field__hint--error', Boolean(error));
     els.hintIcon.hidden = !error;
-    els.hintText.textContent = error || 'This identifies a sample account. No SMS or OTP is sent.';
+    els.hintText.textContent = error || 'We’ll use this number to find your account.';
   }
 
   els.input.addEventListener('input', render);
@@ -58,7 +58,7 @@
 
   const reason = new URLSearchParams(window.location.search).get('reason');
   if (reason === 'timeout') els.lede.textContent = 'Your session timed out. Sign in again to continue securely.';
-  else if (reason === 'signed-out') els.lede.textContent = 'You’re signed out. Enter the phone number linked to your sample account.';
+  else if (reason === 'signed-out') els.lede.textContent = 'You’re signed out. Enter the phone number linked to your account.';
 
   els.input.value = readSavedPhone();
   render();

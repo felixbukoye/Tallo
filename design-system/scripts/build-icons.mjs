@@ -15,7 +15,8 @@ const ICONS = [
   'copy', 'landmark', 'credit-card', 'banknote', 'clock', 'shopping-bag', 'utensils', 'tv', 'car',
   'zap', 'ellipsis', 'pencil', 'trash-2', 'snowflake', 'circle-help', 'sparkles', 'smartphone',
   'calendar', 'chart-column', 'qr-code', 'scan-line', 'mail', 'phone', 'globe', 'delete', 'hourglass',
-  'circle', 'star', 'file-text', 'share', 'bookmark', 'repeat', 'piggy-bank', 'filter'
+  'circle', 'star', 'file-text', 'share', 'bookmark', 'repeat', 'piggy-bank', 'filter',
+  'bot', 'shopping-cart', 'wifi', 'heart-pulse', 'graduation-cap', 'plane', 'gift', 'trending-up', 'message-circle-more'
 ];
 
 const symbols = [];

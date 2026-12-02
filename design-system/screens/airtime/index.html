@@ -29,11 +29,6 @@
       <h1 class="app-h1" id="airtime-title">Buy airtime.</h1>
       <p class="app-lede airtime-lede">Top up your phone in a few simple steps.</p>
 
-      <div class="airtime-demo-note" role="note">
-        <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-        <p><strong>Prototype only.</strong> No network is connected and no airtime is delivered. Sample outcome: whole-dollar amounts ending in 7 show pending, 9 show failed, anything else succeeds.</p>
-      </div>
-
       <div class="ds-field airtime-phone-field">
         <label class="ds-field__label" for="airtime-phone">Phone number</label>
         <div class="ds-control" id="airtime-phone-control">
@@ -46,7 +41,7 @@
 
       <fieldset class="airtime-network-fieldset" aria-describedby="airtime-network-hint">
         <legend class="app-h2">Network provider</legend>
-        <p class="airtime-section-hint" id="airtime-network-hint">Sample networks. No carrier lookup.</p>
+        <p class="airtime-section-hint" id="airtime-network-hint">Choose a network.</p>
         <div class="airtime-network-grid">
           <label class="airtime-network">
             <input class="airtime-network__input" type="radio" name="airtime-network" value="northstar" data-name="Northstar Mobile" data-code="NS">
@@ -110,7 +105,7 @@
       <section class="airtime-order-summary" id="airtime-order-summary" aria-labelledby="airtime-summary-title" aria-live="polite" hidden>
         <div class="airtime-order-summary__head">
           <h2 id="airtime-summary-title">Top-up summary</h2>
-          <span>Demo</span>
+          <span>Top-up</span>
         </div>
         <dl class="airtime-order-summary__rows">
           <div class="airtime-order-summary__row"><dt>Phone</dt><dd id="airtime-summary-phone"></dd></div>
@@ -125,17 +120,17 @@
     <section class="airtime-receipt" id="airtime-receipt" aria-labelledby="airtime-receipt-title" aria-live="polite" hidden>
       <div class="airtime-receipt__status">
         <span class="airtime-receipt__status-icon" id="airtime-receipt-status-icon" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
-        <span id="airtime-receipt-status">Demo result</span>
+        <span id="airtime-receipt-status">Result</span>
       </div>
-      <h1 class="app-h1 airtime-receipt__title" id="airtime-receipt-title" tabindex="-1">Airtime top-up simulated.</h1>
-      <p class="app-lede airtime-receipt__lede" id="airtime-receipt-copy">Demo receipt only. No airtime was delivered and no balance was debited.</p>
+      <h1 class="app-h1 airtime-receipt__title" id="airtime-receipt-title" tabindex="-1">Airtime top-up complete.</h1>
+      <p class="app-lede airtime-receipt__lede" id="airtime-receipt-copy">Your receipt is ready below.</p>
 
-      <article class="airtime-receipt-card" aria-label="Mock airtime receipt details">
+      <article class="airtime-receipt-card" aria-label="Airtime receipt details">
         <div class="airtime-receipt-card__head">
           <span class="airtime-receipt-card__identifier" id="airtime-receipt-code" aria-hidden="true"></span>
           <div>
             <p class="airtime-receipt-card__provider" id="airtime-receipt-network"></p>
-            <p class="airtime-receipt-card__label">Sample network · not connected</p>
+            <p class="airtime-receipt-card__label">Network</p>
           </div>
         </div>
         <dl class="airtime-receipt-card__rows">
@@ -143,7 +138,7 @@
           <div class="airtime-receipt-card__row"><dt>Airtime amount</dt><dd id="airtime-receipt-amount"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Service fee</dt><dd id="airtime-receipt-fee"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Total</dt><dd id="airtime-receipt-total"></dd></div>
-          <div class="airtime-receipt-card__row"><dt>Demo reference</dt><dd id="airtime-receipt-reference"></dd></div>
+          <div class="airtime-receipt-card__row"><dt>Reference</dt><dd id="airtime-receipt-reference"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Created</dt><dd id="airtime-receipt-created"></dd></div>
         </dl>
       </article>
@@ -158,7 +153,7 @@
   <footer class="app__footer airtime-receipt-footer" id="airtime-receipt-footer" hidden>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-retry" type="button" hidden>Try again</button>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-check-status" type="button" hidden>
-      <span class="ds-btn__label">Check demo status</span>
+      <span class="ds-btn__label">Check status</span>
       <span class="ds-spinner" aria-hidden="true"></span>
     </button>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-again" type="button">Buy another</button>
@@ -176,7 +171,7 @@
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg>
         </button>
       </div>
-      <p class="airtime-dialog__copy" id="airtime-confirm-copy">Check the number and selected provider. Confirming only creates a mock receipt.</p>
+      <p class="airtime-dialog__copy" id="airtime-confirm-copy">Check the number and network before you confirm.</p>
       <dl class="airtime-review-rows">
         <div class="airtime-review-row"><dt>Phone number</dt><dd id="airtime-review-phone"></dd></div>
         <div class="airtime-review-row"><dt>Network</dt><dd id="airtime-review-network"></dd></div>
@@ -184,7 +179,7 @@
         <div class="airtime-review-row"><dt>Service fee</dt><dd id="airtime-review-fee"></dd></div>
         <div class="airtime-review-row airtime-review-row--total"><dt>Total</dt><dd id="airtime-review-total"></dd></div>
       </dl>
-      <p class="airtime-dialog__notice"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Confirming creates a mock receipt only.</span></p>
+      <p class="airtime-dialog__notice"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Confirming creates your receipt.</span></p>
       <div class="airtime-dialog__actions">
         <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-confirm" type="button">
           <span class="ds-btn__label">Confirm top-up</span>

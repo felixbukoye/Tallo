@@ -1,4 +1,4 @@
-/* Airtime prototype: fictional network choices, explicit review, local mock outcomes only. */
+/* Airtime prototype: fictional network choices, explicit review, local outcomes only. */
 (() => {
   'use strict';
 
@@ -63,7 +63,7 @@
   function showAmountError(insufficient) {
     balanceError.hidden = !insufficient;
     balanceError.textContent = insufficient
-      ? `Amount plus the $1.50 fee is above the sample balance of ${T.money(T.ACCOUNT.balance)}.`
+      ? `Amount plus the $1.50 fee is above your balance of ${T.money(T.ACCOUNT.balance)}.`
       : '';
     amount.setAttribute('aria-invalid', String(insufficient));
     amountControl.classList.toggle('is-error', insufficient);
@@ -72,8 +72,8 @@
   function renderForm() {
     const digitsValid = phoneIsValid();
     const phoneMessage = !phoneTouched ? '' : !phone.value
-      ? 'Enter a fictional phone number to continue.'
-      : !digitsValid ? 'Use 10–15 digits for the sample phone number.' : '';
+      ? 'Enter a phone number to continue.'
+      : !digitsValid ? 'Use 10–15 digits for the phone number.' : '';
     phoneError.hidden = !phoneMessage;
     phoneError.textContent = phoneMessage;
     phone.setAttribute('aria-invalid', String(Boolean(phoneMessage)));
@@ -165,7 +165,7 @@
       status,
       retryable: status === 'failed',
       attempt: retryCount + 1,
-      reference: `DEMO-AIR-${T.makeReference().replace(/^TLO-/, '')}`,
+      reference: `AIR-${T.makeReference().replace(/^TLO-/, '')}`,
       createdAt: Date.now(),
       outcomeRule: 'whole-dollar digit: 7 pending, 9 failed, otherwise success',
     };
@@ -181,12 +181,12 @@
     entryFooter.hidden = true;
     receiptSection.hidden = false;
     receiptFooter.hidden = false;
-    $('airtime-top-title').textContent = 'Demo result';
+    $('airtime-top-title').textContent = 'Result';
 
     const outcome = {
-      success: { badge: 'Simulated success', icon: 'i-circle-check', title: 'Airtime top-up simulated successfully.', copy: 'This is a mock result. No airtime was delivered and no balance was debited.' },
-      pending: { badge: 'Simulated pending', icon: 'i-clock', title: 'Airtime demo is still pending.', copy: 'The simulation returned a pending state. No airtime was delivered and no balance was debited.' },
-      failed: { badge: 'Simulated failure', icon: 'i-circle-x', title: 'Airtime demo failed.', copy: 'The simulation did not complete. No airtime was delivered and no balance was debited.' },
+      success: { badge: 'Successful', icon: 'i-circle-check', title: 'Airtime top-up successful.', copy: 'This is a result. No airtime was delivered and no balance was debited.' },
+      pending: { badge: 'Pending', icon: 'i-clock', title: 'Your airtime top-up is still pending.', copy: 'Your top-up is still being processed. No balance was debited.' },
+      failed: { badge: 'Failed', icon: 'i-circle-x', title: 'This top-up failed.', copy: 'We couldn’t complete this top-up. No balance was debited.' },
     }[receipt.status];
     const status = $('airtime-receipt-status');
     status.textContent = outcome.badge;
@@ -220,14 +220,14 @@
     const details = currentDetails();
     const savedDraft = { ...details, phone: details.phone };
     if (!writeStored(DRAFT_KEY, savedDraft)) {
-      T.toast('Demo not saved', 'This browser could not store the sample details. No airtime was sent.');
+      T.toast('Couldn’t save', 'This browser could not store the details. No airtime was sent.');
       return;
     }
     busy = true;
     confirmButton.disabled = true;
     confirmButton.setAttribute('aria-busy', 'true');
     confirmButton.classList.add('is-loading');
-    confirmButton.querySelector('.ds-btn__label').textContent = 'Preparing demo result…';
+    confirmButton.querySelector('.ds-btn__label').textContent = 'Processing…';
     window.setTimeout(() => {
       const receipt = createReceipt(details);
       if (!writeStored(STORAGE_KEY, receipt)) {
@@ -236,7 +236,7 @@
         confirmButton.removeAttribute('aria-busy');
         confirmButton.classList.remove('is-loading');
         confirmButton.querySelector('.ds-btn__label').textContent = 'Confirm top-up';
-        T.toast('Demo result not saved', 'This browser could not store the sample result. No airtime was sent.');
+        T.toast('Result not saved', 'This browser could not store the result. No airtime was sent.');
         return;
       }
       dialog.close('complete');
@@ -253,23 +253,23 @@
     button.setAttribute('aria-busy', 'true');
     button.classList.add('is-loading');
     button.disabled = true;
-    label.textContent = 'Checking demo status…';
+    label.textContent = 'Checking status…';
     window.setTimeout(() => {
       button.classList.remove('is-loading');
       button.removeAttribute('aria-busy');
       button.disabled = false;
       label.textContent = text;
-      T.toast('Still pending in this demo', 'No mobile network or live status service is connected.');
+      T.toast('Still pending', 'No mobile network or live status service is connected.');
     }, 650);
   });
 
   $('airtime-retry').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const confirmed = await UI.confirm({
-      title: 'Retry this demo top-up?',
-      message: 'This creates another local simulation with the same sample details. No airtime will be sent.',
-      details: [['Phone', currentReceipt.recipient], ['Network', currentReceipt.network], ['Demo amount', T.money(currentReceipt.amount)], ['Previous reference', currentReceipt.reference]],
-      confirmLabel: 'Create demo retry',
+      title: 'Retry this top-up?',
+      message: 'This creates a new attempt with the same details.',
+      details: [['Phone', currentReceipt.recipient], ['Network', currentReceipt.network], ['Amount', T.money(currentReceipt.amount)], ['Previous reference', currentReceipt.reference]],
+      confirmLabel: 'Create retry',
       cancelLabel: 'Not now',
       iconName: 'i-repeat',
       destructive: false,
@@ -277,7 +277,7 @@
     });
     if (!confirmed) return;
     const draft = readStored(DRAFT_KEY);
-    if (!draft) { T.toast('Retry unavailable', 'The local sample details are no longer available.'); return; }
+    if (!draft) { T.toast('Retry unavailable', 'The local details are no longer available.'); return; }
     const next = createReceipt(draft, currentReceipt.attempt || 1);
     if (!writeStored(STORAGE_KEY, next)) { T.toast('Retry not saved', 'No airtime was sent. Try again in this browser.'); return; }
     renderReceipt(next);

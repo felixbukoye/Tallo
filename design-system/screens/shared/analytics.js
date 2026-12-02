@@ -1,5 +1,5 @@
 /* Shared analysis for the spending and activity screens.
-   Metrics use only the five transactions already present in the prototype ledger. */
+   Metrics use only the five transactions already present in Tallo ledger. */
 (() => {
   'use strict';
 
@@ -202,19 +202,19 @@
     }));
   }
 
-  // With only this short sample, no month is complete enough for reliable month-over-month claims.
+  // With only this short history, no month is complete enough for reliable month-over-month claims.
   function canCompareMonths() {
     return false;
   }
 
   function historyDisclosure(key) {
     const rows = key ? monthTransactions(key).filter(isPosted) : sortedTransactions();
-    if (!rows.length) return `No ${key ? monthLabel(key) + ' ' : ''}transactions appear in the available mock history.`;
+    if (!rows.length) return `No ${key ? monthLabel(key) + ' ' : ''}transactions appear in your history.`;
     const dates = rows.map((transaction) => transaction.date).sort();
     const dateRange = dates[0] === dates[dates.length - 1]
       ? formatDate(dates[0], { year: true })
       : `${formatDate(dates[0], { year: true })}–${formatDate(dates[dates.length - 1], { year: true })}`;
-    return `${rows.length} transaction${rows.length === 1 ? '' : 's'} in the available sample${key ? ` for ${monthLabel(key)}` : ''} (${dateRange}). This is not a complete monthly history.`;
+    return `${rows.length} transaction${rows.length === 1 ? '' : 's'} in your history${key ? ` for ${monthLabel(key)}` : ''} (${dateRange}). This is not a complete monthly history.`;
   }
 
   function historyRange() {

@@ -28,11 +28,6 @@
     <h1 class="app-h1">Pay your bills.</h1>
     <p class="app-lede bills-lede">Take care of your everyday payments in one place.</p>
 
-    <div class="bills-demo-note" role="note">
-      <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-      <p><strong>Demo only.</strong> No biller is connected and no payment is made.</p>
-    </div>
-
     <section aria-labelledby="bill-category-title">
       <div class="sect bills-section-head">
         <h2 class="app-h2" id="bill-category-title">Choose a category</h2>
@@ -57,22 +52,16 @@
           <span class="bill-category__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg></span>
           <span class="bill-category__copy"><span class="bill-category__name">Other supported bills</span><span class="bill-category__meta">Water and school fees</span></span>
           <svg class="ds-icon ds-icon--20 bill-category__arrow" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
-        </button>
-        <div class="bill-category bill-category--disabled" aria-disabled="true" aria-describedby="coming-soon-copy">
-          <span class="bill-category__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-clock"/></svg></span>
-          <span class="bill-category__copy"><span class="bill-category__name">More bill types</span><span class="bill-category__meta" id="coming-soon-copy">More bill types are coming soon</span></span>
-          <span class="bill-category__soon">Soon</span>
-        </div>
-      </div>
+        </button></div>
     </section>
 
     <section aria-labelledby="recent-billers-title">
       <div class="sect bills-section-head">
         <h2 class="app-h2" id="recent-billers-title">Recent billers</h2>
-        <span class="section-meta">Sample shortcuts</span>
+        <span class="section-meta">Recent</span>
       </div>
-      <p class="bills-section-copy">Sample billers with fictional references.</p>
-      <div class="recent-billers" id="recent-billers" aria-label="Recent demo billers"></div>
+      <p class="bills-section-copy">Billers you’ve paid recently.</p>
+      <div class="recent-billers" id="recent-billers" aria-label="Recent billers"></div>
     </section>
 
       </main>

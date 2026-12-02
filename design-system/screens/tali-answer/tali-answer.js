@@ -1,6 +1,6 @@
 /* Tali financial answer screen — prototype behaviour only, no backend.
 
-   Every figure is computed from the shared mock ledger (window.Tallo.TRANSACTIONS)
+   Every figure is computed from the shared ledger (window.Tallo.TRANSACTIONS)
    through window.TalloAnalytics, so the answer always matches Activity and Insights.
 
    Interactions:
@@ -35,7 +35,7 @@
     evidenceExpanded: false,
   };
 
-  /* ---------- data (computed from the sample ledger) ---------- */
+  /* ---------- data (computed from the transaction history) ---------- */
 
   // Token-driven bar tones. Index-mapped so bars stay on the brand palette.
   const BAR_TONES = ['var(--color-brand-primary)', 'var(--color-brand-coral)', 'var(--color-brand-primary-dark)', 'var(--color-pink-800)', 'var(--color-text-secondary)'];
@@ -164,7 +164,7 @@
     // Design-review state: ?state=insufficient previews the answer without data.
     const forcedEmpty = new URLSearchParams(window.location.search).get('state') === 'insufficient';
     if (!records.length || forcedEmpty) {
-      // Nothing recorded in the sample ledger for the reporting month.
+      // Nothing recorded in the transaction history for the reporting month.
       document.querySelector('.tali-summary').hidden = true;
       document.getElementById('breakdown').hidden = true;
       document.getElementById('values').hidden = true;

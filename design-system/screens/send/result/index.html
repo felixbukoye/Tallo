@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Demo transfer result · Tallo</title>
+  <title>Transfer result · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
   <link rel="stylesheet" href="/styles/motion.css">
@@ -17,7 +17,7 @@
 
   <header class="app-top">
     <div class="app-top__row">
-      <p class="app-top__title">Demo transfer result</p>
+      <p class="app-top__title">Transfer result</p>
     </div>
   </header>
 
@@ -33,15 +33,14 @@
     <p class="app-lede rcpt-copy" id="copy"></p>
 
     <!-- Receipt layout. Shared by all three variants; the variant sets the rows and actions. -->
-    <div class="auth-note auth-note--warning rcpt-note" id="demo-note"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-info"/></svg><p><strong>Prototype only.</strong> This local result is not a bank confirmation. No real money moved.</p></div>
 
-    <article class="rcpt" id="receipt" aria-label="Demo transfer receipt">
+    <article class="rcpt" id="receipt" aria-label="Transfer receipt">
       <dl class="rcpt__rows" id="rows"></dl>
     </article>
 
     <div class="auth-note auth-note--warning rcpt-note" id="pending-note" hidden>
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-clock"/></svg>
-      <p><strong>Demo state only</strong>This pending result is not connected to a bank and cannot confirm a real payment. No real transfer was made.</p>
+      <p><strong>Still processing</strong>We’ll update this result when the bank confirms it.</p>
     </div>
 
     <div class="auth-note auth-note--error rcpt-note" id="failed-note" hidden>
@@ -54,7 +53,7 @@
 
   <footer class="app__footer" id="actions"></footer>
 
-  <!-- Share sheet (mock, native-style). Options other than Copy details are not connected in this prototype. -->
+  <!-- Share sheet (mock, native-style). Options other than Copy details are not connected in this app. -->
   <div class="app-scrim" id="share-scrim" hidden></div>
   <section class="app-sheet" id="share" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
     <div class="ds-sheet__grabber" aria-hidden="true"></div>

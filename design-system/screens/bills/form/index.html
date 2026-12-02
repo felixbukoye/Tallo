@@ -20,27 +20,27 @@
         <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
       </a>
       <p class="app-top__title">Pay bills</p>
-      <span class="app-top__step">Demo</span>
+      <span class="app-top__step"></span>
     </div>
   </header>
 
   <main class="app__scroll bills-scroll">
     <h1 class="app-h1" id="bill-form-title">Pay your bill.</h1>
-    <p class="app-lede bills-lede" id="bill-form-copy">Choose a sample biller and enter a reference and amount.</p>
+    <p class="app-lede bills-lede" id="bill-form-copy">Choose a biller and enter a reference and amount.</p>
     <div class="bill-category-selected" id="selected-category"></div>
 
     <form class="bill-form" id="bill-form" novalidate>
       <section class="bill-form__section" aria-labelledby="provider-heading">
-        <h2 class="bill-form__section-title" id="provider-heading">Choose a sample biller</h2>
-        <div class="bill-providers" id="bill-providers" role="group" aria-label="Sample billers"></div>
+        <h2 class="bill-form__section-title" id="provider-heading">Choose a biller</h2>
+        <div class="bill-providers" id="bill-providers" role="group" aria-label="Billers"></div>
       </section>
 
       <div class="ds-field">
         <label class="ds-field__label" id="customer-label" for="customer-reference">Customer or account reference</label>
         <div class="ds-control" id="customer-control">
-          <input class="ds-input" id="customer-reference" name="customer-reference" type="text" inputmode="text" autocomplete="off" maxlength="32" placeholder="Enter a demo reference" aria-describedby="customer-hint">
+          <input class="ds-input" id="customer-reference" name="customer-reference" type="text" inputmode="text" autocomplete="off" maxlength="32" placeholder="Enter a reference" aria-describedby="customer-hint">
         </div>
-        <p class="ds-field__hint" id="customer-hint">Sample references begin with DEMO.</p>
+        <p class="ds-field__hint" id="customer-hint">Use the reference shown on your bill.</p>
       </div>
 
       <div class="ds-field">
@@ -50,11 +50,6 @@
           <input class="ds-input" id="bill-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amount-hint">
         </div>
         <p class="ds-field__hint" id="amount-hint">A $1.50 service fee is added at review.</p>
-      </div>
-
-      <div class="bill-mock-alert" role="note">
-        <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-        <span>Fictional biller data. Don't enter real account credentials.</span>
       </div>
       <p class="bill-form__error" id="bill-form-error" role="alert" hidden></p>
     </form>

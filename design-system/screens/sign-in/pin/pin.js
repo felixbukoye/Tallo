@@ -1,4 +1,4 @@
-/* Returning-user PIN screen. Demo only: the code is checked in memory and never stored. */
+/* Returning-user PIN screen. only: the code is checked in memory and never stored. */
 (() => {
   'use strict';
 
@@ -100,7 +100,7 @@
       status.textContent = '';
       renderDigits();
       if (failures >= MAX_ATTEMPTS) {
-        $('pin-error-copy').textContent = 'Sign-in is paused after three incorrect demo PIN attempts. Return to the phone step to restart this sample journey.';
+        $('pin-error-copy').textContent = 'Sign-in is paused after three incorrect attempts. Return to the phone step to restart this flow.';
         showErrorState();
         return;
       }
@@ -134,19 +134,19 @@
     let live = true;
     const copy = document.createElement('p');
     copy.className = 'tallo-sheet__description';
-    copy.textContent = 'This is a simulated device check. No fingerprint or face sensor is accessed.';
+    copy.textContent = 'Use your device’s fingerprint or face check to continue.';
     const notice = document.createElement('p');
     notice.className = 'tallo-sheet__description';
-    notice.textContent = 'Tap “Simulate success” to continue through the prototype.';
+    notice.textContent = 'Confirm to continue.';
     const simulate = document.createElement('button');
     simulate.className = 'ds-btn ds-btn--primary ds-btn--block';
     simulate.type = 'button';
-    simulate.textContent = 'Simulate success';
+    simulate.textContent = 'Continue';
     const cancel = document.createElement('button');
     cancel.className = 'ds-btn ds-btn--secondary ds-btn--block';
     cancel.type = 'button';
     cancel.textContent = 'Cancel';
-    const sheet = UI.openSheet({ title: 'Mock biometric check', eyebrow: 'Prototype only', iconName: 'i-fingerprint', content: copy, onClose: (approved) => {
+    const sheet = UI.openSheet({ title: 'Biometric check', eyebrow: 'Secure check', iconName: 'i-fingerprint', content: copy, onClose: (approved) => {
       if (approved) return;
       live = false;
       biometricPrompt = null;
@@ -175,7 +175,7 @@
         busy = false;
         status.textContent = '';
         renderDigits();
-        feedback.textContent = 'Biometric check wasn’t completed. Use your demo PIN instead.';
+        feedback.textContent = 'Biometric check wasn’t completed. Use your PIN instead.';
         feedback.hidden = false;
       }
     });
@@ -188,7 +188,7 @@
 
   const preview = params.get('state');
   if (preview === 'error') {
-    $('pin-error-copy').textContent = 'The demo sign-in could not be completed. Check your connection and try again.';
+    $('pin-error-copy').textContent = 'Sign-in couldn’t be completed. Check your connection and try again.';
     showErrorState();
   } else if (preview === 'success') {
     showSuccess();
@@ -198,7 +198,7 @@
     renderDigits();
     window.setTimeout(() => { busy = false; status.textContent = ''; renderDigits(); }, 900);
   } else if (countFailures() >= MAX_ATTEMPTS) {
-    $('pin-error-copy').textContent = 'Sign-in is paused after three incorrect demo PIN attempts. Return to the phone step to restart this sample journey.';
+    $('pin-error-copy').textContent = 'Sign-in is paused after three incorrect attempts. Return to the phone step to restart this flow.';
     showErrorState();
   } else {
     renderDigits();

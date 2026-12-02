@@ -122,5 +122,6 @@
 <script src="/screens/shared/system-states.js" defer></script>
 <script src="/screens/shared/motion.js" defer></script>
 <script src="tali-chat.js" defer></script>
+<script>document.body.classList.toggle('is-embedded', new URLSearchParams(window.location.search).get('embed') === '1');</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="Sign in to the Tallo prototype with your local demo PIN.">
+  <meta name="description" content="Sign in to Tallo with your PIN.">
   <title>Enter your PIN · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
@@ -28,11 +28,11 @@
   <section class="signin__intro signin-pin__intro" id="pin-entry">
     <span class="signin__eyebrow"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg> Secure sign in</span>
     <h1 class="signin__title" id="pin-title">Welcome back, Ada.</h1>
-    <p class="signin__lede" id="pin-copy">Enter your four-digit demo PIN to continue.</p>
+    <p class="signin__lede" id="pin-copy">Enter your four-digit PIN to continue.</p>
     <p class="signin-pin__identity" id="pin-identity"></p>
   </section>
 
-  <section class="signin-pin__entry" id="pin-entry-controls" aria-label="Enter demo PIN">
+  <section class="signin-pin__entry" id="pin-entry-controls" aria-label="Enter PIN">
     <div class="signin-pin__dots" id="pin-dots" role="img" aria-label="PIN, 0 of 4 digits entered">
       <span class="signin-pin__dot"></span><span class="signin-pin__dot"></span><span class="signin-pin__dot"></span><span class="signin-pin__dot"></span>
     </div>
@@ -50,7 +50,7 @@
   <section class="signin-pin__state" id="pin-error-state" aria-labelledby="pin-error-title" hidden>
     <span class="signin-pin__state-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-alert"/></svg></span>
     <h2 id="pin-error-title" tabindex="-1">We couldn’t sign you in.</h2>
-    <p id="pin-error-copy">The demo sign-in could not be completed. Check your connection and try again.</p>
+    <p id="pin-error-copy">Sign-in couldn’t be completed. Check your connection and try again.</p>
     <button class="ds-btn ds-btn--primary ds-btn--block" id="pin-retry" type="button">Try again</button>
     <a class="ds-btn ds-btn--secondary ds-btn--block" href="/screens/sign-in/index.html">Change phone number</a>
   </section>
@@ -58,11 +58,11 @@
   <section class="signin-pin__state signin-pin__success" id="pin-success-state" aria-labelledby="pin-success-title" hidden>
     <span class="signin-pin__state-icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-check"/></svg></span>
     <h2 id="pin-success-title" tabindex="-1">You’re signed in.</h2>
-    <p>This is a simulated sign-in to the Tallo prototype. No account service was contacted.</p>
+    <p>Use your PIN to sign in to Tallo.</p>
     <a class="ds-btn ds-btn--primary ds-btn--block" href="/screens/home/index.html">Continue to Tallo</a>
   </section>
 
-  <div class="signin__trust signin-pin__trust"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Prototype only. Demo PIN: 1234. PIN digits are never saved.</span></div>
+  <div class="signin__trust signin-pin__trust"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>PIN digits are never saved.</span></div>
 </main>
 <script src="/screens/shared/tallo.js"></script>
 <script src="/screens/shared/preferences.js"></script>

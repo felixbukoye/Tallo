@@ -77,7 +77,7 @@
     const days = A.recordedSpendByDate(selectedMonth);
     const max = Math.max(1, ...days.map((day) => day.amount));
     els.weeklyCaption.textContent = `Recorded spending by date · ${A.monthLabel(selectedMonth)}`;
-    els.weeklyChart.setAttribute('aria-label', 'Recorded spending by date in the available mock history');
+    els.weeklyChart.setAttribute('aria-label', 'Recorded spending by date in your history');
     els.weeklyChart.innerHTML = days.length ? days.map((day) => {
       const width = day.amount ? Math.max(3, day.amount / max * 100) : 0;
       return `
@@ -90,7 +90,7 @@
 
   function renderCategories() {
     const categories = A.categoryTotals(selectedMonth);
-    els.categoryCount.textContent = `${categories.length} ${categories.length === 1 ? 'category' : 'categories'} in sample`;
+    els.categoryCount.textContent = `${categories.length} ${categories.length === 1 ? 'category' : 'categories'} `;
     if (!categories.length) {
       els.categoryList.innerHTML = '<div class="analytics-empty analytics-empty--compact"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><p>No purchases for this month appear in the available history.</p></div>';
       return;

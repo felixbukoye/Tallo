@@ -1,4 +1,4 @@
-/* Receipt-style detail view for one transaction from the mock ledger. */
+/* Receipt-style detail view for one transaction from the ledger. */
 (() => {
   'use strict';
 

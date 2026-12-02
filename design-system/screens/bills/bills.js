@@ -1,4 +1,4 @@
-/* Bill category and recent-biller chooser. Every destination is a local mock form. */
+/* Bill category and recent-biller chooser. Every destination is a local form. */
 (() => {
   'use strict';
 
@@ -20,12 +20,12 @@
       const icon = category ? category.icon : 'i-receipt';
       const meta = biller.lastActivity
         ? `Last activity ${biller.lastActivity.date} · ${T.money(biller.lastActivity.amount)}`
-        : 'Sample saved biller · no payment history';
+        : 'Saved biller';
       return `
-        <button class="recent-biller" type="button" data-biller="${biller.id}" aria-pressed="false" aria-label="Choose demo biller ${biller.name}, ${biller.service}, reference ending ${B.maskReference(biller.demoReference).slice(-4)}">
+        <button class="recent-biller" type="button" data-biller="${biller.id}" aria-pressed="false" aria-label="Choose biller ${biller.name}, ${biller.service}, reference ending ${B.maskReference(biller.demoReference).slice(-4)}">
           <span class="recent-biller__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#${icon}"/></svg></span>
           <span class="recent-biller__main"><span class="recent-biller__name">${biller.name}</span><span class="recent-biller__meta">${biller.service} · ${B.maskReference(biller.demoReference)}</span><span class="recent-biller__activity">${meta}</span></span>
-          <span class="recent-biller__demo">Demo</span>
+          
           <svg class="ds-icon ds-icon--20 recent-biller__arrow" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
         </button>`;
     }).join('');

@@ -1,6 +1,6 @@
-/* Tali evidence screen — the sample records behind the saved answer.
+/* Tali evidence screen — the records behind the saved answer.
 
-   Categories and transactions are computed from the shared mock ledger
+   Categories and transactions are computed from the shared ledger
    (window.Tallo.TRANSACTIONS) through window.TalloAnalytics, so every figure
    matches Activity and Insights. Transaction rows open their transaction detail.
 
@@ -30,7 +30,7 @@
     transactionsExpanded: true,
   };
 
-  /* ---------- data (computed from the sample ledger) ---------- */
+  /* ---------- data (computed from the transaction history) ---------- */
 
   const BAR_TONES = ['var(--color-brand-primary)', 'var(--color-brand-coral)', 'var(--color-brand-primary-dark)', 'var(--color-pink-800)', 'var(--color-text-secondary)'];
 
