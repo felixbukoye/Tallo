@@ -436,36 +436,33 @@
   background: var(--color-surface-default);
   border-top: 1px solid var(--color-border-default);
 }
-.tabbar__indicator {
-  position: absolute;
-  top: 0;
-  left: calc(var(--i, 0) * 25% + 12.5% - 16px);
-  width: 32px;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--tone, var(--color-pink-600));
-  transition: left var(--motion-duration-screen) var(--motion-easing-decelerate);
-}
+/* Bottom navigation: inactive tabs are plain grey; the active tab is a filled
+   chip in its feature accent (data-tone), with white icon and label. The fill
+   replaces the old top indicator line. */
 .tabbar__item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
+  margin: 8px 6px;
   min-height: 44px;
+  padding: 6px 4px;
+  border-radius: var(--radius-full);
   color: var(--color-neutral-500);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   text-decoration: none;
-  transition: color 200ms var(--motion-easing-standard);
+  transition: background 200ms var(--motion-easing-standard), color 200ms var(--motion-easing-standard);
 }
-/* Each tab carries its feature accent (data-tone), so the icon keeps that
-   accent on every screen where it appears; the current tab shows it on its
-   label too. Screens without data-tone keep the brand pink. */
-.tabbar__item .ds-icon { color: var(--tone, var(--color-neutral-500)); }
-.tabbar__item[aria-current="page"] { color: var(--tone, var(--color-pink-600)); font-weight: 600; }
-.tabbar__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-md); }
+.tabbar__item .ds-icon { color: inherit; }
+.tabbar__item[aria-current="page"] {
+  background: var(--tone, var(--color-pink-600));
+  color: var(--color-neutral-0);
+  font-weight: 600;
+}
+.tabbar__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-full); }
 
 /* Toast host */
 .app-toast {
@@ -729,7 +726,7 @@
   .skel, .app-scrim, .app-sheet, .app-toast .ds-toast, .stg, .vcheck circle, .vcheck path { animation: none; }
   .stg { opacity: 1; transform: none; }
   .vcheck circle, .vcheck path { stroke-dashoffset: 0; }
-  .bal__value, .tabbar__indicator, .qa__icon, .key { transition: none; }
+  .bal__value, .qa__icon, .key { transition: none; }
 }
 
 /* Optional marker on a field label */
