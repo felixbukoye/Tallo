@@ -55,7 +55,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.airtime-network__input:checked + .airtime-network__card .airtime-network__identifier { background: var(--color-pink-100); color: var(--color-pink-700); }
+.airtime-network__input:checked + .airtime-network__card .airtime-network__identifier { background: var(--tone, var(--color-pink-600)); color: var(--color-text-inverse); }
 .airtime-network__name { flex: 1; min-width: 0; overflow: hidden; color: var(--color-text-primary); font-size: var(--type-body-sm-size); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .airtime-network__check { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--color-border-control); border-radius: var(--radius-full); color: transparent; font-size: 12px; font-weight: 700; }
 .airtime-network__input:checked + .airtime-network__card .airtime-network__check { border-color: var(--color-pink-600); background: var(--color-pink-600); color: var(--color-text-inverse); }

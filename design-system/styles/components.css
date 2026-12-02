@@ -1292,12 +1292,11 @@
    Modern pass: accents and surfaces
    ========================================================================== */
 
-/* A page sets data-tone once (on body). Its primary actions take that accent,
-   and disabled actions keep the neutral disabled fill. */
-[data-tone] .ds-btn--primary { --btn-bg: var(--tone); }
-[data-tone] .ds-btn--primary:hover:not(:disabled) { --btn-bg: color-mix(in srgb, var(--tone) 86%, #000); }
-[data-tone] .ds-btn--primary:active:not(:disabled) { --btn-bg: color-mix(in srgb, var(--tone) 72%, #000); }
-[data-tone] .ds-btn--primary:disabled, [data-tone] .ds-btn--primary.is-disabled { --btn-bg: var(--color-interactive-disabled-fill); }
+/* A page sets data-tone once (on body). Its icon tiles, field focus and links
+   take that accent — but primary actions always stay brand pink, so the main
+   button reads the same on every screen. Disabled actions keep the neutral
+   disabled fill. */
+
 
 /* Cards: white surface, soft lift, larger corners */
 .ds-card {

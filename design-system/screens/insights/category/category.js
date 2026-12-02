@@ -113,9 +113,11 @@
     els.back.href = `/screens/insights/index.html?month=${encodeURIComponent(selectedMonth)}`;
     els.monthLabel.textContent = A.monthLabel(selectedMonth);
     els.name.textContent = category.name;
-    els.icon.className = `category-icon category-icon--${category.tone}`;
+    els.icon.className = 'category-icon';
+    els.icon.dataset.tone = category.tone;
     els.icon.innerHTML = T.icon(category.icon, 20);
-    els.emptyIcon.className = `category-icon category-icon--${category.tone}`;
+    els.emptyIcon.className = 'category-icon';
+    els.emptyIcon.dataset.tone = category.tone;
     els.emptyIcon.innerHTML = T.icon(category.icon, 24);
     els.summary.textContent = `${details.count} recorded ${details.count === 1 ? 'purchase' : 'purchases'} in ${A.monthLabel(selectedMonth)} · so far`;
     els.total.textContent = money(total);

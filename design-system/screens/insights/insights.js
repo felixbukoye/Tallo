@@ -97,10 +97,10 @@
     }
     els.categoryList.innerHTML = categories.map((category) => `
       <a class="category-row" href="/screens/insights/category/index.html?category=${encodeURIComponent(category.slug)}&amp;month=${encodeURIComponent(selectedMonth)}" aria-label="${esc(category.name)}, ${T.money(category.amount)}, ${percent(category.share)} of recorded spending">
-        <span class="category-icon category-icon--${esc(category.tone)}">${T.icon(category.icon, 20)}</span>
+        <span class="category-icon" data-tone="${esc(category.tone)}">${T.icon(category.icon, 20)}</span>
         <span class="category-row__main">
           <span class="category-row__top"><span class="category-row__name">${esc(category.name)}</span><span class="category-row__amount">${T.money(category.amount)}</span></span>
-          <span class="category-row__bottom"><span class="category-row__share">${percent(category.share)} of recorded spend</span><span class="category-progress" role="meter" aria-label="${esc(category.name)} share of recorded spending" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${category.share.toFixed(1)}"><span class="category-progress__fill category-progress__fill--${esc(category.tone)}" style="--bar:${category.share}%"></span></span></span>
+          <span class="category-row__bottom"><span class="category-row__share">${percent(category.share)} of recorded spend</span><span class="category-progress" role="meter" aria-label="${esc(category.name)} share of recorded spending" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${category.share.toFixed(1)}"><span class="category-progress__fill" data-tone="${esc(category.tone)}" style="--bar:${category.share}%"></span></span></span>
         </span>
         <svg class="ds-icon ds-icon--20 category-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
       </a>`).join('');
