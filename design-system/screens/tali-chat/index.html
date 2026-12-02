@@ -52,18 +52,12 @@
           <circle cx="22" cy="12" r="2" fill="#FFFFFF"/>
         </svg>
       </div>
-      <p class="tali-greeting" id="tali-greeting">Hi Ada, I'm Tali.</p>
+      <p class="tali-greeting" id="tali-greeting">Hi Felix, I'm Tali.</p>
     </div>
 
     <div class="tali-skeleton-host" id="tali-skeleton" hidden></div>
 
-    <!-- FAQ: suggested questions, rendered by tali-chat.js -->
-    <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
-      <p class="tali-suggestions__label">Try asking:</p>
-      <div class="tali-suggestions__list" id="suggestions-list"></div>
-    </section>
-
-    <!-- Conversation area -->
+    <!-- Conversation area (the page scrolls as one) -->
     <div class="tali-conversation" id="conversation" role="region" aria-label="Conversation with Tali">
       <div class="tali-conversation__scroller" id="scroller">
         <!-- Messages injected here -->
@@ -72,28 +66,33 @@
 
     <!-- Thinking indicator (hidden by default) -->
     <div class="tali-thinking" id="thinking" hidden aria-live="polite">
-      <div class="tali-msg tali-msg--assistant">
-        <div class="tali-msg__bubble tali-thinking__bubble">
-          <span class="tali-thinking__dot"></span>
-          <span class="tali-thinking__dot"></span>
-          <span class="tali-thinking__dot"></span>
-          <span class="ds-visually-hidden">Tali is thinking</span>
-        </div>
+      <div class="tali-reply tali-thinking__bubble">
+        <span class="tali-thinking__dot"></span>
+        <span class="tali-thinking__dot"></span>
+        <span class="tali-thinking__dot"></span>
+        <span class="ds-visually-hidden">Tali is thinking</span>
       </div>
     </div>
 
-    <!-- Bottom input -->
-    <footer class="tali-input-footer">
-      <div class="tali-input-wrap">
-        <textarea class="tali-input" id="input" placeholder="Ask about your money" rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
-        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">
-          <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
-        </button>
-      </div>
-      <p class="tali-safety">Tali is read-only and can’t move money.</p>
-    </footer>
+    <!-- FAQ: suggested questions, rendered by tali-chat.js.
+         Sits after the conversation so the cards resurface below each answer. -->
+    <section class="tali-suggestions" id="suggestions" aria-label="Suggested questions">
+      <p class="tali-suggestions__label" id="suggestions-label">Try asking:</p>
+      <div class="tali-suggestions__list" id="suggestions-list"></div>
+    </section>
 
   </div>
+
+  <!-- Bottom input -->
+  <footer class="tali-input-footer">
+    <div class="tali-input-wrap">
+      <textarea class="tali-input" id="input" placeholder="Ask about your money" rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
+      <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">
+        <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-send"/></svg>
+      </button>
+    </div>
+    <p class="tali-safety">Tali is read-only and can’t move money.</p>
+  </footer>
 
 </div>
 

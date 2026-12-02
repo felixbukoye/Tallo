@@ -142,7 +142,7 @@
 .recurring-peek__link:hover { background: var(--color-interactive-hover); }
 .recurring-peek__link:active { background: var(--color-interactive-pressed); }
 .recurring-peek__link:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-.recurring-peek__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.recurring-peek__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-700)); }
 .recurring-peek__body { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: var(--space-4); }
 .recurring-peek__title { font-size: var(--type-body-sm-size); font-weight: 600; }
 .recurring-peek__meta { color: var(--color-text-secondary); font-size: var(--type-caption-size); }
@@ -274,7 +274,7 @@
 /* Transaction receipt and share sheet */
 .transaction-detail { padding-bottom: var(--space-24); }
 .receipt-hero { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); margin-top: var(--space-16); padding: var(--space-24) var(--space-16); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-surface-default); text-align: center; }
-.receipt-hero__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.receipt-hero__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-700)); }
 .receipt-hero__amount { margin: 0; color: var(--color-financial-negative); font-size: var(--type-display-lg-size); line-height: var(--type-display-lg-line); font-weight: 700; font-variant-numeric: tabular-nums; }
 .receipt-hero__amount.is-in { color: var(--color-success-600); }
 .receipt-hero__merchant { max-width: 100%; margin: 0; overflow-wrap: anywhere; color: var(--color-text-primary); font-size: var(--type-heading-component-size); font-weight: 600; }
@@ -306,7 +306,7 @@
 .share-list { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4); }
 .share-opt { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: 56px; padding: var(--space-8) var(--space-12); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-primary); font: inherit; text-align: left; cursor: pointer; }
 .share-opt:hover, .share-opt:focus-visible { background: var(--color-neutral-100); outline: none; }
-.share-opt__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.share-opt__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); }
 .share-opt__label { font-size: var(--type-body-size); font-weight: 600; }
 
 @media (max-width: 360px) {
