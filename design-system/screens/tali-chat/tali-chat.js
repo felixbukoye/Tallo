@@ -24,7 +24,9 @@
     privacy: $('privacy'),
     clear: $('clear'),
     suggestions: $('suggestions'),
+    suggestionsLabel: $('suggestions-label'),
     suggestionsList: $('suggestions-list'),
+    content: $('content'),
     conversation: $('conversation'),
     scroller: $('scroller'),
     thinking: $('thinking'),
@@ -41,6 +43,15 @@
     { q: 'Which subscriptions am I paying for?', icon: 'i-repeat', tone: 'blue' },
     { q: 'Am I spending more on food?', icon: 'i-utensils', tone: 'orange' },
   ];
+
+  // Reply states that carry a chip and a tinted card.
+  const REPLY_VARIANTS = ['action', 'support', 'insufficient', 'unavailable'];
+  const REPLY_CHIPS = {
+    action: 'Draft ready',
+    support: 'Support',
+    insufficient: 'Limited data',
+    unavailable: 'Needs attention',
+  };
 
   // ?state=tali-unavailable simulates a failed local reply so the retry path
   // can be reviewed. It never represents a real outage.
@@ -79,6 +90,7 @@
         kind: message.kind,
         time: typeof message.time === 'string' ? message.time.slice(0, 24) : '',
         actions: Array.isArray(message.actions) ? message.actions.map(safeAction).filter(Boolean).slice(0, 3) : [],
+        variant: REPLY_VARIANTS.includes(message.variant) ? message.variant : '',
       };
     }).filter(Boolean);
     if (!messages.length) return null;
@@ -122,35 +134,147 @@
   const dateLabel = (timestamp) => new Date(timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
-  function scrollToBottom() { els.scroller.scrollTop = els.scroller.scrollHeight; }
+  function scrollToBottom() { els.content.scrollTop = els.content.scrollHeight; }
+
+  /* Reply card: who answered, the answer with its figures accented, links out,
+     and copy/export tools. Built as a card rather than plain text so a reply
+     reads as a formatted answer. */
+  function buildReplyCard(text, time, options) {
+    const card = document.createElement('div');
+    card.className = 'tali-reply';
+
+    const head = document.createElement('div');
+    head.className = 'tali-reply__head';
+    const avatar = document.createElement('span');
+    avatar.className = 'tali-reply__avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.innerHTML = T.icon('i-sparkles', 16);
+    const name = document.createElement('span');
+    name.className = 'tali-reply__name';
+    name.textContent = 'Tali';
+    head.append(avatar, name);
+    if (options.variant && REPLY_CHIPS[options.variant]) {
+      const chip = document.createElement('span');
+      chip.className = 'tali-reply__chip';
+      chip.textContent = REPLY_CHIPS[options.variant];
+      head.appendChild(chip);
+    }
+    card.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className = 'tali-reply__body';
+    renderReplyBody(body, String(text));
+    card.appendChild(body);
+
+    const meta = document.createElement('div');
+    meta.className = 'tali-msg__meta';
+    meta.textContent = time;
+
+    const tools = document.createElement('div');
+    tools.className = 'tali-reply__tools';
+    tools.append(
+      makeReplyTool('i-copy', 'Copy reply', async () => {
+        const ok = await T.copyText(text);
+        if (window.TalloStates) window.TalloStates.copyFeedback(ok, 'Reply');
+        else if (ok) toast('Reply copied', 'It\u2019s on your clipboard.');
+      }),
+      makeReplyTool('i-download', 'Export reply', () => exportReply(text, options.question)),
+    );
+
+    const foot = document.createElement('div');
+    foot.className = 'tali-reply__foot';
+    foot.append(meta, tools);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function makeReplyTool(iconName, label, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tali-reply__tool';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.innerHTML = T.icon(iconName, 16);
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  // Money and percentages become accent figures; a reply that opens with an
+  // amount gets that amount as its headline figure, then short paragraphs.
+  const FIGURE_RE = /((?:\+\$|\u2212\$|\$)\d[\d,]*(?:\.\d{2})?|\d+(?:\.\d+)?%)/g;
+  function decorateText(value) {
+    return escapeHtml(value).replace(FIGURE_RE, '<span class="tali-reply__figure-inline">$1</span>');
+  }
+
+  function renderReplyBody(host, text) {
+    let rest = text;
+    const opening = rest.match(/^((?:\+\$|\u2212\$|\$)\d[\d,]*(?:\.\d{2})?)\s+([\s\S]*)$/);
+    if (opening) {
+      const figure = document.createElement('p');
+      figure.className = 'tali-reply__figure';
+      figure.textContent = opening[1];
+      host.appendChild(figure);
+      rest = opening[2];
+    }
+    const sentences = rest.split(/(?<=[.!?])\s+(?=[A-Z\u201c"(])/).filter(Boolean);
+    for (let i = 0; i < sentences.length; i += 2) {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'tali-reply__text';
+      paragraph.innerHTML = decorateText(sentences.slice(i, i + 2).join(' '));
+      host.appendChild(paragraph);
+    }
+  }
+
+  /* Export a reply as a text file so an answer can be kept or shared. */
+  function exportReply(text, question) {
+    const lines = ['Tallo \u00b7 Tali reply', `Exported ${dateLabel(Date.now())}`, ''];
+    if (question) lines.push(`You asked: ${question}`, '');
+    lines.push(text, '', 'This reply comes from a local prototype and is not financial advice.');
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `tallo-tali-reply-${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Reply exported', 'The reply was saved as a text file.');
+  }
 
   function addMessage(text, kind, options = {}) {
     const wrapper = document.createElement('div');
     wrapper.className = `tali-msg tali-msg--${kind}`;
-    if (options.variant) wrapper.classList.add(`tali-msg--${options.variant}`);
-    const bubble = document.createElement('div');
-    bubble.className = 'tali-msg__bubble';
-    bubble.textContent = text;
-    wrapper.appendChild(bubble);
-
+    const variant = REPLY_VARIANTS.includes(options.variant) ? options.variant : '';
+    if (variant) wrapper.classList.add(`tali-msg--${variant}`);
+    const time = options.time || now();
     const actions = (options.actions || []).map(safeAction).filter(Boolean);
-    if (actions.length) {
-      const actionRow = document.createElement('div');
-      actionRow.className = 'tali-msg__actions';
-      actions.forEach((action) => {
-        const link = document.createElement('a');
-        link.className = 'tali-msg__action';
-        link.href = action.href;
-        link.textContent = action.label;
-        actionRow.appendChild(link);
-      });
-      wrapper.appendChild(actionRow);
-    }
 
-    const meta = document.createElement('div');
-    meta.className = 'tali-msg__meta';
-    meta.textContent = options.time || now();
-    wrapper.appendChild(meta);
+    if (kind === 'assistant') {
+      const card = buildReplyCard(text, time, { variant, question: options.question });
+      if (actions.length) {
+        const actionRow = document.createElement('div');
+        actionRow.className = 'tali-msg__actions';
+        actions.forEach((action) => {
+          const link = document.createElement('a');
+          link.className = 'tali-msg__action';
+          link.href = action.href;
+          link.textContent = action.label;
+          actionRow.appendChild(link);
+        });
+        card.insertBefore(actionRow, card.querySelector('.tali-reply__foot'));
+      }
+      wrapper.appendChild(card);
+    } else {
+      const bubble = document.createElement('div');
+      bubble.className = 'tali-msg__bubble';
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+      const meta = document.createElement('div');
+      meta.className = 'tali-msg__meta';
+      meta.textContent = time;
+      wrapper.appendChild(meta);
+    }
 
     if (options.animate !== false) {
       wrapper.style.opacity = '0';
@@ -165,7 +289,7 @@
     scrollToBottom();
 
     if (options.persist !== false && currentConversation) {
-      currentConversation.messages.push({ text: String(text).slice(0, 3000), kind, time: meta.textContent, actions });
+      currentConversation.messages.push({ text: String(text).slice(0, 3000), kind, time, actions, variant });
       currentConversation.messages = currentConversation.messages.slice(-MAX_MESSAGES);
       saveConversation();
     }
@@ -179,8 +303,8 @@
      Retry control. Retrying re-runs the same question; without the simulated
      flag the second attempt succeeds. */
   function addUnavailableMessage(question) {
-    const text = 'Tali isn’t available right now. Your question wasn’t sent.';
-    const wrapper = addTaliMessage(text, [], 'unavailable');
+    const text = 'Tali isn\u2019t available right now. Your question wasn\u2019t sent.';
+    const wrapper = addTaliMessage(text, [], 'unavailable', { question });
     const retryRow = document.createElement('div');
     retryRow.className = 'tali-retry';
     const retry = document.createElement('button');
@@ -196,14 +320,15 @@
         showThinking(false);
         retryRow.remove();
         const reply = responseFor(question);
-        addTaliMessage(reply.text, reply.actions, reply.variant);
+        addTaliMessage(reply.text, reply.actions, reply.variant, { question });
         els.input.value = '';
         resizeTextarea();
         updateSendState();
+        resurfaceSuggestions();
       }, 900);
     });
     retryRow.appendChild(retry);
-    wrapper.insertBefore(retryRow, wrapper.querySelector('.tali-msg__meta'));
+    wrapper.querySelector('.tali-reply').insertBefore(retryRow, wrapper.querySelector('.tali-reply__foot'));
     return wrapper;
   }
 
@@ -212,6 +337,7 @@
     currentConversation.messages.forEach((message) => addMessage(message.text, message.kind, {
       time: message.time,
       actions: message.actions,
+      variant: message.variant,
       animate: false,
       persist: false,
     }));
@@ -245,6 +371,23 @@
     }
   });
 
+  /* The FAQ cards hide while a question is being answered and resurface below
+     the reply once it has been attended to. */
+  function hideSuggestions() {
+    els.suggestions.hidden = true;
+    els.suggestions.classList.remove('is-resurfaced');
+  }
+
+  function resurfaceSuggestions() {
+    const asked = currentConversation.messages.some((message) => message.kind === 'user');
+    els.suggestionsLabel.textContent = asked ? 'Or ask:' : 'Try asking:';
+    els.suggestions.hidden = false;
+    els.suggestions.classList.remove('is-resurfaced');
+    void els.suggestions.offsetWidth; // restart the rise so the cards read as new
+    els.suggestions.classList.add('is-resurfaced');
+    scrollToBottom();
+  }
+
   function renderSuggestions() {
     els.suggestionsList.replaceChildren();
     SUGGESTIONS.forEach(({ q: question, icon, tone }) => {
@@ -276,10 +419,8 @@
     els.input.value = '';
     resizeTextarea();
     updateSendState();
-    if (!state.historyEnabled) {
-      els.suggestions.hidden = true;
-      state.historyEnabled = true;
-    }
+    state.historyEnabled = true;
+    hideSuggestions();
     showThinking(true);
     responseTimer = window.setTimeout(() => {
       responseTimer = null;
@@ -287,10 +428,12 @@
       if (state.unavailableOnce) {
         state.unavailableOnce = false;
         addUnavailableMessage(text);
+        resurfaceSuggestions();
         return;
       }
       const response = responseFor(text);
-      addTaliMessage(response.text, response.actions, response.variant);
+      addTaliMessage(response.text, response.actions, response.variant, { question: text });
+      resurfaceSuggestions();
     }, 1400);
   }
 
@@ -600,8 +743,8 @@
     state.historyEnabled = false;
     state.cleared = true;
     try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Clear the visible chat even if storage is unavailable. */ }
-    els.suggestions.hidden = false;
     renderSuggestions();
+    resurfaceSuggestions();
     toast('Tali history cleared', 'Saved chats were removed.');
   }
 
@@ -625,7 +768,7 @@
       window.setTimeout(() => host.remove(), window.TalloMotion && window.TalloMotion.reduceMotion() ? 0 : 140);
     };
     host.querySelector('.ds-toast__close').addEventListener('click', remove);
-    $('content').appendChild(host);
+    document.querySelector('.prg').appendChild(host);
     window.setTimeout(remove, 4000);
   }
 
@@ -670,7 +813,7 @@
 
   function revealConversation() {
     els.skeleton.hidden = true;
-    els.suggestions.hidden = state.historyEnabled;
+    resurfaceSuggestions();
     els.conversation.hidden = false;
     els.footer.hidden = false;
     showThinking(false);

@@ -1,4 +1,4 @@
-/* Bill-payment demo screens — neutral, icon-led treatment matching the quick-action flows. */
+/* Bill-payment demo screens — accent icon tiles (data-tone blue) matching the quick-action flows. */
 .bills-scroll { padding-top: var(--space-16); padding-bottom: var(--space-32); }
 .bills-lede { margin: var(--space-8) 0 var(--space-16); }
 .bills-demo-note { display: flex; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-16); padding: var(--space-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-surface-muted); color: var(--color-text-secondary); }
@@ -31,7 +31,7 @@
 .bill-category:active { background: var(--color-interactive-pressed); transform: scale(0.99); }
 .bill-category:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .bill-category[aria-pressed="true"], .bill-category.is-selected { border-color: var(--color-border-selected); background: var(--color-pink-50); box-shadow: 0 0 0 1px var(--color-border-selected); }
-.bill-category__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.bill-category__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); }
 .bill-category__copy { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: var(--space-4); padding-top: var(--space-4); }
 .bill-category__name { color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; }
 .bill-category__meta { color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
@@ -49,7 +49,7 @@
 .recent-biller:active { background: var(--color-interactive-pressed); }
 .recent-biller:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .recent-biller[aria-pressed="true"], .recent-biller.is-selected { background: var(--color-interactive-selected); }
-.recent-biller__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.recent-biller__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); }
 .recent-biller__main { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 2px; }
 .recent-biller__name { overflow: hidden; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .recent-biller__meta, .recent-biller__activity { overflow: hidden; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); text-overflow: ellipsis; white-space: nowrap; }
@@ -59,7 +59,7 @@
 
 /* Provider selector and form details */
 .bill-category-selected { display: flex; align-items: center; gap: var(--space-8); width: fit-content; max-width: 100%; margin-top: var(--space-16); padding: var(--space-8) var(--space-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-surface-muted); color: var(--color-text-primary); font-size: var(--type-caption-size); font-weight: 600; }
-.bill-category-selected .ds-icon { color: var(--color-neutral-700); }
+.bill-category-selected .ds-icon { color: var(--tone, var(--color-neutral-700)); }
 .bill-category-selected__tag { padding: 1px var(--space-4); border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-text-secondary); font-size: 10px; line-height: 14px; }
 .bill-form { display: flex; flex-direction: column; gap: var(--space-20); margin-top: var(--space-20); }
 .bill-form__section { display: flex; flex-direction: column; gap: var(--space-8); }
@@ -69,7 +69,7 @@
 .bill-provider:hover { background: var(--color-interactive-hover); }
 .bill-provider:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .bill-provider[aria-pressed="true"] { border-color: var(--color-border-selected); background: var(--color-interactive-selected); box-shadow: 0 0 0 1px var(--color-border-selected); }
-.bill-provider__icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.bill-provider__icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); }
 .bill-provider__copy { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 2px; }
 .bill-provider__name { color: var(--color-text-primary); font-size: var(--type-body-sm-size); font-weight: 600; }
 .bill-provider__meta { color: var(--color-text-secondary); font-size: var(--type-caption-size); }
@@ -88,7 +88,7 @@
 /* Mock review and confirmation states */
 .bill-review-card { overflow: hidden; margin-top: var(--space-20); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-surface-default); }
 .bill-review-card__head { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); background: var(--color-surface-muted); }
-.bill-review-card__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.bill-review-card__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); }
 .bill-review-card__name { margin: 0; color: var(--color-text-primary); font-size: var(--type-body-size); font-weight: 600; }
 .bill-review-card__service { margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); }
 .bill-review-rows { margin: 0; padding: 0 var(--space-16); }

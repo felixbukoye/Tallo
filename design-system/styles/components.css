@@ -48,15 +48,17 @@
 .ds-icon--24 { width: var(--icon-size-24); height: var(--icon-size-24); stroke-width: var(--icon-stroke-24); }
 .ds-icon--32 { width: var(--icon-size-32); height: var(--icon-size-32); stroke-width: var(--icon-stroke-32); }
 
-/* Icon inside a container (tile / circle). Container is 40px by default. */
+/* Icon inside a container (tile / circle). Container is 40px by default.
+   On a page with data-tone the tile takes that accent; colour variants
+   (--success, --warning, …) keep their semantic colours. */
 .ds-icon-tile {
   display: inline-grid;
   place-items: center;
   width: var(--size-avatar);
   height: var(--size-avatar);
   border-radius: var(--radius-lg);
-  background: var(--color-neutral-100);
-  color: var(--color-neutral-700);
+  background: var(--tone-soft, var(--color-neutral-100));
+  color: var(--tone, var(--color-neutral-700));
   flex: none;
 }
 .ds-icon-tile--lg { width: var(--size-avatar-lg); height: var(--size-avatar-lg); }

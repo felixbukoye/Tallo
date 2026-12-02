@@ -60,7 +60,7 @@
 }
 .idv-option.is-selected:focus-within { box-shadow: 0 0 0 1px var(--color-pink-600), 0 0 0 4px var(--color-pink-100); }
 
-.idv-option__icon { background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.idv-option__icon { background: var(--color-pink-50); color: var(--color-pink-600); }
 .idv-option.is-selected .idv-option__icon { background: var(--color-pink-100); color: var(--color-pink-700); }
 
 .idv-option__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

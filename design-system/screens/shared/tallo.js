@@ -21,7 +21,7 @@
 
   /* ---------- configuration ---------- */
 
-  const USER = { firstName: 'Ada', initial: 'A', unread: 2 };
+  const USER = { firstName: 'Felix', initial: 'F', unread: 2 };
 
   const ACCOUNT = {
     name: 'Tallo Savings',
