@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Secure your account · Tallo</title>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="pin-setup.css">
+</head>
+<body class="ds-root prg-body">
+
+<div class="prg">
+
+  <div class="prg__content" id="content">
+
+    <!-- Top navigation: back + onboarding progress (step 3 of 4) -->
+    <header class="prg-nav">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back prg-nav__back" href="../welcome/index.html" aria-label="Back to welcome">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="prg-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4" aria-valuetext="Step 4 of 4">
+        <span class="ds-progress ds-progress--solid"><span class="ds-progress__bar" style="--value:100%"></span></span>
+      </div>
+    </header>
+
+    <div class="prg-intro">
+      <h1 class="prg-title" id="pin-heading">Secure your account.</h1>
+      <p class="prg-lede">Create a PIN you&rsquo;ll use to approve transactions.</p>
+    </div>
+
+    <!-- ==================== PIN ENTRY SECTION ==================== -->
+    <section id="pin-section">
+
+      <!-- Step 1: Create your PIN -->
+      <div class="pin-step" id="step-create">
+        <span class="pin-step__label">Create your PIN</span>
+        <form class="pin-form" id="form-create" novalidate>
+          <fieldset class="pin" id="pin-create-group">
+            <legend class="ds-visually-hidden">Create your PIN</legend>
+            <div class="pin__cells">
+              <input class="pin__cell" id="pin-create-0" data-i="0" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 1 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-create-1" data-i="1" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 2 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-create-2" data-i="2" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 3 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-create-3" data-i="3" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 4 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-create-4" data-i="4" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 5 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-create-5" data-i="5" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 6 of 6" maxlength="1">
+            </div>
+          </fieldset>
+          <div class="pin-status" id="pin-create-status" aria-live="polite">
+            <p class="pin-status__msg" id="pin-create-msg" aria-live="polite">
+              <svg class="ds-icon ds-icon--16" id="pin-create-msg-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
+              <span id="pin-create-msg-text">Set a 6-digit PIN.</span>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Confirm your PIN (shown after step 1 is complete) -->
+      <div class="pin-step" id="step-confirm" hidden>
+        <span class="pin-step__label">Confirm your PIN</span>
+        <form class="pin-form" id="form-confirm" novalidate>
+          <fieldset class="pin" id="pin-confirm-group">
+            <legend class="ds-visually-hidden">Confirm your PIN</legend>
+            <div class="pin__cells">
+              <input class="pin__cell" id="pin-confirm-0" data-i="0" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 1 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-confirm-1" data-i="1" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 2 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-confirm-2" data-i="2" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 3 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-confirm-3" data-i="3" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 4 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-confirm-4" data-i="4" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 5 of 6" maxlength="1">
+              <input class="pin__cell" id="pin-confirm-5" data-i="5" type="password" inputmode="numeric" autocomplete="off" aria-label="Digit 6 of 6" maxlength="1">
+            </div>
+          </fieldset>
+          <div class="pin-status" id="pin-confirm-status" aria-live="polite">
+            <p class="pin-status__msg" id="pin-confirm-msg" aria-live="polite">
+              <svg class="ds-icon ds-icon--16" id="pin-confirm-msg-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
+              <span id="pin-confirm-msg-text">Re-enter your PIN to confirm.</span>
+            </p>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- ==================== BIOMETRIC SECTION ==================== -->
+    <section id="bio-section" hidden>
+      <div class="bio-illustration" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="bio-illustration__svg">
+          <!-- Shield background -->
+          <path d="M100 12 C60 12 30 42 30 72 C30 95 45 120 70 135 C85 143 100 150 100 150 C100 150 115 143 130 135 C155 120 170 95 170 72 C170 42 140 12 100 12 Z" fill="var(--color-surface-muted)" stroke="var(--color-border-default)" stroke-width="2"/>
+          <!-- Fingerprint inside shield -->
+          <path d="M100 70 Q85 60 70 70 Q70 85 85 90 Q100 95 115 90 Q130 85 130 100 Q130 115 115 120 Q100 125 85 120 Q70 115 70 100 Q70 85 85 80 Q100 75 115 80 Q130 85 130 100" fill="none" stroke="var(--color-text-secondary)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="70" r="4" fill="var(--color-pink-600)"/>
+          <circle cx="85" cy="90" r="3" fill="var(--color-neutral-400)"/>
+          <circle cx="115" cy="90" r="3" fill="var(--color-neutral-400)"/>
+          <circle cx="100" cy="100" r="5" fill="var(--color-neutral-300)"/>
+          <!-- Sparkles -->
+          <path d="M140 55 L144 50 L140 45 L136 50 Z" fill="var(--color-pink-400)"/>
+          <path d="M60 145 L64 140 L60 135 L56 140 Z" fill="var(--color-pink-400)"/>
+          <path d="M155 160 L160 155 L155 150 L150 155 Z" fill="var(--color-pink-400)"/>
+        </svg>
+      </div>
+      <h2 class="bio-heading">Make signing in easier.</h2>
+      <p class="bio-lede">Use your fingerprint or face to securely access your account.</p>
+      <div class="bio-actions">
+        <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button" id="enable-biometrics">
+          <span class="ds-btn__label">Enable biometrics</span>
+        </button>
+        <button class="ds-btn ds-btn--ghost ds-btn--lg ds-btn--block" type="button" id="skip-biometrics">
+          <span class="ds-btn__label">Maybe later</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SUCCESS / DONE STATE ==================== -->
+    <section id="pin-done" hidden role="status" aria-live="polite">
+      <span class="ds-icon-tile ds-icon-tile--success ds-icon-tile--lg ds-icon-tile--circle" aria-hidden="true">
+        <svg class="ds-icon ds-icon--24"><use href="../../icons/sprite.svg#i-check"/></svg>
+      </span>
+      <h2 class="pin-done__title" id="pin-done-title" tabindex="-1">PIN created.</h2>
+      <p class="pin-done__lede">Your transaction PIN is ready.</p>
+    </section>
+
+  </div>
+
+  <div class="pin-toast" id="toast-host" aria-live="polite"></div>
+
+</div>
+
+<script src="pin-setup.js" defer></script>
+</body>
+</html>

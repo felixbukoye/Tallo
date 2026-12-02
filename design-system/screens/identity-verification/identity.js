@@ -16,7 +16,7 @@
 
   const DIGITS = 11;
   const CHECK_MS = 1800;
-  const NEXT_STEP_URL = '../next-step/index.html';
+  const NEXT_STEP_URL = '../pin-setup/index.html';
   const OUTCOME_DIGIT = { pending: '0', failed: '9' };
   const METHODS = {
     bvn: { noun: 'BVN', label: 'Bank Verification Number (BVN)', alt: 'nin' },
