@@ -173,6 +173,9 @@
   gap: var(--space-12);
 }
 .tali-evidence__txn {
+  display: block;
+}
+.tali-evidence__txn__link {
   display: flex;
   align-items: center;
   gap: var(--space-12);
@@ -180,20 +183,23 @@
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
     box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
   -webkit-tap-highlight-color: transparent;
 }
-.tali-evidence__txn:hover {
+.tali-evidence__txn__link:hover {
   border-color: var(--color-neutral-500);
   box-shadow: var(--shadow-xs);
 }
-.tali-evidence__txn:focus-visible { box-shadow: var(--shadow-focus); }
+.tali-evidence__txn__link:focus-visible { box-shadow: var(--shadow-focus); }
 .tali-evidence__txn__marker {
   width: 8px;
   height: 8px;
+  background: var(--color-brand-primary);
   border-radius: var(--radius-full);
   flex: none;
 }
@@ -271,4 +277,16 @@
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-sm);
   }
+}
+
+/* Empty ledger fallback (no recorded purchases for the period) */
+.tali-evidence__empty {
+  margin: 0;
+  padding: var(--space-16);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
 }

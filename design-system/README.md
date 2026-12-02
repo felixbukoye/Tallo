@@ -143,8 +143,8 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/otp-verification/`: sign-up demo code **`123456` verifies**; any other code is rejected; the code expires after 5 minutes and resend opens after 30 seconds. Registration does not share the returning-user PIN journey.
 - Design-review states on the OTP screen: append `?state=incomplete`, `?state=incorrect`, `?state=expired`, `?state=success` or `?state=countdown` to the URL.
 - `screens/identity-verification/`: choose BVN or NIN, enter the 11-digit number, then verify. Prototype rules: the **last digit** decides the outcome: ending in `0` shows pending, ending in `9` shows failed, any other digit verifies. Preview states: append `?state=selected`, `invalid`, `loading`, `pending`, `failed` or `success`.
-- `screens/privacy/`: placeholder for privacy information.
-- Sign-up flow: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4) → PIN setup. Returning sign-in: welcome → phone number → personalized greeting → demo PIN / simulated biometrics → Home.
+- `screens/privacy/`: short privacy information covering what the prototype stores locally, how the BVN/NIN entry is used and masked, Tali's transaction-data consent, and how to clear stored data. Linked from the identity-verification step.
+- Sign-up flow: welcome → phone registration (step 1 of 4) → OTP verification → identity verification (step 3 of 4) → PIN setup. The PIN you create is the same 4-digit demo PIN (`1234`) used for sign-in and transfer approval. Returning sign-in: welcome → phone number → personalized greeting → demo PIN / simulated biometrics → Home.
 
 ## Screens: home and Send Money
 
@@ -159,10 +159,11 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/shared/`: mock data and helpers (`tallo.js`), local preference storage (`preferences.js`), spending aggregations (`analytics.js`), shared confirmations and loading/empty UI (`ui.js`), the supporting system states (`system-states.js`), and the shared app shell (`app.css`). The transfer draft and idle-session timestamp are kept in `sessionStorage` for the tab; an idle timeout locks the current screen in place with a secure re-entry action.
 - `screens/bills/`: bill-category chooser, sample billers, editable demo reference/amount form, review and simulated confirmation. No utility, internet or cable provider is contacted; the result explicitly says no payment was made.
 - `screens/airtime/`: numeric phone entry, manual sample-network selection, quick amounts, balance validation, review dialog and mock receipt. No carrier lookup or airtime delivery occurs; the receipt says no airtime was sent or balance debited.
-- `screens/tali-chat/`: local sample replies require transaction-data consent; safety and unsupported-request responses are provided without claiming to validate activity or initiate payments. Conversations are saved only in this browser (`localStorage`, up to 40 chats / 80 messages each); reopen from Past chats or confirm before clearing all. No external AI service is connected. `?state=loading`, `fraud`, `uncertain`, `unavailable` and `insufficient` preview the corresponding sample states.
+- `screens/tali-chat/`: local sample replies require transaction-data consent; safety and unsupported-request responses are provided without claiming to validate activity or initiate payments. Asking Tali to send money or pay someone returns a prepared-draft action that opens `screens/tali-action/`; Tali never sends by itself. Conversations are saved only in this browser (`localStorage`, up to 40 chats / 80 messages each); reopen from Past chats or confirm before clearing all. No external AI service is connected. `?state=loading`, `fraud`, `uncertain`, `unavailable` and `insufficient` preview the corresponding sample states.
+- `screens/tali-action/`: a prepared transfer draft (recipient, masked account, amount) that hands off to the standard Send Money flow for review, authorization and approval. Cancel returns to the conversation.
+- `screens/tali-answer/` and `screens/tali-evidence/`: the saved "Where did my money go?" answer and its evidence. Every figure is computed from the shared sample ledger through `analytics.js`, so it matches Insights and Activity, and transaction rows open their transaction record. Follow-up chips continue in Tali chat with the question prefilled.
 - `screens/support/`: static safety guidance for suspected fraud and uncertain payments. It is not a live support channel; use independently verified official contact details, and never share PINs, passwords or one-time codes.
 - `screens/settings/`: account summary and grouped account, security, preference and app settings. Profile details and preferences are sample data stored in this browser; Tali transaction-data consent gates account-history replies, biometrics show their saved demo state, and idle sessions return to secure sign-in. Sign out is a local prototype action.
-- `screens/placeholder/`: stands in for destinations that are not designed yet, such as notifications beyond the settings prototype.
 
 ## Screens: spending insights and activity
 
@@ -173,7 +174,7 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/insights/trends/`: period selector with a clear insufficient-history state for full-month incoming, outgoing, net cash-flow and category comparisons. A contextual Tali entry remains available. Preview the empty state with `?state=empty`.
 - `screens/activity/`: searchable, date-grouped transaction history with date, category and money-in/out filters. Loading skeleton preview: `?state=loading`.
 - `screens/activity/transaction/`: receipt-style transaction detail, copy reference, share sheet and contextual Ask Tali. Account/card labels are shown generically; no full account number is exposed.
-- Spending, category and merchant figures describe only recorded mock activity, not a complete monthly total. Incoming amounts are labelled and green; outgoing amounts stay neutral/dark. Posted purchases and bills count as spending; transfers are excluded.
+- Spending, category and merchant figures describe only recorded mock activity, not a complete monthly total. Incoming amounts are labelled and green; outgoing amounts stay neutral/dark. Posted purchases and bills count as spending; transfers are excluded. The Metro Power bill is pending, so it is labelled pending everywhere (Home, Activity, transaction details, notifications) and is not counted in spending until it posts.
 
 ## Screens: transfer authorization, processing and receipt
 

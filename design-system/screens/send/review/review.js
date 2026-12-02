@@ -22,7 +22,7 @@
   $('sum-amount').textContent = T.money(amount);
   $('sum-fee').textContent = T.money(fee);
   $('sum-narr').textContent = draft.narration || 'Not added';
-  $('sum-eta').textContent = 'Not estimated · local demo only';
+  $('sum-eta').textContent = 'Not estimated (local demo)';
   $('sum-total').textContent = T.money(total);
 
   if (total > T.ACCOUNT.balance) {

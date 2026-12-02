@@ -1,0 +1,31 @@
+/* Privacy information — short prose sections under the standard prg chrome. */
+
+.prg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.prg-section:last-of-type {
+  border-bottom: 0;
+  margin-bottom: var(--space-40);
+}
+
+.prg-h2 {
+  margin: 0;
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  letter-spacing: var(--type-heading-section-tracking);
+  color: var(--color-text-primary);
+}
+
+.prg-copy {
+  margin: 0;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-secondary);
+}

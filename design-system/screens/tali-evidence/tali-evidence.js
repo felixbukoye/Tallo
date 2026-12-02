@@ -1,16 +1,19 @@
-/* Tali answer evidence screen — prototype behaviour only, no backend.
+/* Tali evidence screen — the sample records behind the saved answer.
+
+   Categories and transactions are computed from the shared mock ledger
+   (window.Tallo.TRANSACTIONS) through window.TalloAnalytics, so every figure
+   matches Activity and Insights. Transaction rows open their transaction detail.
 
    Interactions:
-   - Transaction rows open their transaction detail (stub toast in prototype).
-   - Back returns to the conversation.
-   - Data sections expand and collapse.
-   - Long lists scroll smoothly.
-   - Clear statement that these are actual mock account records, not invented examples.
+   - Category and transaction sections expand and collapse.
+   - Transaction rows navigate to the transaction detail screen.
 */
 
 (() => {
   'use strict';
 
+  const T = window.Tallo;
+  const A = window.TalloAnalytics;
   const $ = (id) => document.getElementById(id);
 
   const els = {
@@ -27,39 +30,32 @@
     transactionsExpanded: true,
   };
 
-  /* ---------- mock data (actual account records used in the answer) ---------- */
+  /* ---------- data (computed from the sample ledger) ---------- */
 
-  const CATEGORIES = [
-    { name: 'Food', amount: 980, pct: 40, color: '#DD2580' },
-    { name: 'Transport', amount: 612, pct: 25, color: '#D12A4D' },
-    { name: 'Bills', amount: 410, pct: 17, color: '#B80B60' },
-    { name: 'Subscriptions', amount: 248, pct: 10, color: '#840845' },
-    { name: 'Other', amount: 200, pct: 8, color: '#6B7280' },
-  ];
+  const BAR_TONES = ['var(--color-brand-primary)', 'var(--color-brand-coral)', 'var(--color-brand-primary-dark)', 'var(--color-pink-800)', 'var(--color-text-secondary)'];
 
-  const TRANSACTIONS = [
-    { merchant: 'SuperMart Grocers', date: '28 Dec', time: '14:20', amount: -85.00, category: 'Food', color: '#DD2580' },
-    { merchant: 'City Ride', date: '27 Dec', time: '08:15', amount: -12.50, category: 'Transport', color: '#D12A4D' },
-    { merchant: 'PowerCo Electric', date: '25 Dec', time: '09:00', amount: -110.00, category: 'Bills', color: '#B80B60' },
-    { merchant: 'StreamFlix', date: '24 Dec', time: '21:30', amount: -15.99, category: 'Subscriptions', color: '#840845' },
-    { merchant: 'GreenLeaf Cafe', date: '23 Dec', time: '13:05', amount: -24.00, category: 'Food', color: '#DD2580' },
-    { merchant: 'Metro Bus Pass', date: '22 Dec', time: '07:45', amount: -45.00, category: 'Transport', color: '#D12A4D' },
-    { merchant: 'QuickMart', date: '21 Dec', time: '18:40', amount: -38.50, category: 'Food', color: '#DD2580' },
-    { merchant: 'GymFlex Membership', date: '20 Dec', time: '06:00', amount: -35.00, category: 'Subscriptions', color: '#840845' },
-  ];
+  const month = A.REPORT_MONTHS[0];
+  const records = A.monthTransactions(month).filter(A.isSpending);
+  const categories = A.categoryTotals(month);
+  const total = records.reduce((sum, item) => sum + Math.abs(item.amount), 0);
 
   /* ---------- render ---------- */
 
   function renderCategories() {
-    CATEGORIES.forEach((cat) => {
+    if (!categories.length) {
+      els.categoriesList.innerHTML = '<li class="tali-evidence__empty">No recorded purchases for December 2026.</li>';
+      return;
+    }
+    categories.slice(0, 5).forEach((cat, index) => {
       const li = document.createElement('li');
       li.className = 'tali-evidence__category';
+      const pct = total ? Math.round((cat.amount / total) * 100) : 0;
       li.innerHTML = `
         <span class="tali-evidence__category__name">${escapeHtml(cat.name)}</span>
         <div class="tali-evidence__category__bar">
-          <div class="tali-evidence__category__bar__fill" style="background-color: ${cat.color}; width: 0;" data-pct="${cat.pct}"></div>
+          <div class="tali-evidence__category__bar__fill" style="background-color: ${BAR_TONES[index % BAR_TONES.length]}; width: 0;" data-pct="${pct}" role="presentation"></div>
         </div>
-        <span class="tali-evidence__category__pct">${cat.pct}% <span style="font-variant-numeric:tabular-nums;">${formatMoney(cat.amount)}</span></span>
+        <span class="tali-evidence__category__pct">${pct}% <span style="font-variant-numeric:tabular-nums;">${T.money(cat.amount)}</span></span>
       `;
       els.categoriesList.appendChild(li);
     });
@@ -71,48 +67,37 @@
   }
 
   function renderTransactions() {
-    TRANSACTIONS.forEach((txn) => {
+    if (!records.length) {
+      els.transactionsList.innerHTML = '<li class="tali-evidence__empty">No recorded purchases for December 2026.</li>';
+      return;
+    }
+    const back = encodeURIComponent('/screens/tali-evidence/index.html');
+    [...records].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount)).forEach((txn) => {
       const li = document.createElement('li');
-      li.className = 'tali-evidence__txn';
-      li.setAttribute('role', 'button');
-      li.setAttribute('tabindex', '0');
-      li.setAttribute('aria-label', `${txn.merchant}, ${formatMoney(Math.abs(txn.amount))}, ${txn.date}`);
+      li.className = 'tali-evidence__txn ds-press';
       li.innerHTML = `
-        <span class="tali-evidence__txn__marker" style="background-color:${txn.color}" aria-hidden="true"></span>
-        <div class="tali-evidence__txn__info">
-          <span class="tali-evidence__txn__merchant">${escapeHtml(txn.merchant)}</span>
-          <div class="tali-evidence__txn__meta">
-            <span>${escapeHtml(txn.date)}</span>
-            <span>${escapeHtml(txn.category)}</span>
+        <a class="tali-evidence__txn__link" href="/screens/activity/transaction/index.html?id=${encodeURIComponent(txn.id)}&amp;from=${back}"
+           aria-label="${escapeHtml(txn.merchant)}, ${T.money(Math.abs(txn.amount))}, ${A.formatDate(txn.date, { year: true })}, ${escapeHtml(txn.category)}">
+          <span class="tali-evidence__txn__marker" aria-hidden="true"></span>
+          <div class="tali-evidence__txn__info">
+            <span class="tali-evidence__txn__merchant">${escapeHtml(txn.merchant)}</span>
+            <div class="tali-evidence__txn__meta">
+              <span>${escapeHtml(A.formatDate(txn.date, { year: true }))}</span>
+              <span>${escapeHtml(txn.category)}</span>
+            </div>
           </div>
-        </div>
-        <span class="tali-evidence__txn__amount">-${formatMoney(Math.abs(txn.amount))}</span>
+          <span class="tali-evidence__txn__amount">−${T.money(Math.abs(txn.amount))}</span>
+        </a>
       `;
-      li.addEventListener('click', () => openTransactionDetail(txn));
-      li.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openTransactionDetail(txn);
-        }
-      });
       els.transactionsList.appendChild(li);
     });
   }
 
-  function formatMoney(n) {
-    return n.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-  }
-
   function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   /* ---------- interactions ---------- */
-
-  function openTransactionDetail(txn) {
-    // Stub: in a real app this opens the transaction detail screen.
-    toast('Transaction detail', `${txn.merchant} · ${formatMoney(Math.abs(txn.amount))} · ${txn.date}`);
-  }
 
   function toggleSection(toggleEl, bodyEl, key) {
     state[key] = !state[key];
@@ -130,29 +115,6 @@
     } else {
       bodyEl.hidden = !open;
     }
-  }
-
-  /* ---------- toast ---------- */
-
-  function toast(title, message) {
-    const host = document.createElement('div');
-    host.style.position = 'absolute';
-    host.style.left = 'var(--space-16)';
-    host.style.right = 'var(--space-16)';
-    host.style.bottom = 'max(var(--space-24), env(safe-area-inset-bottom))';
-    host.style.zIndex = 'var(--z-toast)';
-    host.innerHTML = `
-      <div class="ds-toast ds-toast--success" role="status">
-        <span class="ds-toast__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-circle-check"/></svg></span>
-        <div class="ds-toast__body"><span class="ds-toast__title"></span><span class="ds-toast__message"></span></div>
-        <button class="ds-btn ds-btn--icon ds-btn--ghost ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-x"/></svg></button>
-      </div>`;
-    host.querySelector('.ds-toast__title').textContent = title;
-    host.querySelector('.ds-toast__message').textContent = message;
-    const remove = () => host.remove();
-    host.querySelector('.ds-toast__close').addEventListener('click', remove);
-    document.getElementById('content').appendChild(host);
-    setTimeout(remove, 4000);
   }
 
   /* ---------- init ---------- */

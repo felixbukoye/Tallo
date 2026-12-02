@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../styles/components.css">
   <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="../phone-registration/phone-registration.css">
+  <link rel="stylesheet" href="privacy.css">
   <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root prg-body">
@@ -21,8 +22,28 @@
     </header>
     <div class="prg-intro">
       <h1 class="prg-title">Privacy information.</h1>
-      <p class="prg-lede">Placeholder screen. The full privacy information comes next.</p>
+      <p class="prg-lede">What this prototype stores, and how Tali uses it.</p>
     </div>
+
+    <section class="prg-section" aria-labelledby="privacy-stored-title">
+      <h2 class="prg-h2" id="privacy-stored-title">What is stored</h2>
+      <p class="prg-copy">Everything lives in this browser only. Your phone number, PIN, preferences and Tali chats never leave this device, and no account or server is contacted.</p>
+    </section>
+
+    <section class="prg-section" aria-labelledby="privacy-identity-title">
+      <h2 class="prg-h2" id="privacy-identity-title">Your identity details</h2>
+      <p class="prg-copy">The BVN or NIN you enter is used only to complete the simulated check. It stays masked on screen, is never displayed in full again, and is not saved when you leave the screen.</p>
+    </section>
+
+    <section class="prg-section" aria-labelledby="privacy-tali-title">
+      <h2 class="prg-h2" id="privacy-tali-title">Tali and your data</h2>
+      <p class="prg-copy">Tali reads only the sample transaction ledger to answer spending questions, and only while “Privacy and AI data consent” is on in Settings. Turn it off and Tali stops using transaction data everywhere.</p>
+    </section>
+
+    <section class="prg-section" aria-labelledby="privacy-reset-title">
+      <h2 class="prg-h2" id="privacy-reset-title">Clearing your data</h2>
+      <p class="prg-copy">Clearing this browser's site data removes every stored detail, including saved chats and preferences. Signing out in Settings also clears the current session.</p>
+    </section>
   </div>
 </div>
 <script src="/screens/shared/system-states.js" defer></script>

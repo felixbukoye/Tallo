@@ -63,7 +63,7 @@
   function showAmountError(insufficient) {
     balanceError.hidden = !insufficient;
     balanceError.textContent = insufficient
-      ? `Amount plus the $1.50 demo fee is above the sample balance of ${T.money(T.ACCOUNT.balance)}.`
+      ? `Amount plus the $1.50 fee is above the sample balance of ${T.money(T.ACCOUNT.balance)}.`
       : '';
     amount.setAttribute('aria-invalid', String(insufficient));
     amountControl.classList.toggle('is-error', insufficient);
@@ -184,9 +184,9 @@
     $('airtime-top-title').textContent = 'Demo result';
 
     const outcome = {
-      success: { badge: 'Simulated success', icon: 'i-circle-check', title: 'Airtime top-up simulated successfully.', copy: 'This is a mock result only. No airtime was delivered, no balance was debited, and no network was contacted.' },
-      pending: { badge: 'Simulated pending', icon: 'i-clock', title: 'Airtime demo is still pending.', copy: 'The local simulation returned a pending state. No airtime was delivered, no balance was debited, and no network was contacted.' },
-      failed: { badge: 'Simulated failure', icon: 'i-circle-x', title: 'Airtime demo failed.', copy: 'The local simulation did not complete. No airtime was delivered, no balance was debited, and no network was contacted.' },
+      success: { badge: 'Simulated success', icon: 'i-circle-check', title: 'Airtime top-up simulated successfully.', copy: 'This is a mock result. No airtime was delivered and no balance was debited.' },
+      pending: { badge: 'Simulated pending', icon: 'i-clock', title: 'Airtime demo is still pending.', copy: 'The simulation returned a pending state. No airtime was delivered and no balance was debited.' },
+      failed: { badge: 'Simulated failure', icon: 'i-circle-x', title: 'Airtime demo failed.', copy: 'The simulation did not complete. No airtime was delivered and no balance was debited.' },
     }[receipt.status];
     const status = $('airtime-receipt-status');
     status.textContent = outcome.badge;
@@ -235,7 +235,7 @@
         confirmButton.disabled = false;
         confirmButton.removeAttribute('aria-busy');
         confirmButton.classList.remove('is-loading');
-        confirmButton.querySelector('.ds-btn__label').textContent = 'Confirm mock purchase';
+        confirmButton.querySelector('.ds-btn__label').textContent = 'Confirm top-up';
         T.toast('Demo result not saved', 'This browser could not store the sample result. No airtime was sent.');
         return;
       }

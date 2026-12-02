@@ -31,7 +31,7 @@
 
       <div class="airtime-demo-note" role="note">
         <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg>
-        <p><strong>Prototype only.</strong> Sample networks are not connected. No airtime will be delivered. A whole-dollar amount ending in 7 shows pending, 9 shows failed, anything else shows success.</p>
+        <p><strong>Prototype only.</strong> No network is connected and no airtime is delivered. Sample outcome: whole-dollar amounts ending in 7 show pending, 9 show failed, anything else succeeds.</p>
       </div>
 
       <div class="ds-field airtime-phone-field">
@@ -46,7 +46,7 @@
 
       <fieldset class="airtime-network-fieldset" aria-describedby="airtime-network-hint">
         <legend class="app-h2">Network provider</legend>
-        <p class="airtime-section-hint" id="airtime-network-hint">No carrier lookup is available in this demo.</p>
+        <p class="airtime-section-hint" id="airtime-network-hint">Sample networks. No carrier lookup.</p>
         <div class="airtime-network-grid">
           <label class="airtime-network">
             <input class="airtime-network__input" type="radio" name="airtime-network" value="northstar" data-name="Northstar Mobile" data-code="NS">
@@ -103,7 +103,7 @@
           <span>Available balance</span>
           <strong id="airtime-balance"></strong>
         </div>
-        <p class="airtime-section-hint airtime-amount-hint" id="airtime-amount-hint">Choose a quick amount or enter your own. A $1.50 demo service fee appears in the total.</p>
+        <p class="airtime-section-hint airtime-amount-hint" id="airtime-amount-hint">A $1.50 service fee appears in the total.</p>
         <p class="airtime-field-error airtime-balance-error" id="airtime-balance-error" role="alert" hidden></p>
       </section>
 
@@ -116,8 +116,8 @@
           <div class="airtime-order-summary__row"><dt>Phone</dt><dd id="airtime-summary-phone"></dd></div>
           <div class="airtime-order-summary__row"><dt>Network</dt><dd id="airtime-summary-network"></dd></div>
           <div class="airtime-order-summary__row airtime-order-summary__row--amount"><dt>Airtime amount</dt><dd id="airtime-summary-amount"></dd></div>
-          <div class="airtime-order-summary__row"><dt>Demo service fee</dt><dd id="airtime-summary-fee"></dd></div>
-          <div class="airtime-order-summary__row airtime-order-summary__row--total"><dt>Demo total</dt><dd id="airtime-summary-total"></dd></div>
+          <div class="airtime-order-summary__row"><dt>Service fee</dt><dd id="airtime-summary-fee"></dd></div>
+          <div class="airtime-order-summary__row airtime-order-summary__row--total"><dt>Total</dt><dd id="airtime-summary-total"></dd></div>
         </dl>
       </section>
     </section>
@@ -128,7 +128,7 @@
         <span id="airtime-receipt-status">Demo result</span>
       </div>
       <h1 class="app-h1 airtime-receipt__title" id="airtime-receipt-title" tabindex="-1">Airtime top-up simulated.</h1>
-      <p class="app-lede airtime-receipt__lede" id="airtime-receipt-copy">This is a demo receipt only. No airtime was delivered, no balance was debited, and no network was contacted.</p>
+      <p class="app-lede airtime-receipt__lede" id="airtime-receipt-copy">Demo receipt only. No airtime was delivered and no balance was debited.</p>
 
       <article class="airtime-receipt-card" aria-label="Mock airtime receipt details">
         <div class="airtime-receipt-card__head">
@@ -141,14 +141,13 @@
         <dl class="airtime-receipt-card__rows">
           <div class="airtime-receipt-card__row"><dt>Phone number</dt><dd id="airtime-receipt-phone"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Airtime amount</dt><dd id="airtime-receipt-amount"></dd></div>
-          <div class="airtime-receipt-card__row"><dt>Demo charges</dt><dd id="airtime-receipt-fee"></dd></div>
-          <div class="airtime-receipt-card__row"><dt>Demo total</dt><dd id="airtime-receipt-total"></dd></div>
+          <div class="airtime-receipt-card__row"><dt>Service fee</dt><dd id="airtime-receipt-fee"></dd></div>
+          <div class="airtime-receipt-card__row"><dt>Total</dt><dd id="airtime-receipt-total"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Demo reference</dt><dd id="airtime-receipt-reference"></dd></div>
           <div class="airtime-receipt-card__row"><dt>Created</dt><dd id="airtime-receipt-created"></dd></div>
         </dl>
       </article>
-      <p class="airtime-receipt__fineprint">Do not use this screen as proof of a real top-up.</p>
-    </section>
+          </section>
   </main>
 
   <footer class="app__footer airtime-entry-footer" id="airtime-entry-footer">
@@ -157,7 +156,7 @@
     </button>
   </footer>
   <footer class="app__footer airtime-receipt-footer" id="airtime-receipt-footer" hidden>
-    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-retry" type="button" hidden>Retry mock top-up</button>
+    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-retry" type="button" hidden>Try again</button>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-check-status" type="button" hidden>
       <span class="ds-btn__label">Check demo status</span>
       <span class="ds-spinner" aria-hidden="true"></span>
@@ -182,13 +181,13 @@
         <div class="airtime-review-row"><dt>Phone number</dt><dd id="airtime-review-phone"></dd></div>
         <div class="airtime-review-row"><dt>Network</dt><dd id="airtime-review-network"></dd></div>
         <div class="airtime-review-row airtime-review-row--amount"><dt>Airtime amount</dt><dd id="airtime-review-amount"></dd></div>
-        <div class="airtime-review-row"><dt>Demo service fee</dt><dd id="airtime-review-fee"></dd></div>
-        <div class="airtime-review-row airtime-review-row--total"><dt>Demo total</dt><dd id="airtime-review-total"></dd></div>
+        <div class="airtime-review-row"><dt>Service fee</dt><dd id="airtime-review-fee"></dd></div>
+        <div class="airtime-review-row airtime-review-row--total"><dt>Total</dt><dd id="airtime-review-total"></dd></div>
       </dl>
-      <p class="airtime-dialog__notice"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Demo only. No airtime will be sent and no balance will change.</span></p>
+      <p class="airtime-dialog__notice"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg><span>Confirming creates a mock receipt only.</span></p>
       <div class="airtime-dialog__actions">
         <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="airtime-confirm" type="button">
-          <span class="ds-btn__label">Confirm mock purchase</span>
+          <span class="ds-btn__label">Confirm top-up</span>
           <span class="ds-spinner" aria-hidden="true"></span>
         </button>
         <button class="ds-btn ds-btn--secondary ds-btn--block" id="airtime-edit" type="button">Edit details</button>

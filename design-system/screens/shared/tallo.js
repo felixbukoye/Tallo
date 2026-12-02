@@ -81,7 +81,8 @@
     transaction({ id: 't2', merchantId: 'ledger-coffee', merchant: 'Ledger Coffee', category: 'Dining', icon: 'i-utensils', when: 'Yesterday, 7:42 PM', amount: -7.99, date: '2026-12-01', time: '7:42 PM' }),
     transaction({ id: 't3', merchantId: 'netflix', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Yesterday, 6:00 AM', amount: -15.49, date: '2026-12-01', time: '6:00 AM' }),
     transaction({ id: 't4', merchantId: 'northwind-refund', merchant: 'Northwind Refund', category: 'Income', icon: 'i-banknote', when: 'Nov 28, 11:20 AM', amount: 458.90, date: '2026-11-28', time: '11:20 AM' }),
-    transaction({ id: 't5', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM' }),
+    // Pending until it posts: not counted in Insights spending until then.
+    transaction({ id: 't5', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM', status: 'pending' }),
   ];
 
   /* ---------- mock account-name resolution ----------
