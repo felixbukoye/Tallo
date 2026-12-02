@@ -7,7 +7,9 @@
   <title>How much are you sending? · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app">
@@ -42,7 +44,8 @@
       <span class="ds-visually-hidden" id="amt-sr">No amount entered</span>
     </div>
 
-    <p class="amt__avail" style="margin-top: var(--space-8)">Available balance <strong id="avail">$24,850.00</strong></p>
+    <p class="amt__avail" style="margin-top: var(--space-8)">Sample balance <strong id="avail">$24,850.00</strong></p>
+    <p class="app-status">Prototype only. The balance and transfer details are mock data; no money moves.</p>
 
     <p class="ds-field__hint ds-field__hint--error" id="amt-error" role="alert" hidden style="justify-content:center; text-align:center; margin-top: var(--space-8)"></p>
 
@@ -86,6 +89,8 @@
 
 </div>
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/send/amount/amount.js"></script>
 </body>
 </html>

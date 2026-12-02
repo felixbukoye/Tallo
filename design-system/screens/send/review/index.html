@@ -7,7 +7,9 @@
   <title>Review your transfer · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app" id="app">
@@ -23,25 +25,25 @@
   </header>
 
   <main class="app__scroll">
-    <h1 class="app-h1">Review your transfer.</h1>
+    <h1 class="app-h1">Review the demo transfer.</h1>
 
     <section class="sum" aria-labelledby="sum-to">
       <div class="sum__to">
         <span class="av" id="sum-av" aria-hidden="true"></span>
         <div style="min-width:0">
-          <p class="sum__to-meta" id="sum-to">Sending to</p>
+          <p class="sum__to-meta" id="sum-to">Sample recipient</p>
           <p class="sum__to-name" id="sum-name"></p>
           <p class="sum__to-meta" id="sum-meta"></p>
         </div>
       </div>
 
-      <div class="sum__row"><span>Amount</span><span id="sum-amount"></span></div>
-      <div class="sum__row"><span>Transfer fee</span><span id="sum-fee"></span></div>
+      <div class="sum__row"><span>Demo amount</span><span id="sum-amount"></span></div>
+      <div class="sum__row"><span>Demo fee</span><span id="sum-fee"></span></div>
       <div class="sum__row"><span>Narration</span><span id="sum-narr"></span></div>
-      <div class="sum__row"><span>Arrival</span><span id="sum-eta"></span></div>
+      <div class="sum__row"><span>Mock arrival note</span><span id="sum-eta"></span></div>
 
       <div class="sum__total">
-        <p class="sum__total-label">Total debit from your account</p>
+        <p class="sum__total-label">Demo total (amount + fee)</p>
         <p class="sum__total-value" id="sum-total"></p>
       </div>
     </section>
@@ -50,7 +52,7 @@
 
     <p class="secure">
       <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg>
-      Check the details before you confirm.
+      Prototype only. No real account or payment service is connected; the next screen uses a mock PIN.
     </p>
   </main>
 
@@ -61,10 +63,14 @@
     <a class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--block" href="/screens/send/amount/index.html">
       <span class="ds-btn__label">Edit transfer</span>
     </a>
+    <button class="ds-btn ds-btn--ghost ds-btn--block" id="cancel-transfer" type="button">Cancel transfer</button>
   </footer>
 
 </div>
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/send/review/review.js"></script>
 </body>
 </html>

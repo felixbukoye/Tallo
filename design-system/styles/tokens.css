@@ -177,6 +177,14 @@
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --motion-duration-screen: 280ms;
+  --motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --motion-press-scale: 0.98;
+  --motion-press-scale-icon: 0.96;
+  --motion-distance-screen: 24px;
+  --motion-distance-sheet: 24px;
+  --motion-distance-rise: 8px;
+  --motion-stagger-step: 40ms;
   --z-base: 0;
   --z-sticky: 10;
   --z-tabbar: 20;

@@ -7,14 +7,16 @@
   <title>Welcome to Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="welcome.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root wlc-body">
 
 <main class="wlc">
 
   <!-- Brand -->
-  <header class="wlc__brand enter" style="--d:0ms">
+  <header class="wlc__brand enter" style="--i:0">
     <span class="wlc__mark" aria-hidden="true">
       <svg viewBox="0 0 40 40" width="40" height="40">
         <defs>
@@ -34,7 +36,7 @@
   </header>
 
   <!-- Illustration -->
-  <section class="wlc__hero enter" style="--d:120ms" aria-hidden="true">
+  <section class="wlc__hero enter" style="--i:3" aria-hidden="true">
     <svg class="wlc__art" viewBox="0 0 327 260" role="img" focusable="false">
       <defs>
         <linearGradient id="gCard" x1="0" y1="0" x2="1" y2="1">
@@ -114,12 +116,12 @@
 
   <!-- Copy -->
   <div class="wlc__copy">
-    <h1 class="wlc__title enter" style="--d:240ms">Banking that makes sense.</h1>
-    <p class="wlc__lede enter" style="--d:340ms">Send money, manage your spending and understand your finances with a little help from Tali.</p>
+    <h1 class="wlc__title enter" style="--i:5">Banking that makes sense.</h1>
+    <p class="wlc__lede enter" style="--i:6">Send money, manage your spending and understand your finances with a little help from Tali.</p>
   </div>
 
   <!-- Actions -->
-  <div class="wlc__actions enter" style="--d:440ms">
+  <div class="wlc__actions enter" style="--i:7">
     <a class="ds-btn ds-btn--gradient ds-btn--cta ds-btn--block" href="../phone-registration/index.html">
       <span class="ds-btn__label">Get started</span>
     </a>
@@ -129,11 +131,13 @@
   </div>
 
   <!-- Reassurance -->
-  <p class="wlc__privacy enter" style="--d:540ms">
+  <p class="wlc__privacy enter" style="--i:8">
     <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-lock"/></svg>
     Your data is encrypted and kept private.
   </p>
 
 </main>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 </body>
 </html>

@@ -56,7 +56,7 @@
   box-shadow: 0 0 0 3px var(--color-error-100);
 }
 .otp.is-error .otp__cell:focus { transform: none; }
-.otp.is-shake { animation: otp-shake 360ms var(--motion-easing-standard); }
+.otp.is-shake { animation: otp-shake var(--motion-duration-slow) var(--motion-easing-standard); }
 
 /* Successful verification: success border and tint */
 .otp.is-success .otp__cell {
@@ -110,7 +110,7 @@
   align-items: flex-start;
   gap: var(--space-16);
   margin-top: var(--space-40);
-  animation: otp-fade 240ms var(--motion-easing-decelerate);
+  animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
 }
 .otp-done .prg-title:focus { outline: none; }
 
@@ -126,7 +126,7 @@
   gap: var(--space-8);
   pointer-events: none;
 }
-.otp-toast .ds-toast { pointer-events: auto; animation: otp-fade 200ms var(--motion-easing-decelerate); }
+.otp-toast .ds-toast { pointer-events: auto; animation: ds-toast-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
 
 @keyframes otp-pop {
   0%   { transform: scale(0.92); }
@@ -140,12 +140,9 @@
   60%      { transform: translateX(-4px); }
   80%      { transform: translateX(4px); }
 }
-@keyframes otp-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .otp__cell, .otp__cell:focus { transform: none; transition: none; }
   .otp__cell.is-pop, .otp.is-shake, .otp-done, .otp-toast .ds-toast { animation: none; }
+  .otp__cell:focus { transform: none; }
 }

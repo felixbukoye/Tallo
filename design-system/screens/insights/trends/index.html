@@ -7,8 +7,10 @@
   <title>Your money over time · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
   <link rel="stylesheet" href="/screens/shared/analytics.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app" id="app">
@@ -70,7 +72,7 @@
     <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
     <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
     <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
-    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+    <a class="tabbar__item" href="/screens/settings/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
   </nav>
 
   <div class="app-scrim" id="month-scrim" hidden></div>
@@ -83,6 +85,8 @@
 </div>
 <script src="/screens/shared/tallo.js"></script>
 <script src="/screens/shared/analytics.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/insights/trends/trends.js" defer></script>
 </body>
 </html>

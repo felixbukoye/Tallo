@@ -7,8 +7,10 @@
   <title>Here's what I used · Tali · Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="../phone-registration/phone-registration.css">
   <link rel="stylesheet" href="tali-evidence.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root prg-body tali-body">
 
@@ -72,10 +74,12 @@
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-up"/></svg>
         </button>
       </div>
-      <div class="tali-evidence__section__body" id="categories-body">
-        <ul class="tali-evidence__category-list" id="categories-list">
-          <!-- Populated by JS -->
-        </ul>
+      <div class="tali-evidence__section__body ds-collapse" id="categories-body" data-open="true">
+        <div>
+          <ul class="tali-evidence__category-list" id="categories-list">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -87,10 +91,12 @@
           <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-up"/></svg>
         </button>
       </div>
-      <div class="tali-evidence__section__body" id="transactions-body">
-        <ul class="tali-evidence__txn-list" id="transactions-list">
-          <!-- Populated by JS -->
-        </ul>
+      <div class="tali-evidence__section__body ds-collapse" id="transactions-body" data-open="true">
+        <div>
+          <ul class="tali-evidence__txn-list" id="transactions-list">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -112,6 +118,9 @@
 
 </div>
 
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="tali-evidence.js" defer></script>
 </body>
 </html>

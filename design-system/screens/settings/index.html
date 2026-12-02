@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Manage your Tallo account, security, privacy and app preferences.">
+  <title>Settings · Tallo</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
+  <link rel="stylesheet" href="/screens/shared/app.css">
+  <link rel="stylesheet" href="/screens/settings/settings.css">
+  <script src="/screens/shared/nav-dir.js"></script>
+</head>
+<body class="ds-root app-body">
+<div class="app" id="app">
+  <header class="app-top">
+    <div class="app-top__row">
+      <a class="ds-btn ds-btn--icon ds-btn--ghost ds-back" href="/screens/home/index.html" aria-label="Back to home">
+        <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <p class="app-top__title">Settings</p>
+      <span class="app-top__step" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="app__scroll settings-scroll" id="settings-scroll">
+    <h1 class="app-h1 settings-title">Settings.</h1>
+
+    <section class="settings-profile" aria-label="Profile summary">
+      <div class="settings-profile__identity">
+        <span class="settings-profile__avatar" id="profile-avatar" aria-hidden="true">A</span>
+        <span class="settings-profile__copy">
+          <span class="settings-profile__name" id="profile-name">Ada</span>
+          <span class="settings-profile__phone" id="profile-phone">+234 801 ••• 5678</span>
+        </span>
+      </div>
+      <button class="settings-profile__account" type="button" data-sheet="account" aria-haspopup="dialog">
+        <span class="settings-profile__account-icon"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-wallet"/></svg></span>
+        <span>Account information</span>
+        <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+      </button>
+    </section>
+
+    <section class="settings-group" aria-labelledby="settings-account-title">
+      <h2 class="settings-group__title" id="settings-account-title">Account</h2>
+      <div class="settings-list">
+        <button class="settings-row" type="button" data-sheet="personal" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-user-round"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Personal information</span><span class="settings-row__description">Name and contact details</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row" type="button" data-sheet="account" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-wallet"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Account details</span><span class="settings-row__description">Your Tallo account information</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row" type="button" data-sheet="verification" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Verification status</span><span class="settings-row__description">Identity checks for this profile</span></span>
+          <span class="settings-row__status settings-row__status--demo">Demo verified</span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="settings-security-title">
+      <h2 class="settings-group__title" id="settings-security-title">Security</h2>
+      <div class="settings-list">
+        <button class="settings-row" type="button" data-sheet="pin" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-lock"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Change transaction PIN</span><span class="settings-row__description">Update how you approve transfers</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row" type="button" data-sheet="biometrics" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-fingerprint"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Biometric authentication</span><span class="settings-row__description">Fingerprint or face on this device</span></span>
+          <span class="settings-row__status" id="biometric-status">On</span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row" type="button" data-sheet="session" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-smartphone"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Device and session security</span><span class="settings-row__description" id="session-timeout-summary">Auto-lock after 5 minutes</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="settings-preferences-title">
+      <h2 class="settings-group__title" id="settings-preferences-title">Preferences</h2>
+      <div class="settings-list">
+        <button class="settings-row" type="button" data-sheet="notifications" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-bell"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Notifications</span><span class="settings-row__description">Choose which updates matter</span></span>
+          <span class="settings-row__status" id="notifications-status">On</span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <div class="settings-row settings-row--toggle">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Tali insights</span><span class="settings-row__description">Show spending notes on Home</span></span>
+          <label class="ds-switch settings-switch">
+            <input id="tali-insights-toggle" type="checkbox" role="switch" aria-label="Tali insights" aria-checked="true">
+            <span class="ds-switch__track"><span class="ds-switch__knob"></span></span>
+          </label>
+        </div>
+        <button class="settings-row" type="button" data-sheet="privacy" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-shield-check"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Privacy and AI data consent</span><span class="settings-row__description">Review Tali’s use of transaction data</span></span>
+          <span class="settings-row__status" id="ai-consent-status">Off</span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="settings-app-title">
+      <h2 class="settings-group__title" id="settings-app-title">App</h2>
+      <div class="settings-list">
+        <button class="settings-row" type="button" data-sheet="support" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-circle-help"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Help and support</span><span class="settings-row__description">Find help using Tallo</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row" type="button" data-sheet="legal" aria-haspopup="dialog">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-file-text"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Terms and privacy</span><span class="settings-row__description">How this prototype handles data</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+        <button class="settings-row settings-row--danger" type="button" id="signout-open">
+          <span class="settings-row__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-arrow-up-right"/></svg></span>
+          <span class="settings-row__body"><span class="settings-row__name">Sign out</span><span class="settings-row__description">End this session on this device</span></span>
+          <svg class="ds-icon ds-icon--20 settings-row__chevron" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <p class="settings-footnote">Settings are saved on this device for this prototype.</p>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <span class="tabbar__indicator" aria-hidden="true" style="--i:4"></span>
+    <a class="tabbar__item" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
+    <a class="tabbar__item" href="/screens/insights/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
+    <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
+    <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
+    <a class="tabbar__item" href="/screens/settings/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="settings-overlay" id="sheet-overlay" hidden>
+    <button class="settings-overlay__scrim" id="sheet-scrim" type="button" aria-label="Close settings details"></button>
+    <section class="settings-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <div class="settings-sheet__grabber" aria-hidden="true"></div>
+      <header class="settings-sheet__header">
+        <div class="settings-sheet__heading">
+          <p class="settings-sheet__eyebrow" id="sheet-kicker">Settings</p>
+          <h2 class="settings-sheet__title" id="sheet-title">Details</h2>
+        </div>
+        <button class="ds-btn ds-btn--icon ds-btn--ghost" id="sheet-close" type="button" aria-label="Close details"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-x"/></svg></button>
+      </header>
+      <div class="settings-sheet__content" id="sheet-content"></div>
+    </section>
+  </div>
+
+  <div class="app-toast" id="toast-host" aria-live="polite"></div>
+</div>
+<script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
+<script src="/screens/shared/preferences.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
+<script src="/screens/settings/settings.js" defer></script>
+</body>
+</html>

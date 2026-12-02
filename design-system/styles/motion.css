@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Tallo Design System — Motion
+   One motion language for every screen. This file is linked after tokens.css
+   and components.css, so its rules win over per-screen timing.
+
+   Principles
+   - Motion explains a change: where a screen came from, what a press did, or
+     what state a financial result is in. Nothing moves for decoration.
+   - Everything runs on the motion tokens. No one-off durations or curves.
+   - 120 ms acknowledges a press, 200 ms is the default change, 280 ms moves a
+     screen, 320 ms is reserved for larger surfaces and first-load entrances.
+   - Reduced-motion removes movement and keeps state changes legible.
+
+   Vocabulary
+     .ds-press            press feedback on any tappable element
+     .stg / --i           staggered entrance (delay = index × stagger-step)
+     .ds-screen           view-transition target for app screens
+     .ds-collapse         grid-based height transition for expand/collapse
+   ========================================================================== */
+
+:root {
+  /* Stagger delay = index × stagger-step. Set --i on a sibling, nothing else. */
+  --motion-stagger: calc(var(--i, 0) * var(--motion-stagger-step));
+}
+
+/* --------------------------------------------------------------------------
+   1. Press feedback
+   Press scales down through a token and returns on release. Only the
+   transform and colour change, so text never reflows.
+   -------------------------------------------------------------------------- */
+
+.ds-press {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    opacity var(--motion-duration-base) var(--motion-easing-standard);
+}
+.ds-press:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-duration-fast);
+}
+.ds-press:disabled,
+.ds-press[aria-disabled="true"] {
+  transform: none;
+  opacity: 1; /* Disabled styling is a colour change, never a fade out */
+}
+.ds-press--icon:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--motion-press-scale-icon));
+}
+
+/* --------------------------------------------------------------------------
+   2. Screen transitions
+   Forward navigation slides content in from the right, back navigation from
+   the left, and dashboard tabs fade. Browsers without the View Transitions
+   API simply swap the page, which is the same experience with no motion.
+   -------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-duration-screen);
+  animation-timing-function: var(--motion-easing-emphasized);
+  animation-fill-mode: both;
+}
+
+/* default: fade (dashboard sections, modals, state changes) */
+::view-transition-old(root) {
+  animation-name: ds-vt-fade-out;
+}
+::view-transition-new(root) {
+  animation-name: ds-vt-fade-in;
+}
+
+/* forward / back: horizontal slide, 24 px only, no zoom */
+html[data-nav="forward"]::view-transition-old(root) {
+  animation-name: ds-vt-slide-out-left;
+}
+html[data-nav="forward"]::view-transition-new(root) {
+  animation-name: ds-vt-slide-in-right;
+}
+html[data-nav="back"]::view-transition-old(root) {
+  animation-name: ds-vt-slide-out-right;
+}
+html[data-nav="back"]::view-transition-new(root) {
+  animation-name: ds-vt-slide-in-left;
+}
+
+/* The app chrome stays put while the content slides beneath it. */
+::view-transition-group(app-top),
+::view-transition-group(tabbar) {
+  animation: none;
+}
+
+@keyframes ds-vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ds-vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ds-vt-slide-in-right {
+  from { opacity: 0; transform: translateX(var(--motion-distance-screen)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-vt-slide-in-left {
+  from { opacity: 0; transform: translateX(calc(-1 * var(--motion-distance-screen))); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-vt-slide-out-left {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(calc(-1 * var(--motion-distance-screen))); }
+}
+@keyframes ds-vt-slide-out-right {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(var(--motion-distance-screen)); }
+}
+
+/* Fallback entrance for browsers without view transitions: the page rises
+   a token distance once, and the sticky chrome does not move. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-screen {
+    animation: ds-screen-enter var(--motion-duration-base) var(--motion-easing-decelerate) both;
+  }
+}
+@keyframes ds-screen-enter {
+  from { opacity: 0; transform: translateY(var(--motion-distance-rise)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Staggered entrance
+   .stg children fade and rise once, in order. Delay uses the stagger token,
+   so a five-row list takes 160 ms more than the first row, not a second.
+   -------------------------------------------------------------------------- */
+
+.stg {
+  animation: ds-rise-in var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  animation-delay: var(--motion-stagger);
+}
+
+@keyframes ds-rise-in {
+  from { opacity: 0; transform: translateY(var(--motion-distance-rise)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Expand / collapse
+   Height animates through grid-template-rows, so a hidden section can open
+   without a script measuring its pixel height. Content fades with it.
+   -------------------------------------------------------------------------- */
+
+.ds-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-duration-base) var(--motion-easing-standard);
+}
+.ds-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.ds-collapse[data-open="false"] {
+  grid-template-rows: 0fr;
+}
+.ds-collapse[data-open="false"] > * {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. State marks (transaction status)
+   Success draws its tick, failure shakes once, pending uses a slow ring that
+   does not compete with a spinner.
+   -------------------------------------------------------------------------- */
+
+@keyframes ds-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ds-shake {
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+  100% { transform: none; }
+}
+.ds-mark--draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ds-draw var(--motion-duration-slow) var(--motion-easing-standard) forwards;
+}
+.ds-mark--shake {
+  animation: ds-shake var(--motion-duration-base) var(--motion-easing-standard) both;
+}
+
+/* --------------------------------------------------------------------------
+   6. Charts
+   Bars grow from the baseline once and settle before the labels are read.
+   Only the width reveals: the figure beside each bar never animates, so the
+   value can be read at any moment. Each bar can step by its --i index.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-fill,
+  .category-progress__fill,
+  .tali-evidence__category__bar__fill,
+  .tali-breakdown__item__bar__fill {
+    animation: ds-grow-x var(--motion-duration-screen) var(--motion-easing-decelerate) both;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger-step));
+  }
+  @keyframes ds-grow-x {
+    from { width: 0; }
+    to { width: var(--bar, 0%); }
+  }
+
+  /* Labels follow the bar: a short rise, never a delayed reveal that would
+     hide a figure the user came to read. The figure itself is never animated. */
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced motion
+   Keep the state change, drop the movement. Everything ends in its final
+   position and full opacity.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(root) {
+    animation: none !important;
+  }
+  .ds-screen,
+  .stg,
+  .ds-mark--draw,
+  .ds-mark--shake {
+    animation: none !important;
+  }
+  .ds-press,
+  .ds-collapse,
+  .ds-collapse > * {
+    transition: none !important;
+  }
+  .ds-press:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+  /* Charts land at their final width with no reveal. */
+  .bar-fill,
+  .category-progress__fill,
+  .tali-evidence__category__bar__fill,
+  .tali-breakdown__item__bar__fill {
+    animation: none !important;
+    width: var(--bar, 0%);
+  }
+}

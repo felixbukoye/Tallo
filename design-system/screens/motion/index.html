@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Tallo motion system: durations, easing, transitions and microinteractions.">
+  <title>Motion · Tallo Design System</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
+  <link rel="stylesheet" href="/screens/motion/motion.css">
+  <script src="/screens/shared/nav-dir.js"></script>
+</head>
+<body class="ds-root motion-body">
+
+<header class="motion-hero">
+  <a class="ds-btn ds-btn--icon ds-btn--ghost" href="/index.html" aria-label="Back to design system docs">
+    <svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-left"/></svg>
+  </a>
+  <div>
+    <p class="motion-hero__eyebrow">Tallo Design System · Motion</p>
+    <h1>Motion language</h1>
+    <p class="motion-hero__lede">Every animation in Tallo explains a change: where a screen came from, that a press registered, or what a financial result means. Timing, distance and easing come from tokens, so the whole product moves as one.</p>
+  </div>
+</header>
+
+<main class="motion-main">
+
+  <section class="motion-section" aria-labelledby="tokens-title">
+    <h2 id="tokens-title">1 · Tokens</h2>
+    <p>Four durations and three curves cover every case. There are no one-off timings: if a new animation does not fit a token, it does not belong in the product.</p>
+    <div class="motion-table-wrap">
+      <table class="motion-table">
+        <caption class="ds-visually-hidden">Motion tokens and their use</caption>
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>duration-fast</code></td><td>120 ms</td><td>Press feedback, small colour and border changes, hint reveals</td></tr>
+          <tr><td><code>duration-base</code></td><td>200 ms</td><td>Default change: toasts, validation, switch, dialogs</td></tr>
+          <tr><td><code>duration-screen</code></td><td>280 ms</td><td>Whole-screen transitions, tab indicator, chart fills</td></tr>
+          <tr><td><code>duration-slow</code></td><td>320 ms</td><td>First-load entrances, drawn checkmarks, long lists</td></tr>
+          <tr><td><code>easing-standard</code></td><td>cubic-bezier(.2, 0, 0, 1)</td><td>Anything that changes in place</td></tr>
+          <tr><td><code>easing-decelerate</code></td><td>cubic-bezier(0, 0, .2, 1)</td><td>Anything arriving on screen</td></tr>
+          <tr><td><code>easing-accelerate</code></td><td>cubic-bezier(.4, 0, 1, 1)</td><td>Anything leaving the screen</td></tr>
+          <tr><td><code>press-scale</code></td><td>0.98</td><td>Buttons, rows, cards</td></tr>
+          <tr><td><code>press-scale-icon</code></td><td>0.96</td><td>Keypad, icon buttons, small targets</td></tr>
+          <tr><td><code>distance-screen</code></td><td>24 px</td><td>Horizontal slide between screens</td></tr>
+          <tr><td><code>distance-sheet</code></td><td>24 px</td><td>Bottom-sheet travel</td></tr>
+          <tr><td><code>distance-rise</code></td><td>8 px</td><td>Entrance rise for content, messages, rows</td></tr>
+          <tr><td><code>stagger-step</code></td><td>40 ms</td><td>Delay between siblings in an entrance</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="motion-note">Durations stay between 120 and 320 ms. Screen transitions are 280 ms, inside the 200–300 ms range the motion brief asks for; the 320 ms step is used only for first-load entrances that move nothing the user is already reading.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="screens-title">
+    <h2 id="screens-title">2 · Screen transitions</h2>
+    <p>Forward navigation slides the new screen in from the right. Back slides it in from the left. Dashboard tabs and settings destinations cross-fade, because they are siblings, not a stack. Bottom sheets rise, dialogs scale from 0.98, and nothing zooms.</p>
+    <div class="motion-demo-grid">
+      <div class="motion-demo">
+        <span class="motion-demo__label">Forward</span>
+        <div class="motion-stage" data-demo="forward"><div class="motion-stage__card">Next screen</div></div>
+        <p>24 px from the right, 280 ms, fade in together.</p>
+      </div>
+      <div class="motion-demo">
+        <span class="motion-demo__label">Back</span>
+        <div class="motion-stage" data-demo="back"><div class="motion-stage__card">Previous screen</div></div>
+        <p>24 px from the left. Direction matches the browser history, not the label.</p>
+      </div>
+      <div class="motion-demo">
+        <span class="motion-demo__label">Tab change</span>
+        <div class="motion-stage" data-demo="fade"><div class="motion-stage__card">Sibling section</div></div>
+        <p>Fade only. Siblings never slide over each other.</p>
+      </div>
+      <div class="motion-demo">
+        <span class="motion-demo__label">Bottom sheet</span>
+        <div class="motion-stage motion-stage--sheet" data-demo="sheet"><div class="motion-stage__sheet">Sheet</div></div>
+        <p>Rises 24 px with a dimmed backdrop, 200 ms.</p>
+      </div>
+    </div>
+    <p class="motion-note">Implemented with the View Transitions API in <code>styles/motion.css</code>; direction is set by <code>screens/shared/motion.js</code>. Browsers without support swap pages instantly and apply the 8 px DS entrance instead, so no one waits for an animation.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="controls-title">
+    <h2 id="controls-title">3 · Buttons and inputs</h2>
+    <p>Presses acknowledge instantly and release smoothly. Loading replaces the label with a ring in the same slot, and the button stops accepting input until the work finishes. Validation copy fades in with a 4 px rise; focus borders move from grey to pink over 200 ms.</p>
+    <div class="motion-demo-grid motion-demo-grid--controls">
+      <button class="ds-btn ds-btn--primary ds-btn--lg" type="button" data-demo="press">Press me</button>
+      <button class="ds-btn ds-btn--secondary ds-btn--lg" type="button" id="motion-loading-demo" data-demo="loading">
+        <span class="ds-btn__label">Loading button</span>
+        <span class="ds-spinner" aria-hidden="true"></span>
+      </button>
+      <button class="ds-btn ds-btn--primary ds-btn--lg" type="button" disabled>Disabled</button>
+      <div class="ds-field motion-field">
+        <label class="ds-field__label" for="motion-input">Amount</label>
+        <div class="ds-control"><input class="ds-input" id="motion-input" type="text" inputmode="decimal" placeholder="Enter an amount"></div>
+        <p class="ds-field__hint ds-field__hint--error" id="motion-hint" role="alert" hidden>Enter an amount above zero.</p>
+      </div>
+    </div>
+    <p class="motion-note">A second submit is ignored while a form is being handled. Disabled buttons fade into their disabled palette; their opacity never drops below 1, so labels stay readable.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="wallet-title">
+    <h2 id="wallet-title">4 · Wallet and transactions</h2>
+    <p>The balance hides and shows with a 120 ms fade; the figure is swapped while invisible, so digits never count up or down. Copying the account number confirms with a toast that slides in and leaves smoothly. Transaction rows press in place, and result marks draw: a tick for success, a single shake for failure, a slow pulse for pending.</p>
+    <div class="motion-demo-grid">
+      <div class="motion-demo motion-demo--result">
+        <span class="motion-demo__label">Success</span>
+        <svg class="rcpt-mark motion-mark" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="rcpt-mark__ring" cx="48" cy="48" r="44" pathLength="1"/>
+          <path class="rcpt-mark__tick" d="M30 49.5l12 12 24-26" pathLength="1"/>
+        </svg>
+        <p>Ring then tick draw once, 600 ms in total. Also used on the send result.</p>
+      </div>
+      <div class="motion-demo motion-demo--result">
+        <span class="motion-demo__label">Failed</span>
+        <span class="rcpt-icon rcpt-icon--failed" aria-hidden="true"><svg class="ds-icon ds-icon--32"><use href="/icons/sprite.svg#i-circle-x"/></svg></span>
+        <p>One 320 ms shake after the screen settles. Reduced motion removes it.</p>
+      </div>
+      <div class="motion-demo motion-demo--result">
+        <span class="motion-demo__label">Pending</span>
+        <span class="rcpt-icon rcpt-icon--pending" aria-hidden="true"><svg class="ds-icon ds-icon--32"><use href="/icons/sprite.svg#i-clock"/></svg></span>
+        <p>A quiet 2.4 s halo. No spinner, because nothing is being fetched.</p>
+      </div>
+    </div>
+    <p class="motion-note">Status is always written in words as well as shown by the mark and colour, so animation is never the only signal.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="charts-title">
+    <h2 id="charts-title">5 · Charts and insights</h2>
+    <p>Bars grow from their baseline in 280 ms, staggered by 40 ms. Figures are never animated: the value beside each bar can be read at any moment during the reveal. Changing the reporting period uses the same reveal on the new set.</p>
+    <div class="motion-chart" id="motion-chart">
+      <div class="motion-chart__row"><span>Groceries</span><div class="bar-track"><span class="bar-fill bar-fill--pink" style="--bar:64%"></span></div><strong>$64.00</strong></div>
+      <div class="motion-chart__row"><span>Dining</span><div class="bar-track"><span class="bar-fill bar-fill--pink" style="--bar:42%"></span></div><strong>$42.00</strong></div>
+      <div class="motion-chart__row"><span>Transport</span><div class="bar-track"><span class="bar-fill bar-fill--pink" style="--bar:28%"></span></div><strong>$28.00</strong></div>
+    </div>
+    <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" id="motion-chart-replay">Replay the reveal</button>
+  </section>
+
+  <section class="motion-section" aria-labelledby="tali-title">
+    <h2 id="tali-title">6 · Tali</h2>
+    <p>The Tali mark drifts 1 px on a six-second cycle — present, never distracting — and pauses while the thinking dots are on screen. New messages rise 8 px; evidence sections open and close by folding their height. Nothing Tali does ever blocks the content the user is already reading.</p>
+    <p class="motion-note">All Tali content is local sample data in this prototype. Motion never implies a live model is working.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="overlays-title">
+    <h2 id="overlays-title">7 · Sheets, dialogs and toasts</h2>
+    <p>Sheets rise from the bottom edge over a dimmed scrim; dialogs scale from <code>0.98</code> and fade; toasts slide up 12 px and leave along the same path. Dismissal is never a cut: the same tokens run in reverse, at the fast step, with an accelerating curve.</p>
+    <div class="motion-table-wrap">
+      <table class="motion-table">
+        <thead><tr><th>Surface</th><th>Enter</th><th>Dismiss</th></tr></thead>
+        <tbody>
+          <tr><td>Bottom sheet</td><td>200 ms rise, 24 px</td><td>Drag down past 110 px, or Close, then 120 ms exit</td></tr>
+          <tr><td>Dialog</td><td>200 ms scale 0.98 → 1 + fade</td><td>120 ms fade and scale down</td></tr>
+          <tr><td>Toast</td><td>200 ms rise, 12 px</td><td>160 ms fade, or 4 s auto-dismiss</td></tr>
+          <tr><td>Scrim</td><td>200 ms fade in</td><td>120 ms fade out</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="motion-note">Sheets can be dragged down by the grabber. The scrim dims a further 45% as the gesture approaches dismissal, and releasing early springs back on the standard curve. Under reduced motion the sheet follows the finger but snaps back or closes with no easing, and the scrim never animates.</p>
+  </section>
+
+  <section class="motion-section" aria-labelledby="a11y-title">
+    <h2 id="a11y-title">8 · Reduced motion</h2>
+    <p>With <code>prefers-reduced-motion: reduce</code>, transitions are removed rather than shortened: screens swap instantly, sheets and dialogs appear without travel, bars render at their final width, and the success mark appears already drawn. The pending halo and Tali idle drift stop; the processing ring slows to 2.8 s instead of disappearing, so the screen still shows that work is in progress.</p>
+    <p class="motion-note">No state is communicated by motion alone. Every animated element also has a text or shape cue, and nothing flashes or loops faster than 1 Hz.</p>
+  </section>
+
+</main>
+
+<footer class="motion-foot">
+  <p>Tallo Design System · Motion · Tokens in <code>tokens/tokens.json</code>, behaviour in <code>screens/shared/motion.js</code>.</p>
+</footer>
+
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
+<script src="/screens/motion/motion.js" defer></script>
+</body>
+</html>

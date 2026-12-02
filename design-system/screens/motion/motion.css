@@ -1,0 +1,204 @@
+/* Motion documentation page. Reuses the design-system components; only the
+   demo stages and page layout are new. */
+
+.motion-body { margin: 0; background: var(--color-surface-canvas); }
+.motion-hero {
+  display: flex;
+  gap: var(--space-16);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-32) var(--space-24) var(--space-16);
+}
+.motion-hero__eyebrow {
+  margin: 0 0 var(--space-8);
+  color: var(--color-pink-700);
+  font-size: var(--type-label-sm-size);
+  line-height: var(--type-label-sm-line);
+  font-weight: 700;
+  letter-spacing: var(--type-label-sm-tracking);
+  text-transform: uppercase;
+}
+.motion-hero h1 {
+  margin: 0;
+  font-size: var(--type-display-lg-size);
+  line-height: var(--type-display-lg-line);
+  font-weight: var(--type-display-lg-weight);
+  letter-spacing: var(--type-display-lg-tracking);
+  color: var(--color-text-primary);
+}
+.motion-hero__lede {
+  max-width: 64ch;
+  margin: var(--space-12) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+}
+
+.motion-main { max-width: 880px; margin: 0 auto; padding: 0 var(--space-24) var(--space-48); }
+.motion-section {
+  padding: var(--space-32) 0;
+  border-top: 1px solid var(--color-border-default);
+}
+.motion-section h2 {
+  margin: 0 0 var(--space-12);
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  color: var(--color-text-primary);
+}
+.motion-section p {
+  max-width: 72ch;
+  margin: 0 0 var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+.motion-section code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+  color: var(--color-text-primary);
+  font-size: 0.92em;
+}
+.motion-note {
+  padding: var(--space-12) var(--space-16);
+  border-left: 3px solid var(--color-pink-600);
+  background: var(--color-surface-default);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: var(--type-body-sm-size) !important;
+  line-height: var(--type-body-sm-line) !important;
+}
+
+.motion-table-wrap { overflow-x: auto; margin-bottom: var(--space-16); }
+.motion-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: var(--type-body-sm-size);
+}
+.motion-table th,
+.motion-table td {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+.motion-table th { color: var(--color-text-primary); font-weight: 600; background: var(--color-neutral-50); }
+.motion-table td { color: var(--color-text-secondary); }
+.motion-table td:first-child { color: var(--color-text-primary); white-space: nowrap; }
+.motion-table tr:last-child td { border-bottom: 0; }
+
+.motion-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-16);
+  margin: var(--space-16) 0 var(--space-20);
+}
+.motion-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+.motion-demo__label {
+  color: var(--color-text-primary);
+  font-size: var(--type-label-sm-size);
+  font-weight: 700;
+  letter-spacing: var(--type-label-sm-tracking);
+  text-transform: uppercase;
+}
+.motion-demo p { margin: 0 !important; font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.motion-stage {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-100);
+}
+.motion-stage__card {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--type-caption-size);
+}
+.motion-stage--sheet { display: flex; align-items: flex-end; }
+.motion-stage__sheet {
+  width: 100%;
+  padding: var(--space-12);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-size: var(--type-caption-size);
+}
+/* The demos replay the real keyframes on a loop, once every four seconds. */
+.motion-stage[data-demo="forward"] .motion-stage__card { animation: motion-slide-right 280ms var(--motion-easing-emphasized) both; }
+.motion-stage[data-demo="back"] .motion-stage__card { animation: motion-slide-left 280ms var(--motion-easing-emphasized) both; }
+.motion-stage[data-demo="fade"] .motion-stage__card { animation: motion-fade 200ms var(--motion-easing-standard) both; }
+.motion-stage[data-demo="sheet"] .motion-stage__sheet { animation: motion-rise 200ms var(--motion-easing-decelerate) both; }
+.motion-stage[data-replay="true"] .motion-stage__card,
+.motion-stage[data-replay="true"] .motion-stage__sheet { animation-play-state: running; }
+
+@keyframes motion-slide-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes motion-slide-left { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes motion-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes motion-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.motion-demo-grid--controls { align-items: start; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.motion-field { grid-column: 1 / -1; }
+
+.motion-demo--result { align-items: center; text-align: center; }
+.motion-mark { width: 72px; height: 72px; }
+.motion-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: var(--space-8) 0 var(--space-16);
+  padding: var(--space-20);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+.motion-chart__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--type-body-sm-size);
+  color: var(--color-text-secondary);
+}
+.motion-chart__row strong { color: var(--color-text-primary); font-variant-numeric: tabular-nums; text-align: right; }
+
+.motion-foot {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-24);
+  border-top: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--type-caption-size);
+}
+
+@media (max-width: 520px) {
+  .motion-hero { padding: var(--space-24) var(--space-16) var(--space-8); }
+  .motion-main { padding: 0 var(--space-16) var(--space-32); }
+  .motion-chart__row { grid-template-columns: 76px minmax(0, 1fr) 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-stage__card,
+  .motion-stage__sheet { animation: none; }
+}

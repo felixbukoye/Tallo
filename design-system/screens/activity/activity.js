@@ -6,6 +6,7 @@
   const T = window.Tallo;
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
+  const previewEmpty = params.get('state') === 'empty';
   const recurringIds = new Set(A.recurringPayments().map((item) => item.id));
   const dateOptions = [...new Set(T.TRANSACTIONS.map(A.monthKey))].sort().reverse();
   const categoryOptions = [...new Set([...A.CATEGORIES.map((item) => item.name), 'Income', 'Transfer'])];
@@ -40,8 +41,11 @@
     dataNote: $('activity-data-note'),
     list: $('activity-list'),
     empty: $('activity-empty'),
+    emptyTitle: $('activity-empty-title'),
     emptyCopy: $('activity-empty-copy'),
     clearFilters: $('clear-filters'),
+    clearSearch: $('clear-search'),
+    emptyIcon: document.querySelector('.activity-empty__icon use'),
     skeleton: $('activity-skeleton'),
     sheet: $('filter-sheet'),
     scrim: $('filter-scrim'),
@@ -99,7 +103,8 @@
 
   function matchingTransactions() {
     const query = state.search.trim().toLowerCase();
-    return A.sortedTransactions(T.TRANSACTIONS.filter((transaction) => {
+    const source = previewEmpty ? [] : T.TRANSACTIONS;
+    return A.sortedTransactions(source.filter((transaction) => {
       if (state.date !== 'all' && A.monthKey(transaction) !== state.date) return false;
       if (state.category !== 'all' && transaction.category.toLowerCase() !== state.category.toLowerCase()) return false;
       if (state.type === 'in' && transaction.amount <= 0) return false;
@@ -153,9 +158,17 @@
     els.list.hidden = transactions.length === 0;
     els.empty.hidden = transactions.length > 0;
     if (!transactions.length) {
-      els.emptyCopy.textContent = state.search
-        ? `No results for “${state.search}”. Try a different search or remove a filter.`
-        : 'Try another search or remove a filter to see more activity.';
+      const showHistoryEmpty = previewEmpty && !state.search;
+      els.emptyTitle.textContent = showHistoryEmpty ? 'No transactions yet' : 'No matching transactions';
+      els.emptyCopy.textContent = showHistoryEmpty
+        ? 'This is an empty mock-history preview. It does not represent a real account balance or activity.'
+        : state.search
+          ? `No results for “${state.search}”. Try a different search or remove a filter.`
+          : 'Try another search or remove a filter to see more activity.';
+      els.clearFilters.textContent = showHistoryEmpty ? 'Back to Home' : 'Clear filters';
+      // The search-specific action only appears when a query caused the gap.
+      els.clearSearch.hidden = !state.search || showHistoryEmpty;
+      if (els.emptyIcon) els.emptyIcon.setAttribute('href', `/icons/sprite.svg#${showHistoryEmpty ? 'i-receipt' : 'i-search'}`);
     } else {
       renderList(transactions);
     }
@@ -232,7 +245,14 @@
     render();
     els.search.focus();
   });
+  els.clearSearch.addEventListener('click', () => {
+    state.search = '';
+    els.search.value = '';
+    render();
+    els.search.focus();
+  });
   els.clearFilters.addEventListener('click', () => {
+    if (previewEmpty && !state.search) { window.location.href = '/screens/home/index.html'; return; }
     state.date = 'all';
     state.category = 'all';
     state.type = 'all';

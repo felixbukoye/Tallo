@@ -7,7 +7,9 @@
   <meta name="description" content="Mobile fintech wallet and payments design system: tokens, foundations and reusable UI components.">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="styles/docs.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root">
 
@@ -36,7 +38,7 @@
         <a href="#s-08"><span class="num">08</span>Iconography</a>
       </div>
       <div class="doc-nav__group">
-        <div class="doc-nav__label">Components</div>
+        <div class="doc-nav__label">Components &amp; systems</div>
         <a href="#s-09"><span class="num">09</span>Buttons</a>
         <a href="#s-10"><span class="num">10</span>Inputs &amp; form controls</a>
         <a href="#s-11"><span class="num">11</span>Cards &amp; containers</a>
@@ -47,6 +49,7 @@
         <a href="#s-16"><span class="num">16</span>Modals &amp; overlays</a>
         <a href="#s-17"><span class="num">17</span>Feedback &amp; system states</a>
         <a href="#s-18"><span class="num">18</span>Variants &amp; state specs</a>
+        <a href="#s-19"><span class="num">19</span>Motion</a>
       </div>
     </div>
   </aside>
@@ -1496,6 +1499,69 @@
       </div>
     </section>
 
+      <div class="doc-sub"><h3>Supporting system states</h3><p>Reusable fragments that any screen can request from <code>screens/shared/system-states.js</code>. They appear in context and never replace the whole app.</p></div>
+      <div class="doc-grid doc-grid--2">
+        <div class="doc-spec">
+          <table class="doc-table doc-table--compact">
+            <thead><tr><th>State</th><th>Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Network banner</td><td>Compact strip under the top bar, in the normal flow so nothing is covered. Installed by <code>system-states.js</code> on every screen; retains entered values, offers Retry and dismiss. 200 ms in, 120 ms out.</td></tr>
+              <tr><td>Expired session</td><td>In-place lock screen: explanation, secure “Sign in again”, link back to Welcome. Background content becomes inert.</td></tr>
+              <tr><td>Loading skeletons</td><td>Home, transactions, Insights, notifications and Tali replies each have a shape-matched skeleton.</td></tr>
+              <tr><td>Generic error</td><td>What happened, that nothing was charged, Retry and an optional way back. One component (<code>UI.showError</code>) everywhere.</td></tr>
+              <tr><td>Empty search</td><td>Echoes the query, explains the sample limits, and offers a clear-search action.</td></tr>
+              <tr><td>Empty history</td><td>Receipt icon, friendly copy, and a route back to Home. Visually distinct from a filtered empty result.</td></tr>
+              <tr><td>Copy feedback</td><td>One toast wording for account numbers, references and receipts, with a clipboard-failure fallback.</td></tr>
+              <tr><td>Insights paused</td><td>Financial insights off in Settings or Tali privacy swaps the Insights Tali card for a labelled explanation; recorded history stays visible.</td></tr>
+              <tr><td>Retry</td><td>Every retry keeps its button width: label hidden, ring in the same slot. A second press is blocked while busy.</td></tr>
+              <tr><td>Preview routes</td><td><code>?state=pending</code> keeps its sample record fixed; "Check demo status" answers from that record instead of loading an empty store.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-spec">
+          <span class="doc-spec__label">Live examples</span>
+          <div class="doc-row" style="flex-direction:column;align-items:stretch;gap:12px">
+            <div class="tallo-network-banner" style="margin:0;width:100%">
+              <svg class="ds-icon ds-icon--20 tallo-network-banner__icon" aria-hidden="true"><use href="icons/sprite.svg#i-triangle-alert"/></svg>
+              <p class="tallo-network-banner__copy">You’re offline. Sample data may be out of date.</p>
+              <span class="tallo-network-banner__retry">Retry</span>
+            </div>
+            <div class="tallo-empty-state tallo-empty-state--search" style="padding:20px 16px">
+              <span class="tallo-empty-state__icon"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg></span>
+              <h3 class="tallo-empty-state__title">No matches found</h3>
+              <p class="tallo-empty-state__copy">Nothing in this sample matches “coffee shop”. Check the spelling or try a shorter word.</p>
+              <span class="ds-btn ds-btn--secondary ds-btn--sm">Clear search</span>
+            </div>
+            <div class="tallo-empty-state tallo-empty-state--error" style="padding:20px 16px">
+              <span class="tallo-empty-state__icon tallo-empty-state__icon--error"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="icons/sprite.svg#i-circle-alert"/></svg></span>
+              <h3 class="tallo-empty-state__title">That didn’t go through</h3>
+              <p class="tallo-empty-state__copy">Nothing was sent or charged. Check your connection and try once more.</p>
+              <span class="ds-btn ds-btn--primary ds-btn--sm">Try again</span>
+            </div>
+          </div>
+          <p class="doc-note">These are static specimens; the live versions are on Home, Activity, Settings and Tali. All copy names the simulated nature of the action.</p>
+        </div>
+      </div>
+
+      <div class="doc-sub"><h3>Overlays &amp; dialogs</h3><p>Sheets and dialogs share one open/close choreography. Destructive actions are filled red and named after the action, never “OK”.</p></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th style="min-width:170px">Overlay</th><th>Where it opens from</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Add money sheet</td><td>Home quick action and empty-state button</td><td>Informational only; lists supported/unsupported funding with a disclosure</td></tr>
+            <tr><td>Notifications panel</td><td>Home bell</td><td>Grouped list, read state, Mark all as read, empty and error previews</td></tr>
+            <tr><td>Coming soon sheet</td><td>Cards, Loans, Savings goals on Home</td><td>Fixed heading and copy; single dismiss action</td></tr>
+            <tr><td>Conversation history</td><td>Tali header clock</td><td>Reopen a chat, start a new one, empty state</td></tr>
+            <tr><td>Privacy and insights</td><td>Tali header shield, Settings</td><td>Both consent switches plus the data explanation</td></tr>
+            <tr><td>Sign out</td><td>Settings</td><td>Stay signed in / Sign out</td></tr>
+            <tr><td>Clear Tali history</td><td>Tali trash action</td><td>Keep history / Clear history (destructive)</td></tr>
+            <tr><td>Cancel transfer</td><td>Send and review screens</td><td>Continue transfer / Cancel transfer (destructive)</td></tr>
+            <tr><td>Retry failed transaction</td><td>Send, bill and airtime results</td><td>Not now / Review demo (shows recipient, amount, prior reference)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- 18 ========================================================= -->
     <section class="doc-section" id="s-18">
       <div class="doc-section__head">
@@ -1553,14 +1619,18 @@
           <table class="doc-table doc-table--compact">
             <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
             <tbody>
-              <tr><td><code>duration-fast</code></td><td class="mono">120 ms</td><td>Colour, border, press feedback</td></tr>
-              <tr><td><code>duration-base</code></td><td class="mono">200 ms</td><td>Switch knob, toasts entering</td></tr>
-              <tr><td><code>duration-slow</code></td><td class="mono">320 ms</td><td>Progress fill, sheets</td></tr>
-              <tr><td><code>easing-standard</code></td><td class="mono">cubic-bezier(.2,0,0,1)</td><td>Default for all transitions</td></tr>
-              <tr><td><code>easing-decelerate</code></td><td class="mono">cubic-bezier(0,0,.2,1)</td><td>Things arriving on screen</td></tr>
+              <tr><td><code>duration-fast</code></td><td class="mono">120 ms</td><td>Press feedback, small colour and border changes</td></tr>
+              <tr><td><code>duration-base</code></td><td class="mono">200 ms</td><td>Toasts, validation, switches, dialogs</td></tr>
+              <tr><td><code>duration-screen</code></td><td class="mono">280 ms</td><td>Screen transitions, tabs, chart fills</td></tr>
+              <tr><td><code>duration-slow</code></td><td class="mono">320 ms</td><td>First-load entrances, drawn checkmarks</td></tr>
+              <tr><td><code>easing-standard</code></td><td class="mono">cubic-bezier(.2,0,0,1)</td><td>Changes in place</td></tr>
+              <tr><td><code>easing-decelerate</code></td><td class="mono">cubic-bezier(0,0,.2,1)</td><td>Arriving on screen</td></tr>
+              <tr><td><code>easing-accelerate</code></td><td class="mono">cubic-bezier(.4,0,1,1)</td><td>Leaving the screen</td></tr>
+              <tr><td><code>press-scale</code></td><td class="mono">0.98</td><td>Buttons, rows, cards (0.96 for icons)</td></tr>
+              <tr><td><code>distance-screen</code></td><td class="mono">24 px</td><td>Screen slide, sheet travel, dialog base</td></tr>
             </tbody>
           </table>
-          <p class="doc-note">Animation never carries meaning alone. Respect <code>prefers-reduced-motion</code>, which removes shimmer and transitions.</p>
+          <p class="doc-note">Animation never carries meaning alone. Respect <code>prefers-reduced-motion</code>, which removes transitions and movement rather than shortening them. See the <a href="screens/motion/index.html">motion language page</a> for live examples.</p>
         </div>
         <div class="doc-spec">
           <span class="doc-spec__label">Accessibility checklist</span>
@@ -1576,6 +1646,52 @@
       </div>
     </section>
 
+    <!-- 19 ========================================================= -->
+    <section class="doc-section" id="s-19">
+      <div class="doc-section__head">
+        <span class="doc-eyebrow">19 · Foundations</span>
+        <h2>Motion language</h2>
+        <p class="doc-section__lede">Motion explains a change — where a screen came from, that a press registered, or what a financial result means. One set of durations, curves and distances covers the whole product, and every animation degrades to an instant state change under reduced motion.</p>
+      </div>
+
+      <div class="doc-sub"><h3>The seven rules</h3></div>
+      <div class="doc-grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 24px;">
+        <div class="principle"><span class="principle__num">01</span><h4>Functional only</h4><p>No animation runs without a job. If it does not explain a change, confirm a press or reveal a result, it is removed.</p></div>
+        <div class="principle"><span class="principle__num">02</span><h4>200–300 ms</h4><p>Changes settle in 200 ms; screens move in 280 ms. Only first-load entrances and drawn marks use the 320 ms step.</p></div>
+        <div class="principle"><span class="principle__num">03</span><h4>Small distances</h4><p>24 px for screen travel and sheets, 8 px for entrances. Nothing zooms, bounces or flies across the screen.</p></div>
+        <div class="principle"><span class="principle__num">04</span><h4>Press, then release</h4><p>Buttons scale to 0.98 and return on release. Disabled and loading controls never move.</p></div>
+        <div class="principle"><span class="principle__num">05</span><h4>Figures stay still</h4><p>Balances, amounts and totals never count up. Bars animate their width while the number beside them stays readable.</p></div>
+        <div class="principle"><span class="principle__num">06</span><h4>Status in words</h4><p>Success, pending and failure are written out as well as drawn. Motion is never the only signal.</p></div>
+        <div class="principle"><span class="principle__num">07</span><h4>Reduced motion</h4><p><code>prefers-reduced-motion</code> removes travel and drawing. The pending halo and Tali idle stop; the processing ring slows instead of vanishing.</p></div>
+      </div>
+
+      <div class="doc-sub"><h3>Where each pattern is used</h3></div>
+      <div class="doc-table-wrap doc-table-wrap--scroll">
+        <table class="doc-table">
+          <thead><tr><th style="min-width:170px">Pattern</th><th>Timing and movement</th><th>Where it appears</th></tr></thead>
+          <tbody>
+            <tr><td>Forward / back screen slide</td><td>280 ms · 24 px horizontal · fade</td><td>Send flow, sign-in, settings detail screens</td></tr>
+            <tr><td>Dashboard fade</td><td>280 ms · opacity only</td><td>Tab bar, Home ↔ Activity ↔ Insights</td></tr>
+            <tr><td>Bottom sheet</td><td>200 ms · 24 px rise · scrim fade</td><td>Bank picker, month sheet, share sheet, Settings</td></tr>
+            <tr><td>Dialog</td><td>200 ms · scale 0.98 → 1 · fade</td><td>Confirmations (cancel transfer, clear Tali, sign out)</td></tr>
+            <tr><td>Toast</td><td>200 ms in · 160 ms out · 12 px rise</td><td>Copy confirmation, preferences saved, demo notices</td></tr>
+            <tr><td>Sheet drag-dismiss</td><td>Follows the finger · 110 px threshold · springs back on the standard curve</td><td>Every bottom sheet, via the grabber</td></tr>
+            <tr><td>Press feedback</td><td>120 ms · scale 0.98 / 0.96</td><td>All buttons, rows, keypads, cards</td></tr>
+            <tr><td>Loading button</td><td>Label swaps to ring · no size change</td><td>Check demo status, recipient name check, bill and airtime confirm</td></tr>
+            <tr><td>Validation</td><td>200 ms · 4 px rise · fade</td><td>Sign-in, PIN, OTP, amount, recipient errors</td></tr>
+            <tr><td>Expand / collapse</td><td>200 ms · height fold</td><td>Tali evidence sections</td></tr>
+            <tr><td>Chart reveal</td><td>280 ms · stagger 40 ms · width only</td><td>Insights bars, category shares, Tali breakdowns</td></tr>
+            <tr><td>Success mark</td><td>320 ms ring + 200 ms tick</td><td>Send result, name check</td></tr>
+            <tr><td>Failure mark</td><td>320 ms single shake</td><td>Failed send result, PIN and OTP error groups</td></tr>
+            <tr><td>Pending mark</td><td>2.4 s halo · no spinner</td><td>Pending send result</td></tr>
+            <tr><td>Tali idle and thinking</td><td>6 s 1 px drift · three 1.2 s dots</td><td>Tali chat, Tali answer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="doc-note" style="margin-top:20px">Live examples of every pattern are on the <a href="screens/motion/index.html"><strong>motion language page</strong></a>. The behaviour lives in <code>screens/shared/motion.js</code>, the shared primitives in <code>styles/motion.css</code>, and the values only in <code>tokens/tokens.json</code>.</p>
+    </section>
+
     <footer class="doc-note" style="padding:32px 0 0;border-top:1px solid var(--color-border-default);margin-top:24px">
       Tallo Design System · v1.0 · Tokens: <code>tokens/tokens.json</code> · Icons: Lucide (ISC licence) · Inter (OFL licence) · All currency shown in USD ($).
     </footer>
@@ -1584,5 +1700,7 @@
 </div>
 
 <script src="js/docs.js" defer></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ const lucideDir = join(root, 'node_modules/lucide-static/icons');
 const ICONS = [
   'house', 'wallet', 'arrow-left-right', 'receipt', 'user-round', 'send', 'arrow-up-right',
   'arrow-down-left', 'plus', 'minus', 'search', 'bell', 'settings', 'eye', 'eye-off', 'chevron-left',
-  'chevron-right', 'chevron-down', 'arrow-left', 'x', 'check', 'circle-check', 'circle-x',
+  'chevron-right', 'chevron-down', 'chevron-up', 'arrow-left', 'x', 'check', 'circle-check', 'circle-x',
   'circle-alert', 'triangle-alert', 'info', 'loader-circle', 'lock', 'shield-check', 'fingerprint',
   'copy', 'landmark', 'credit-card', 'banknote', 'clock', 'shopping-bag', 'utensils', 'tv', 'car',
   'zap', 'ellipsis', 'pencil', 'trash-2', 'snowflake', 'circle-help', 'sparkles', 'smartphone',

@@ -50,8 +50,8 @@
 .tali-evidence__meta__item {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-18) var(--space-16);
+  gap: var(--space-8);
+  padding: var(--space-20) var(--space-16);
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
@@ -101,7 +101,20 @@
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
-  animation: tali-fade 240ms var(--motion-easing-decelerate);
+  animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
+}
+/* Collapsed sections fold both content and spacing, so nothing jumps. */
+.tali-evidence__section__body.ds-collapse {
+  transition:
+    grid-template-rows var(--motion-duration-base) var(--motion-easing-standard),
+    margin-top var(--motion-duration-base) var(--motion-easing-standard),
+    padding-top var(--motion-duration-base) var(--motion-easing-standard),
+    padding-bottom var(--motion-duration-base) var(--motion-easing-standard);
+}
+.tali-evidence__section__body.ds-collapse[data-open="false"] {
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* Category list */
@@ -111,14 +124,14 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
+  gap: var(--space-12);
 }
 .tali-evidence__category {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  padding: var(--space-12) var(--space-14);
+  padding: var(--space-12) var(--space-16);
   background: var(--color-neutral-50);
   border: 1px solid var(--color-neutral-200);
   border-radius: var(--radius-md);
@@ -148,7 +161,6 @@
   background: var(--color-pink-600);
   border-radius: var(--radius-full);
   width: 0;
-  transition: width var(--motion-duration-base) var(--motion-easing-standard);
 }
 
 /* Transaction list */
@@ -158,13 +170,13 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
+  gap: var(--space-12);
 }
 .tali-evidence__txn {
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  padding: var(--space-14) var(--space-16);
+  padding: var(--space-16) var(--space-16);
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
@@ -190,7 +202,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 .tali-evidence__txn__merchant {
   font-size: var(--type-body-size);
@@ -220,7 +232,7 @@
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
-  animation: tali-fade 320ms var(--motion-easing-decelerate);
+  animation: ds-rise-in var(--motion-duration-slow) var(--motion-easing-decelerate) both;
 }
 .tali-evidence__conclusion__title {
   margin: 0 0 var(--space-12) 0;
@@ -243,13 +255,10 @@
   color: var(--color-text-tertiary);
 }
 
-@keyframes tali-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .tali-evidence__category__bar__fill, .tali-evidence__section__body, .tali-evidence__conclusion { animation: none; }
+  /* Bar fills and ds-rise-in entrances are switched off globally in motion.css. */
+  .tali-evidence__section__body.ds-collapse,
+  .tali-evidence__section__body.ds-collapse > div { transition: none; }
 }
 
 /* Desktop preview: phone-sized card */

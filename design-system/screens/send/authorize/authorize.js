@@ -58,7 +58,7 @@
 
     els.keys.forEach((k) => { k.disabled = locked || busy; });
     els.bio.disabled = locked || busy;
-    els.status.textContent = busy ? 'Checking your PIN.' : '';
+    els.status.textContent = busy ? 'Checking the demo PIN.' : '';
   }
 
   // Brief sideways movement on a wrong PIN. Subtle, and disabled under reduced motion in CSS.
@@ -82,7 +82,7 @@
     if (res.ok) { grant(); return; }
 
     busy = false;
-    error = res.locked ? null : `Incorrect PIN. ${res.attemptsLeft} ${res.attemptsLeft === 1 ? 'attempt' : 'attempts'} left.`;
+    error = res.locked ? null : `Incorrect demo PIN. ${res.attemptsLeft} ${res.attemptsLeft === 1 ? 'attempt' : 'attempts'} left.`;
     shake();
     render();
   }
@@ -116,7 +116,7 @@
     els.dev.hidden = false;
     els.scrim.hidden = false;
     els.devIcon.classList.add('is-busy');
-    els.devCopy.textContent = 'Use your fingerprint or face to approve this payment.';
+    els.devCopy.textContent = 'This simulated device prompt does not access a fingerprint or face sensor. No real transfer is approved.';
     els.devCancel.focus();
   }
 
@@ -137,7 +137,7 @@
     if (run !== bioRun) return;          // cancelled while the prompt was open
 
     if (result.ok) {
-      els.devCopy.textContent = 'Verified. Starting your transfer.';
+      els.devCopy.textContent = 'Mock check complete. Starting the local simulation.';
       grant();
       return;
     }

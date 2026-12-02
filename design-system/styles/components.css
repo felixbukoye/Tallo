@@ -103,8 +103,9 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color var(--motion-duration-fast) var(--motion-easing-standard),
-    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    color var(--motion-duration-base) var(--motion-easing-standard),
     box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
     transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
@@ -145,7 +146,7 @@
 .ds-btn--primary:hover:not(:disabled), .ds-btn--primary.is-hover { --btn-bg: var(--color-pink-700); }
 .ds-btn--primary:active:not(:disabled), .ds-btn--primary.is-pressed {
   --btn-bg: var(--color-pink-800);
-  transform: scale(0.98);
+  transform: scale(var(--motion-press-scale));
 }
 
 /* Brand gradient — high-emphasis CTA (white 20px / 700 label, gradient pink→coral) */
@@ -160,7 +161,7 @@
 .ds-btn--gradient:active:not(:disabled), .ds-btn--gradient.is-pressed {
   background-image: linear-gradient(rgba(17, 24, 39, 0.14), rgba(17, 24, 39, 0.14)), var(--gradient-cta);
   box-shadow: none;
-  transform: scale(0.98);
+  transform: scale(var(--motion-press-scale));
 }
 
 /* Secondary — white surface, subtle border */
@@ -176,7 +177,7 @@
 .ds-btn--secondary:active:not(:disabled), .ds-btn--secondary.is-pressed {
   --btn-bg: var(--color-surface-pressed);
   border-color: var(--color-neutral-300);
-  transform: scale(0.98);
+  transform: scale(var(--motion-press-scale));
 }
 
 /* Tertiary / Ghost — no container, pink label */
@@ -185,7 +186,7 @@
   --btn-fg: var(--color-pink-700);
 }
 .ds-btn--ghost:hover:not(:disabled), .ds-btn--ghost.is-hover { --btn-bg: var(--color-pink-50); }
-.ds-btn--ghost:active:not(:disabled), .ds-btn--ghost.is-pressed { --btn-bg: var(--color-pink-100); transform: scale(0.98); }
+.ds-btn--ghost:active:not(:disabled), .ds-btn--ghost.is-pressed { --btn-bg: var(--color-pink-100); transform: scale(var(--motion-press-scale)); }
 
 /* Destructive — error red (white label 4.83:1) */
 .ds-btn--destructive {
@@ -193,7 +194,7 @@
   --btn-fg: #FFFFFF;
 }
 .ds-btn--destructive:hover:not(:disabled), .ds-btn--destructive.is-hover { --btn-bg: var(--color-error-600); }
-.ds-btn--destructive:active:not(:disabled), .ds-btn--destructive.is-pressed { --btn-bg: var(--color-error-700); transform: scale(0.98); }
+.ds-btn--destructive:active:not(:disabled), .ds-btn--destructive.is-pressed { --btn-bg: var(--color-error-700); transform: scale(var(--motion-press-scale)); }
 
 /* Icon button — 44×44 touch target */
 .ds-btn--icon {
@@ -206,12 +207,18 @@
   --btn-fg: var(--color-text-primary);
 }
 .ds-btn--icon:hover:not(:disabled), .ds-btn--icon.is-hover { --btn-bg: var(--color-neutral-200); }
-.ds-btn--icon:active:not(:disabled), .ds-btn--icon.is-pressed { --btn-bg: var(--color-neutral-300); transform: scale(0.96); }
+.ds-btn--icon:active:not(:disabled), .ds-btn--icon.is-pressed { --btn-bg: var(--color-neutral-300); transform: scale(var(--motion-press-scale-icon)); }
 .ds-btn--icon.ds-btn--ghost { --btn-bg: transparent; --btn-fg: var(--color-text-primary); }
 .ds-btn--icon.ds-btn--ghost:hover:not(:disabled), .ds-btn--icon.ds-btn--ghost.is-hover { --btn-bg: var(--color-neutral-100); }
 .ds-btn--icon.ds-btn--ghost:active:not(:disabled), .ds-btn--icon.ds-btn--ghost.is-pressed { --btn-bg: var(--color-neutral-200); }
 .ds-btn--icon.ds-btn--primary { --btn-bg: var(--color-pink-600); --btn-fg: #FFFFFF; }
 .ds-btn--icon.ds-btn--sm { width: var(--size-button-sm); min-width: var(--size-button-sm); min-height: var(--size-button-sm); }
+
+/* Motion: the press scale comes from a token, never a hard-coded value.
+   Loading and disabled buttons never move. Colour timing lives on the base
+   .ds-btn rule above. */
+.ds-btn:active:not(:disabled, .is-loading, [aria-busy="true"]):not(.is-disabled) { transform: scale(var(--motion-press-scale)); }
+.ds-btn.is-loading, .ds-btn[aria-busy="true"] { transform: none; }
 
 /* Disabled */
 .ds-btn:disabled, .ds-btn.is-disabled {
@@ -232,6 +239,12 @@
 
 /* Focus */
 .ds-btn:focus-visible, .ds-btn.is-focus { outline: none; box-shadow: var(--shadow-focus); }
+
+/* Every button keeps a hidden ring in the same slot, so switching to the
+   loading state swaps the label for a spinner without changing the button's
+   width or shifting the layout. */
+.ds-btn > .ds-spinner { position: absolute; color: var(--btn-fg); opacity: 0; }
+.ds-btn.is-loading > .ds-spinner, .ds-btn[aria-busy="true"] > .ds-spinner { opacity: 1; }
 
 /* Loading — label hidden, spinner centred, width preserved */
 .ds-btn.is-loading, .ds-btn[aria-busy="true"] { pointer-events: none; }
@@ -271,6 +284,11 @@
 .ds-field__hint .ds-icon { width: var(--icon-size-16); height: var(--icon-size-16); stroke-width: var(--icon-stroke-16); margin-top: 2px; }
 .ds-field__hint--error { color: var(--color-error-600); }
 .ds-field__hint--success { color: var(--color-success-600); }
+/* Validation messages arrive with a short fade and 4 px rise. */
+.ds-field__hint[role="alert"]:not([hidden]) { animation: ds-hint-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+@keyframes ds-hint-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* Same fade-and-rise for validation copy shown inside a field control. */
+.ds-field__message[role="alert"]:not([hidden]) { animation: ds-hint-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
 
 /* Control shell — white surface, control border (≥3:1 for identification) */
 .ds-control {
@@ -293,6 +311,9 @@
 .ds-control:focus-within, .ds-control.is-focus {
   border-color: var(--color-pink-600);
   box-shadow: 0 0 0 3px var(--color-pink-100);
+  transition:
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-base) var(--motion-easing-standard);
 }
 .ds-control:focus-within > .ds-icon, .ds-control.is-focus > .ds-icon { color: var(--color-pink-600); }
 .ds-control.is-filled { border-color: var(--color-border-control); }
@@ -447,6 +468,9 @@
   background: var(--color-border-control);
   transition: background-color var(--motion-duration-base) var(--motion-easing-standard), box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
+.ds-switch__track:active .ds-switch__knob { transform: scale(var(--motion-press-scale)); }
+.ds-switch input:checked + .ds-switch__track:active .ds-switch__knob,
+.ds-switch.is-on .ds-switch__track:active .ds-switch__knob { transform: translateX(20px) scale(var(--motion-press-scale)); }
 .ds-switch__knob {
   position: absolute; top: 2px; left: 2px;
   width: var(--size-switch-knob); height: var(--size-switch-knob);
@@ -816,7 +840,8 @@
 }
 .ds-tabbar__item:hover:not(.is-active), .ds-tabbar__item.is-hover:not(.is-active) { color: var(--color-text-primary); }
 .ds-tabbar__item:hover:not(.is-active) .ds-tabbar__icon, .ds-tabbar__item.is-hover:not(.is-active) .ds-tabbar__icon { background: var(--color-neutral-100); }
-.ds-tabbar__item:active, .ds-tabbar__item.is-pressed { transform: scale(0.96); }
+.ds-tabbar__item { transition: color var(--motion-duration-base) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard); }
+.ds-tabbar__item:active, .ds-tabbar__item.is-pressed { transform: scale(var(--motion-press-scale-icon)); }
 .ds-tabbar__item:focus-visible, .ds-tabbar__item.is-focus { outline: none; box-shadow: var(--shadow-focus); }
 .ds-tabbar__item.is-active, .ds-tabbar__item[aria-current="page"] { color: var(--color-pink-700); font-weight: 600; }
 .ds-tabbar__item.is-active .ds-tabbar__icon, .ds-tabbar__item[aria-current="page"] .ds-tabbar__icon { background: var(--color-pink-50); color: var(--color-pink-600); }
@@ -965,6 +990,10 @@
 
 /* Toast */
 .ds-toast {
+  animation: ds-toast-in var(--motion-duration-base) var(--motion-easing-decelerate) both;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-accelerate),
+    transform var(--motion-duration-fast) var(--motion-easing-accelerate);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center; gap: var(--space-12);
   width: 100%; min-height: 56px;
@@ -993,6 +1022,8 @@
 .ds-toast--dark .ds-toast__action:hover { background: rgba(255, 255, 255, 0.08); }
 .ds-toast--dark .ds-toast__close { color: var(--color-neutral-300); }
 .ds-toast--dark .ds-btn--icon { --btn-bg: transparent; --btn-fg: var(--color-neutral-300); }
+.ds-toast.is-leaving { opacity: 0; transform: translateY(8px); }
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* ==========================================================================
    FEEDBACK & SYSTEM STATES
@@ -1060,7 +1091,7 @@
 
 /* Progress */
 .ds-progress { position: relative; width: 100%; height: 4px; border-radius: var(--radius-full); background: var(--color-neutral-100); overflow: hidden; }
-.ds-progress__bar { height: 100%; width: var(--value, 0%); border-radius: var(--radius-full); background: var(--gradient-brand); transition: width var(--motion-duration-slow) var(--motion-easing-decelerate); }
+.ds-progress__bar { height: 100%; width: var(--value, 0%); border-radius: var(--radius-full); background: var(--gradient-brand); transition: width var(--motion-duration-screen) var(--motion-easing-decelerate); }
 .ds-progress--lg { height: 8px; }
 .ds-progress--solid .ds-progress__bar { background: var(--color-pink-600); }
 .ds-progress--success .ds-progress__bar { background: var(--color-success-500); }
@@ -1090,6 +1121,9 @@
   .ds-skeleton { animation: none; }
   .ds-spinner { animation-duration: 2s; }
   .ds-btn, .ds-control, .ds-segment, .ds-switch__knob, .ds-switch__track, .ds-progress__bar { transition: none; }
+  .ds-field__hint[role="alert"]:not([hidden]) { animation: none; }
+  .ds-toast { animation: none; }
+  .ds-toast.is-leaving { transform: none; }
 }
 
 /* Transaction row with trailing chevron (opens details) */
@@ -1098,3 +1132,93 @@
 
 /* Focus on selection controls: ring the control, not the whole label */
 .ds-check.is-focus, .ds-radio.is-focus, .ds-switch.is-focus { box-shadow: none; }
+
+/* Tallo shared overlays: modal confirmations, account sheets and recoverable errors. */
+.tallo-overlay { position: absolute; inset: 0; z-index: var(--z-modal); display: flex; align-items: flex-end; justify-content: center; padding: 0; }
+.tallo-overlay--confirm { align-items: center; padding: var(--space-16); }
+.tallo-overlay__scrim { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--color-surface-scrim); cursor: default; animation: ds-fade-in var(--motion-duration-base) var(--motion-easing-standard) both; }
+.tallo-overlay.is-leaving .tallo-overlay__scrim { animation: ds-fade-out var(--motion-duration-fast) var(--motion-easing-accelerate) both; }
+.tallo-overlay.is-leaving .tallo-sheet,
+.tallo-overlay.is-leaving .tallo-confirm { animation: ds-sheet-out var(--motion-duration-fast) var(--motion-easing-accelerate) both; }
+@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ds-sheet-out { from { transform: none; opacity: 1; } to { transform: translateY(var(--motion-distance-sheet)); opacity: 0; } }
+.tallo-sheet { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-16); width: 100%; max-height: 86%; overflow: auto; padding: var(--space-12) var(--space-20) max(var(--space-24), env(safe-area-inset-bottom)); border: 0; border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; background: var(--color-surface-default); color: var(--color-text-primary); box-shadow: var(--shadow-lg); animation: ds-sheet-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+.tallo-sheet__grabber { flex: none; width: var(--size-grabber-width); height: 4px; margin: 0 auto; border-radius: var(--radius-full); background: var(--color-neutral-300); }
+.tallo-sheet__header { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); padding-bottom: var(--space-4); background: var(--color-surface-default); }
+.tallo-sheet__heading { min-width: 0; }
+.tallo-sheet__eyebrow { margin: 0 0 var(--space-4); color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; }
+.tallo-sheet__title { margin: 0; color: var(--color-text-primary); font-size: var(--type-heading-section-size); line-height: var(--type-heading-section-line); font-weight: var(--type-heading-section-weight); letter-spacing: var(--type-heading-section-tracking); }
+.tallo-sheet__description { margin: calc(-1 * var(--space-8)) 0 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.tallo-sheet__body { display: flex; flex-direction: column; gap: var(--space-12); min-height: 0; }
+.tallo-confirm { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-12); width: min(100%, 360px); max-height: 86%; overflow: auto; padding: var(--space-24); border: 1px solid var(--color-border-default); border-radius: var(--radius-2xl); background: var(--color-surface-default); color: var(--color-text-primary); box-shadow: var(--shadow-lg); text-align: center; animation: ds-dialog-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+.tallo-confirm__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-warning-50); color: var(--color-warning-700); }
+.tallo-confirm__title { margin: 0; color: var(--color-text-primary); font-size: var(--type-heading-section-size); line-height: var(--type-heading-section-line); font-weight: var(--type-heading-section-weight); }
+.tallo-confirm__copy { margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.tallo-confirm__details { width: 100%; margin: var(--space-4) 0; padding: var(--space-8) var(--space-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-muted); }
+.tallo-confirm__detail { display: flex; justify-content: space-between; gap: var(--space-12); padding: var(--space-8) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; }
+.tallo-confirm__detail:last-child { border-bottom: 0; }
+.tallo-confirm__detail dt { color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tallo-confirm__detail dd { max-width: 62%; margin: 0; color: var(--color-text-primary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.tallo-confirm__actions { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; margin-top: var(--space-4); }
+.tallo-error-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); padding: var(--space-24) var(--space-16); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-surface-default); text-align: center; }
+.tallo-error-state__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-warning-50); color: var(--color-warning-700); }
+.tallo-error-state__title { margin: 0; color: var(--color-text-primary); font-size: var(--type-heading-small-size); line-height: var(--type-heading-small-line); font-weight: var(--type-heading-small-weight); }
+.tallo-error-state__copy { max-width: 34ch; margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.tallo-error-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-4); }
+/* A compact strip in the normal flow, under the top bar. It pushes content
+   rather than covering it, so a back button, a field or a footer action never
+   sits behind the notice while offline. */
+.tallo-network-banner { flex: none; display: flex; align-items: center; gap: var(--space-8); margin: var(--space-8) var(--space-screen-x) 0; padding: var(--space-8) var(--space-12); border: 1px solid var(--color-warning-100); border-radius: var(--radius-lg); background: var(--color-warning-50); color: var(--color-warning-700); font-size: var(--type-caption-size); line-height: var(--type-caption-line); animation: ds-banner-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+.tallo-network-banner__icon { flex: none; }
+.tallo-network-banner__copy { flex: 1; min-width: 0; margin: 0; }
+.tallo-network-banner__retry { flex: none; padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-link); font: inherit; font-weight: 700; cursor: pointer; }
+.tallo-network-banner__retry:focus-visible, .tallo-network-banner__close:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.tallo-network-banner__close { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: currentColor; cursor: pointer; }
+@keyframes ds-sheet-in { from { transform: translateY(var(--motion-distance-sheet)); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ds-dialog-in { from { transform: scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ds-banner-in { from { transform: translateY(calc(-1 * var(--motion-distance-rise))); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .tallo-sheet, .tallo-confirm, .tallo-network-banner,
+  .tallo-overlay__scrim, .tallo-overlay.is-leaving .tallo-overlay__scrim,
+  .tallo-overlay.is-leaving .tallo-sheet, .tallo-overlay.is-leaving .tallo-confirm { animation: none; }
+}
+.tallo-sheet__icon { display: inline-grid; place-items: center; width: 36px; height: 36px; margin: var(--space-4) 0 var(--space-8); border-radius: var(--radius-md); background: var(--color-pink-50); color: var(--color-pink-700); }
+.tallo-skeleton { display: flex; flex-direction: column; gap: var(--space-12); }
+.tallo-skeleton__hero, .tallo-skeleton__summary, .tallo-skeleton__chart, .tallo-skeleton__row, .tallo-skeleton__line, .tallo-skeleton__notification, .tallo-skeleton__bubble, .tallo-skeleton__actions i { display: block; overflow: hidden; position: relative; border-radius: var(--radius-lg); background: var(--color-neutral-100); }
+.tallo-skeleton__hero { height: 150px; border-radius: var(--radius-2xl); }
+.tallo-skeleton__summary { height: 108px; }
+.tallo-skeleton__chart { height: 170px; }
+.tallo-skeleton__row { height: 64px; }
+.tallo-skeleton__line { height: 20px; width: 42%; }
+.tallo-skeleton__notification { height: 80px; }
+.tallo-skeleton__bubble { width: 76%; height: 72px; }
+.tallo-skeleton__bubble--user { align-self: flex-end; width: 60%; }
+.tallo-skeleton__actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8); }
+.tallo-skeleton__actions i { height: 56px; }
+.tallo-skeleton__hero::after, .tallo-skeleton__summary::after, .tallo-skeleton__chart::after, .tallo-skeleton__row::after, .tallo-skeleton__line::after, .tallo-skeleton__notification::after, .tallo-skeleton__bubble::after, .tallo-skeleton__actions i::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: ds-shimmer 1.35s infinite; }
+.tallo-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding: var(--space-24) var(--space-16); border: 1px dashed var(--color-border-control); border-radius: var(--radius-xl); background: var(--color-surface-muted); text-align: center; }
+.tallo-empty-state__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.tallo-empty-state__title { margin: 0; color: var(--color-text-primary); font-size: var(--type-heading-small-size); line-height: var(--type-heading-small-line); font-weight: var(--type-heading-small-weight); }
+.tallo-empty-state__copy { max-width: 35ch; margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.tallo-network-banner .ds-icon { flex: none; }
+.tallo-network-banner .ds-icon.tallo-network-banner__icon { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .tallo-skeleton__hero::after, .tallo-skeleton__summary::after, .tallo-skeleton__chart::after, .tallo-skeleton__row::after, .tallo-skeleton__line::after, .tallo-skeleton__notification::after, .tallo-skeleton__bubble::after, .tallo-skeleton__actions i::after { animation: none; transform: none; background: transparent; } }
+
+/* Drag-to-dismiss: the grabber is the handle, and the scrim dims slightly as
+   the sheet is pulled down. --drag-progress is set by ui.js during a gesture
+   and never used by the entrance/exit animations. */
+.tallo-sheet__grabber { touch-action: none; }
+.tallo-overlay { --drag-progress: 0; }
+.tallo-overlay__scrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface-scrim);
+  opacity: calc(var(--drag-progress) * 0.45);
+  pointer-events: none;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tallo-overlay__scrim::after { transition: none; }
+}

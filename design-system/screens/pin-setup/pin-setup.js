@@ -314,10 +314,12 @@
     // Mock biometric permission dialog
     const granted = confirm('Tallo would like to use your fingerprint or face to securely access your account.');
     if (granted) {
+      window.TalloPreferences?.update({ biometricEnabled: true });
       state.step = 'bio-enabled';
       toast('Biometrics enabled', 'You can now sign in with your fingerprint or face.');
       setTimeout(goHome, 800);
     } else {
+      window.TalloPreferences?.update({ biometricEnabled: false });
       state.step = 'bio-skipped';
       toast('Biometrics skipped', 'You can enable biometrics in settings later.');
       setTimeout(goHome, 800);
@@ -348,6 +350,7 @@
     // Biometric actions
     els.enableBio.addEventListener('click', requestBiometric);
     els.skipBio.addEventListener('click', () => {
+      window.TalloPreferences?.update({ biometricEnabled: false });
       state.step = 'bio-skipped';
       toast('Biometrics skipped', 'You can enable biometrics in settings later.');
       setTimeout(goHome, 800);
@@ -378,6 +381,7 @@
       requestBiometric();
     } else if (preview === 'bio-skipped') {
       showBiometric();
+      window.TalloPreferences?.update({ biometricEnabled: false });
       state.step = 'bio-skipped';
       setTimeout(goHome, 800);
     }

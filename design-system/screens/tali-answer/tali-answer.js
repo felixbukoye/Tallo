@@ -97,10 +97,20 @@
 
   function toggleEvidence() {
     state.evidenceExpanded = !state.evidenceExpanded;
-    els.evidenceToggle.setAttribute('aria-expanded', String(state.evidenceExpanded));
-    els.evidenceBody.hidden = !state.evidenceExpanded;
+    const open = state.evidenceExpanded;
+    els.evidenceToggle.setAttribute('aria-expanded', String(open));
     const icon = els.evidenceToggle.querySelector('use');
-    icon.setAttribute('href', state.evidenceExpanded ? '../../icons/sprite.svg#i-chevron-up' : '../../icons/sprite.svg#i-chevron-down');
+    icon.setAttribute('href', open ? '../../icons/sprite.svg#i-chevron-up' : '../../icons/sprite.svg#i-chevron-down');
+    // Height animates through .ds-collapse; the panel is hidden only after the
+    // transition, so collapsed evidence leaves the accessibility tree.
+    if (els.evidenceBody.classList.contains('ds-collapse')) {
+      els.evidenceBody.dataset.open = String(open);
+      window.clearTimeout(els.evidenceBody._hideTimer);
+      if (open) els.evidenceBody.hidden = false;
+      else els.evidenceBody._hideTimer = window.setTimeout(() => { els.evidenceBody.hidden = true; }, 200);
+    } else {
+      els.evidenceBody.hidden = !open;
+    }
   }
 
   /* ---------- toast ---------- */

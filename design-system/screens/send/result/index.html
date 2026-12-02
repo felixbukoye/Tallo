@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Transfer receipt · Tallo</title>
+  <title>Demo transfer result · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
   <link rel="stylesheet" href="/screens/shared/secure.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app" id="app">
 
   <header class="app-top">
     <div class="app-top__row">
-      <p class="app-top__title">Transfer receipt</p>
+      <p class="app-top__title">Demo transfer result</p>
     </div>
   </header>
 
@@ -31,13 +33,15 @@
     <p class="app-lede rcpt-copy" id="copy"></p>
 
     <!-- Receipt layout. Shared by all three variants; the variant sets the rows and actions. -->
-    <article class="rcpt" id="receipt" aria-label="Receipt">
+    <div class="auth-note auth-note--warning rcpt-note" id="demo-note"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-info"/></svg><p><strong>Prototype only.</strong> This local result is not a bank confirmation. No real money moved.</p></div>
+
+    <article class="rcpt" id="receipt" aria-label="Demo transfer receipt">
       <dl class="rcpt__rows" id="rows"></dl>
     </article>
 
     <div class="auth-note auth-note--warning rcpt-note" id="pending-note" hidden>
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-clock"/></svg>
-      <p><strong>Check the status before you send again</strong>Attempting another transfer now could duplicate this payment. We’ll keep this reference on your receipt.</p>
+      <p><strong>Demo state only</strong>This pending result is not connected to a bank and cannot confirm a real payment. No real transfer was made.</p>
     </div>
 
     <div class="auth-note auth-note--error rcpt-note" id="failed-note" hidden>
@@ -83,6 +87,9 @@
   <div class="app-toast" id="toast-host"></div>
 </div>
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/send/result/result.js"></script>
 </body>
 </html>

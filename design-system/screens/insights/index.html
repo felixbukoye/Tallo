@@ -7,8 +7,10 @@
   <title>Your spending · Tallo</title>
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="/screens/shared/app.css">
   <link rel="stylesheet" href="/screens/shared/analytics.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root app-body">
 <div class="app" id="app">
@@ -25,6 +27,8 @@
   </header>
 
   <main class="app__scroll insights-scroll" id="insights-scroll">
+    <div id="insights-skeleton-host" class="insights-skeleton-host" hidden></div>
+    <div id="insights-live">
     <div class="insights-intro">
       <h1 class="app-h1">Your spending.</h1>
       <p class="app-lede">Here's how your money moved this month.</p>
@@ -83,6 +87,13 @@
       </a>
     </section>
 
+    <article class="insight" id="insights-paused" hidden aria-labelledby="insights-paused-title">
+      <p class="insight__tag"><svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg> Tali insight</p>
+      <h2 class="insight__title" id="insights-paused-title">Financial insights are off.</h2>
+      <p class="insight__body">Tali won’t add spending notes here while this is paused. Your recorded categories and merchants are unchanged; turn insights back on in Settings to see them again.</p>
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/screens/settings/index.html">Open Settings</a>
+    </article>
+
     <a class="ask ask--insights" id="ask-tali" href="/screens/tali-chat/index.html?context=spending&amp;ask=Where%20did%20my%20money%20go%20in%20December%202026%3F">
       <span class="ask__avatar" aria-hidden="true"><svg class="ds-icon ds-icon--20"><use href="/icons/sprite.svg#i-sparkles"/></svg></span>
       <span class="ask__body">
@@ -91,6 +102,7 @@
       </span>
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#i-chevron-right"/></svg>
     </a>
+    </div>
   </main>
 
   <nav class="tabbar" aria-label="Main">
@@ -99,7 +111,7 @@
     <a class="tabbar__item" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
     <a class="tabbar__item" href="/screens/tali-chat/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-sparkles"/></svg><span>Tali</span></a>
     <a class="tabbar__item" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>
-    <a class="tabbar__item" href="/screens/placeholder/index.html?title=Settings"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
+    <a class="tabbar__item" href="/screens/settings/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-settings"/></svg><span>Settings</span></a>
   </nav>
 
   <div class="app-scrim" id="month-scrim" hidden></div>
@@ -115,7 +127,11 @@
   <div class="app-toast" id="toast-host" aria-live="polite"></div>
 </div>
 <script src="/screens/shared/tallo.js"></script>
+<script src="/screens/shared/ui.js"></script>
 <script src="/screens/shared/analytics.js"></script>
+<script src="/screens/shared/preferences.js"></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 <script src="/screens/insights/insights.js" defer></script>
 </body>
 </html>

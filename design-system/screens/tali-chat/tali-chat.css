@@ -18,6 +18,17 @@
   height: 40px;
   border-radius: var(--radius-lg);
   flex: none;
+  transform-origin: 50% 60%;
+}
+
+/* Identity idle: a 6 s breath of the symbol. It stops while Tali is thinking
+   (the three dots carry the state) and under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .tali-brand__mark { animation: tali-idle 6s ease-in-out infinite; }
+  @keyframes tali-idle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-1px) scale(1.015); }
+  }
 }
 .tali-brand__text { display: flex; flex-direction: column; gap: 1px; }
 .tali-brand__name {
@@ -74,7 +85,7 @@
   justify-content: flex-start;
   gap: var(--space-12);
   width: 100%;
-  padding: var(--space-14) var(--space-16);
+  padding: var(--space-16) var(--space-16);
   background: var(--color-surface-default);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-lg);
@@ -85,13 +96,16 @@
   color: var(--color-text-primary);
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard);
   -webkit-tap-highlight-color: transparent;
 }
 .tali-suggestion:hover:not(:disabled) {
   border-color: var(--color-neutral-500);
   box-shadow: var(--shadow-xs);
 }
+.tali-suggestion:active:not(:disabled) { transform: scale(var(--motion-press-scale)); background: var(--color-interactive-pressed); }
 .tali-suggestion:focus-visible { box-shadow: var(--shadow-focus); }
 .tali-suggestion__q { flex: 1; min-width: 0; }
 
@@ -171,18 +185,26 @@
   height: 8px;
   border-radius: var(--radius-full);
   background: var(--color-neutral-500);
-  animation: tali-bounce 1.4s infinite ease-in-out both;
+  opacity: 0.55;
 }
-.tali-thinking__dot:nth-child(2) { animation-delay: 0.2s; }
-.tali-thinking__dot:nth-child(3) { animation-delay: 0.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Ambient loop, not a transition: 1.2 s reads as breathing where the
+     transition tokens would flicker. */
+  .tali-thinking__dot {
+    animation: tali-pulse 1.2s var(--motion-easing-standard) infinite both;
+  }
+  .tali-thinking__dot:nth-child(2) { animation-delay: calc(var(--motion-stagger-step) * 2); }
+  .tali-thinking__dot:nth-child(3) { animation-delay: calc(var(--motion-stagger-step) * 4); }
+  .tali-body.is-thinking .tali-brand__mark { animation-play-state: paused; }
+}
 .tali-thinking__label {
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-line);
   color: var(--color-text-secondary);
 }
-@keyframes tali-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+@keyframes tali-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
 }
 
 /* Bottom input footer */
@@ -204,7 +226,7 @@
   flex: 1;
   min-height: var(--size-input);
   max-height: 120px;
-  padding: var(--space-14) var(--space-16);
+  padding: var(--space-16) var(--space-16);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-full);
   background: var(--color-surface-default);
@@ -235,6 +257,7 @@
     color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .tali-send:not([disabled]):hover { background: var(--color-interactive-hover); }
+.tali-send:not([disabled]):active { transform: scale(var(--motion-press-scale-icon)); }
 .tali-send:not([disabled]):focus-visible { box-shadow: var(--shadow-focus); }
 .tali-send[disabled] { cursor: not-allowed; }
 
@@ -247,17 +270,17 @@
   padding: 0 var(--space-8);
 }
 
-/* Message appearance / entrance animation */
-.tali-msg { animation: tali-msg-fade 240ms var(--motion-easing-decelerate); }
-@keyframes tali-msg-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
+/* Message appearance: the shared 8 px rise, 200 ms. Assistant bubbles rise a
+   little further so a reply reads as arriving after the question. */
+.tali-msg { animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+.tali-msg--assistant { animation-duration: var(--motion-duration-slow); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tali-msg, .tali-thinking__dot { animation: none; }
-  .tali-suggestion { transition: none; }
-  .tali-input { transition: none; }
+  .tali-msg, .tali-thinking__dot, .tali-brand__mark { animation: none; }
+  /* Three still dots: the label carries the state. */
+  .tali-thinking__dot { opacity: 0.55; transform: none; }
+  .tali-suggestion, .tali-input, .tali-send { transition: none; }
+  .tali-suggestion:active:not(:disabled), .tali-send:not([disabled]):active { transform: none; }
 }
 
 /* Desktop preview: phone-sized card */
@@ -272,3 +295,41 @@
     box-shadow: var(--shadow-sm);
   }
 }
+.tali-safety { max-width: 45ch; }
+.tali-settings-link { align-self: center; color: var(--color-text-link); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-decoration: none; }
+.tali-settings-link:hover { text-decoration: underline; }
+.tali-settings-link:focus-visible { outline: none; border-radius: var(--radius-sm); box-shadow: var(--shadow-focus); }
+.tali-msg--support .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); }
+.tali-msg__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); max-width: 75%; }
+.tali-msg__action { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-12); border: 1px solid var(--color-border-control); border-radius: var(--radius-full); background: var(--color-surface-default); color: var(--color-text-link); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-decoration: none; }
+.tali-msg__action:hover { background: var(--color-interactive-hover); }
+.tali-msg__action:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.tali-history-list { display: flex; flex-direction: column; gap: var(--space-8); }
+.tali-history-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-default); }
+.tali-history-item__copy { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.tali-history-item__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
+.tali-history-item__meta { color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tali-skeleton-host { display: flex; flex: 1; min-height: 0; padding: var(--space-16) var(--space-screen-x); }
+.tali-skeleton-host .tallo-skeleton { justify-content: center; width: 100%; }
+.tali-skeleton-host .tallo-skeleton__bubble { height: 64px; }
+@media (max-width: 360px) { .tali-msg__actions { max-width: 85%; } .tali-history-item { align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .tali-msg__action { transition: none; } }
+.tali-msg--insufficient .tali-msg__bubble { border-color: var(--color-info-100); background: var(--color-info-50); }
+
+/* Temporary-unavailable reply: a normal Tali message with a retry control in
+   the same frame. No full-screen state, the conversation stays readable. */
+.tali-retry { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-4); }
+.tali-retry__note { margin: 0; max-width: 34ch; color: var(--color-text-tertiary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tali-msg--unavailable .tali-msg__bubble { border-color: var(--color-warning-200); background: var(--color-warning-50); color: var(--color-warning-700); }
+
+/* Privacy and insights sheet */
+.tali-privacy { display: flex; flex-direction: column; gap: var(--space-16); }
+.tali-privacy__facts { display: flex; flex-direction: column; gap: var(--space-12); margin: 0; padding: var(--space-12) var(--space-16); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-muted); }
+.tali-privacy__fact dt { color: var(--color-text-primary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 700; }
+.tali-privacy__fact dd { margin: 2px 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tali-privacy__toggle { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--color-border-default); }
+.tali-privacy__toggle-copy { min-width: 0; }
+.tali-privacy__toggle-title { margin: 0; color: var(--color-text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); font-weight: 600; }
+.tali-privacy__toggle-desc { margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.tali-privacy__switch { flex: none; margin-top: 2px; }
+.tali-privacy__note { margin: 0; padding: var(--space-8) var(--space-12); border: 1px solid var(--color-info-100); border-radius: var(--radius-md); background: var(--color-info-50); color: var(--color-info-600); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }

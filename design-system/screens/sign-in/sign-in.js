@@ -1,105 +1,65 @@
-/* Sign-in entry point for returning Tallo customers.
-   This is a front-end prototype: a valid phone/email continues to the mock OTP step. */
+/* Returning-user sign-in entry. Registration keeps its own phone + OTP journey. */
 (() => {
   'use strict';
 
   const IDENTIFIER_KEY = 'tallo.signin.identifier';
-  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
   const $ = (id) => document.getElementById(id);
   const els = {
     form: $('signin-form'),
+    lede: $('signin-lede'),
     input: $('signin-identifier'),
     control: $('signin-control'),
     hint: $('signin-hint'),
     hintText: $('signin-hint-text'),
     hintIcon: $('signin-hint-icon'),
-    fieldIcon: $('signin-field-icon'),
     submit: $('signin-submit'),
   };
-
   const state = { touched: false, submitted: false };
 
-  function readSavedIdentifier() {
+  function readSavedPhone() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(IDENTIFIER_KEY));
-      return saved && typeof saved.value === 'string' ? saved.value : '';
-    } catch (error) {
-      return '';
-    }
+      return saved && saved.kind === 'phone' && typeof saved.value === 'string' ? saved.value : '';
+    } catch (error) { return ''; }
   }
 
-  function classifyIdentifier(value) {
-    const clean = value.trim();
-    if (!clean) return null;
-
-    if (clean.includes('@')) return EMAIL_PATTERN.test(clean) ? 'email' : null;
-
-    // Allow a country prefix and common phone-number separators, but never treat arbitrary text as a number.
-    if (!/^\+?[\d\s().-]+$/.test(clean)) return null;
-    const digitCount = clean.replace(/\D/g, '').length;
-    return digitCount >= 7 && digitCount <= 15 ? 'phone' : null;
+  function phoneDigits(value) { return String(value || '').replace(/\D/g, ''); }
+  function validPhone(value) {
+    const digits = phoneDigits(value);
+    return /^\+?[\d\s().-]+$/.test(String(value || '').trim()) && digits.length >= 10 && digits.length <= 15;
   }
 
   function render() {
     const value = els.input.value.trim();
-    const kind = classifyIdentifier(value);
-    const shouldShowError = state.submitted || (state.touched && value.length > 0 && !kind);
-    let error = '';
-
-    if (shouldShowError) {
-      if (!value) error = 'Enter your phone number or email address.';
-      else if (value.includes('@')) error = 'Enter a valid email address, or use your phone number.';
-      else error = 'Enter a valid phone number or email address.';
-    }
-
-    els.submit.disabled = !kind;
-    els.input.setAttribute('aria-invalid', error ? 'true' : 'false');
+    const valid = validPhone(value);
+    const error = (state.submitted || (state.touched && value.length > 0)) && !valid
+      ? (!value ? 'Enter the phone number linked to your account.' : 'Enter 10 to 15 digits for a valid phone number.')
+      : '';
+    els.submit.disabled = !valid;
+    els.input.setAttribute('aria-invalid', String(Boolean(error)));
     els.control.classList.toggle('is-error', Boolean(error));
     els.hint.classList.toggle('signin__hint--error', Boolean(error));
     els.hint.classList.toggle('ds-field__hint--error', Boolean(error));
     els.hintIcon.hidden = !error;
-
-    if (error) {
-      els.hintText.textContent = error;
-    } else if (kind === 'email') {
-      els.hintText.textContent = 'We’ll email a one-time code to verify it’s you.';
-    } else if (kind === 'phone') {
-      els.hintText.textContent = 'We’ll text a one-time code to verify it’s you.';
-    } else {
-      els.hintText.textContent = 'We’ll send a one-time code to verify it’s you.';
-    }
-
-    const icon = kind === 'email' ? 'i-mail' : kind === 'phone' ? 'i-smartphone' : 'i-user-round';
-    els.fieldIcon.querySelector('use').setAttribute('href', `../../icons/sprite.svg#${icon}`);
+    els.hintText.textContent = error || 'This identifies a sample account. No SMS or OTP is sent.';
   }
 
-  els.input.addEventListener('input', () => render());
-  els.input.addEventListener('blur', () => {
-    state.touched = true;
-    render();
-  });
-
+  els.input.addEventListener('input', render);
+  els.input.addEventListener('blur', () => { state.touched = true; render(); });
   els.form.addEventListener('submit', (event) => {
     event.preventDefault();
     state.submitted = true;
     render();
-
     const value = els.input.value.trim();
-    const kind = classifyIdentifier(value);
-    if (!kind) {
-      els.input.focus();
-      return;
-    }
-
-    try {
-      sessionStorage.setItem(IDENTIFIER_KEY, JSON.stringify({ value, kind }));
-    } catch (error) {
-      // The prototype can still continue when browser storage is unavailable.
-    }
-    window.location.href = '../otp-verification/index.html?mode=signin';
+    if (!validPhone(value)) { els.input.focus(); return; }
+    try { sessionStorage.setItem(IDENTIFIER_KEY, JSON.stringify({ value, kind: 'phone' })); } catch (error) { /* Prototype continues without persistent storage. */ }
+    window.location.href = '/screens/sign-in/pin/index.html';
   });
 
-  els.input.value = readSavedIdentifier();
+  const reason = new URLSearchParams(window.location.search).get('reason');
+  if (reason === 'timeout') els.lede.textContent = 'Your session timed out. Sign in again to continue securely.';
+  else if (reason === 'signed-out') els.lede.textContent = 'You’re signed out. Enter the phone number linked to your sample account.';
+
+  els.input.value = readSavedPhone();
   render();
 })();

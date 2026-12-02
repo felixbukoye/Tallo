@@ -1,48 +1,56 @@
-/* Send money — transfer review.
-   Confirm transfer goes to authorization. Nothing on this screen moves money. */
+/* Send money — transfer review. Confirmation leads to secure authorization; no money moves here. */
 (() => {
   'use strict';
 
   const T = window.Tallo;
+  const UI = window.TalloUI;
   const $ = (id) => document.getElementById(id);
   const draft = T.getDraft();
-  const r = draft.recipient;
+  const recipient = draft.recipient;
 
-  // Guards: a verified recipient and an amount are required
-  if (!r || !r.verified) { window.location.replace('/screens/send/recipient/index.html'); return; }
+  if (!recipient || !recipient.verified) { window.location.replace('/screens/send/recipient/index.html'); return; }
   if (!draft.amount) { window.location.replace('/screens/send/amount/index.html'); return; }
-
-  // Mock processing estimate. Real timing comes from the transfer service.
-  const ETA = 'Usually within minutes';
 
   const amount = draft.amount;
   const fee = T.FEE;
   const total = T.round2(amount + fee);
+  const elements = { confirm: $('confirm'), error: $('rev-error') };
 
-  const els = {
-    confirm: $('confirm'),
-    error: $('rev-error'),
-  };
-
-  $('sum-av').textContent = T.initials(r.name);
-  $('sum-name').textContent = r.name;
-  $('sum-meta').textContent = `${r.bankName} · ${T.maskAccount(r.account)}`;
+  $('sum-av').textContent = T.initials(recipient.name);
+  $('sum-name').textContent = recipient.name;
+  $('sum-meta').textContent = `${recipient.bankName} · ${T.maskAccount(recipient.account)}`;
   $('sum-amount').textContent = T.money(amount);
   $('sum-fee').textContent = T.money(fee);
   $('sum-narr').textContent = draft.narration || 'Not added';
-  $('sum-eta').textContent = ETA;
+  $('sum-eta').textContent = 'Not estimated · local demo only';
   $('sum-total').textContent = T.money(total);
 
-  // The balance may have changed since the amount was entered
   if (total > T.ACCOUNT.balance) {
-    els.error.hidden = false;
-    els.error.textContent = `Insufficient balance. You have ${T.money(T.ACCOUNT.balance)} available. Edit the amount to continue.`;
-    els.confirm.disabled = true;
+    elements.error.hidden = false;
+    elements.error.textContent = `Insufficient sample balance. The total is ${T.money(total)} including the ${T.money(fee)} fee; the sample balance is ${T.money(T.ACCOUNT.balance)}.`;
+    elements.confirm.disabled = true;
   }
 
-  // Authorization is required before any transfer. Confirm never sends money by itself.
-  els.confirm.addEventListener('click', () => {
-    if (els.confirm.disabled) return;
+  elements.confirm.addEventListener('click', () => {
+    if (elements.confirm.disabled) return;
     window.location.href = '/screens/send/authorize/index.html';
+  });
+
+  $('cancel-transfer').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const confirmed = await UI.confirm({
+      title: 'Cancel this transfer?',
+      message: 'Your unfinished sample transfer details will be discarded. Nothing has been sent and no money has moved.',
+      details: [['Recipient', recipient.name], ['Sample amount', T.money(amount)]],
+      confirmLabel: 'Cancel transfer',
+      cancelLabel: 'Continue transfer',
+      iconName: 'i-triangle-alert',
+      destructive: true,
+      opener: button,
+    });
+    if (!confirmed) return;
+    T.clearDraft();
+    try { sessionStorage.removeItem('tallo.grant'); } catch (error) { /* No grant is normally present at review. */ }
+    window.location.href = '/screens/home/index.html';
   });
 })();

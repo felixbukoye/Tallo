@@ -8,7 +8,9 @@
   <title>Sign in · Tallo</title>
   <link rel="stylesheet" href="../../styles/tokens.css">
   <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="/styles/motion.css">
   <link rel="stylesheet" href="sign-in.css">
+  <script src="/screens/shared/nav-dir.js"></script>
 </head>
 <body class="ds-root signin-body">
 
@@ -45,33 +47,33 @@
       Secure sign in
     </span>
     <h1 class="signin__title" id="signin-title">Welcome back</h1>
-    <p class="signin__lede">Enter the phone number or email linked to your account.</p>
+    <p class="signin__lede" id="signin-lede">Enter the phone number linked to your account.</p>
   </section>
 
   <form class="signin__form" id="signin-form" novalidate>
     <div class="ds-field">
-      <label class="ds-field__label" for="signin-identifier">Phone number or email</label>
+      <label class="ds-field__label" for="signin-identifier">Phone number</label>
       <div class="ds-control signin__control" id="signin-control">
-        <svg class="ds-icon ds-icon--20 signin__field-icon" id="signin-field-icon" aria-hidden="true"><use href="../../icons/sprite.svg#i-user-round"/></svg>
-        <input class="ds-input" id="signin-identifier" name="identifier" type="text" inputmode="text"
-               autocomplete="username" autocapitalize="off" spellcheck="false" enterkeyhint="go"
-               placeholder="Phone number or email" aria-describedby="signin-hint" aria-invalid="false">
+        <svg class="ds-icon ds-icon--20 signin__field-icon" id="signin-field-icon" aria-hidden="true"><use href="../../icons/sprite.svg#i-smartphone"/></svg>
+        <input class="ds-input" id="signin-identifier" name="identifier" type="tel" inputmode="numeric"
+               autocomplete="tel" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="18"
+               placeholder="e.g. 0801 234 5678" aria-describedby="signin-hint" aria-invalid="false">
       </div>
       <p class="ds-field__hint signin__hint" id="signin-hint" aria-live="polite">
         <svg class="ds-icon ds-icon--16" id="signin-hint-icon" aria-hidden="true" hidden><use href="../../icons/sprite.svg#i-circle-alert"/></svg>
-        <span id="signin-hint-text">We’ll send a one-time code to verify it’s you.</span>
+        <span id="signin-hint-text">This identifies a sample account. No SMS or OTP is sent.</span>
       </p>
     </div>
 
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block signin__submit" type="submit" id="signin-submit" disabled>
-      <span class="ds-btn__label">Continue</span>
+      <span class="ds-btn__label">Continue to PIN</span>
       <svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="../../icons/sprite.svg#i-chevron-right"/></svg>
     </button>
   </form>
 
   <div class="signin__trust">
     <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-lock"/></svg>
-    <span>Your sign-in code is private and expires in 5 minutes.</span>
+    <span>Your PIN stays on this device. No SMS or OTP is sent.</span>
   </div>
 
   <footer class="signin__footer">
@@ -80,5 +82,7 @@
 </main>
 
 <script src="sign-in.js" defer></script>
+<script src="/screens/shared/system-states.js" defer></script>
+<script src="/screens/shared/motion.js" defer></script>
 </body>
 </html>

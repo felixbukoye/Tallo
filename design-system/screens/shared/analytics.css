@@ -71,7 +71,7 @@
 .bar-row__range { margin-left: var(--space-4); color: var(--color-text-secondary); font-size: var(--type-caption-size); font-weight: 400; }
 .bar-row__value { flex: none; color: var(--color-text-primary); font-size: var(--type-body-sm-size); font-weight: 600; font-variant-numeric: tabular-nums; }
 .bar-track { display: block; width: 100%; height: 8px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-neutral-100); }
-.bar-fill { display: block; width: var(--bar, 0%); min-width: 0; height: 100%; border-radius: inherit; transition: width var(--motion-duration-slow) var(--motion-easing-decelerate); }
+.bar-fill { display: block; width: var(--bar, 0%); min-width: 0; height: 100%; border-radius: inherit; }
 .bar-fill--pink { background: var(--color-pink-600); }
 .bar-fill--neutral { background: var(--color-neutral-500); }
 .weekly-bar + .weekly-bar { padding-top: var(--space-4); }
@@ -181,6 +181,9 @@
 .insight__title { margin: 0; color: var(--color-text-primary); font-size: var(--type-heading-component-size); line-height: var(--type-heading-component-line); font-weight: var(--type-heading-component-weight); }
 .insight__body { margin: var(--space-8) 0 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
 .insight--trends .ds-btn { margin-top: var(--space-12); }
+/* Insights' paused notice sits in the page stack, not under Home's cards. */
+.insights-scroll .insight { margin-top: var(--space-16); }
+.insights-scroll .insight .ds-btn { margin-top: var(--space-4); }
 
 /* Month-to-month category change preview (used when enough data is available). */
 .change-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin: var(--space-12) 0; }
@@ -275,7 +278,11 @@
 .receipt-hero__amount { margin: 0; color: var(--color-financial-negative); font-size: var(--type-display-lg-size); line-height: var(--type-display-lg-line); font-weight: 700; font-variant-numeric: tabular-nums; }
 .receipt-hero__amount.is-in { color: var(--color-success-600); }
 .receipt-hero__merchant { max-width: 100%; margin: 0; overflow-wrap: anywhere; color: var(--color-text-primary); font-size: var(--type-heading-component-size); font-weight: 600; }
-.status-tag { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 28px; padding: var(--space-4) var(--space-8); border: 1px solid transparent; border-radius: var(--radius-full); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; }
+.status-tag { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 28px; padding: var(--space-4) var(--space-8); border: 1px solid transparent; border-radius: var(--radius-full); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; transition: background-color var(--motion-duration-base) var(--motion-easing-standard), border-color var(--motion-duration-base) var(--motion-easing-standard), color var(--motion-duration-base) var(--motion-easing-standard); }
+/* A status that changes on screen re-enters with the shared rise, so pending →
+   posted is visible even when the colours are close. */
+.status-tag.is-updated { animation: ds-rise-in var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+@media (prefers-reduced-motion: reduce) { .status-tag { transition: none; } .status-tag.is-updated { animation: none; } }
 .status-tag--posted { border-color: var(--color-success-100); background: var(--color-success-50); color: var(--color-success-600); }
 .status-tag--pending { border-color: var(--color-warning-100); background: var(--color-warning-50); color: var(--color-warning-700); }
 .status-tag--failed { border-color: var(--color-error-100); background: var(--color-error-50); color: var(--color-error-700); }
@@ -312,5 +319,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar-fill, .category-row, .merchant-row, .transaction-row, .recurring-row, .period-trigger, .skeleton-block { transition: none; animation: none; }
+  .bar-fill, .category-progress__fill, .category-row, .merchant-row, .transaction-row, .recurring-row, .period-trigger, .skeleton-block { transition: none; animation: none; }
 }
+.insights-skeleton-host { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-8) 0 var(--space-24); }
+.insights-skeleton-host .tallo-skeleton { width: 100%; }
