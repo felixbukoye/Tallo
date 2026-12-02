@@ -1,0 +1,245 @@
+/* PIN setup screen — layout, states and motion only.
+   Colour, type, spacing and radius come from the design system tokens.
+   Frame, top bar, intro and buttons come from ../phone-registration/phone-registration.css. */
+
+[hidden] { display: none !important; }
+
+/* Reuse the shared .prg-body and .prg frame from phone-registration.css */
+
+/* PIN cells grid */
+.pin {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pin__cells {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.pin__cell {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-input);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  /* Never show the PIN digit in plain text — the browser masks type="password" natively */
+  color: transparent;
+  -webkit-text-security: disc;
+  text-security: disc;
+  font-family: inherit;
+  font-size: 28px;
+  line-height: 56px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--color-pink-600);
+  outline: none;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-decelerate);
+}
+
+.pin__cell::placeholder { color: transparent; }
+
+.pin__cell:hover:not(:focus):not(:disabled) { border-color: var(--color-neutral-500); }
+
+/* Focused: pink border + soft halo, cell lifts slightly */
+.pin__cell:focus {
+  border-color: var(--color-pink-600);
+  box-shadow: 0 0 0 3px var(--color-pink-100);
+  transform: scale(1.04);
+}
+
+/* Filled: firm border; the pop animation plays once when a digit is entered */
+.pin__cell.is-filled {
+  border-color: var(--color-neutral-700);
+  background: var(--color-neutral-50);
+}
+.pin__cell.is-pop { animation: pin-pop 200ms var(--motion-easing-decelerate); }
+
+/* Incorrect PIN: error border on every cell, group shakes */
+.pin.is-error .pin__cell {
+  border-color: var(--color-error-600);
+  box-shadow: 0 0 0 3px var(--color-error-100);
+}
+.pin.is-error .pin__cell:focus { transform: none; }
+.pin.is-shake { animation: pin-shake 360ms var(--motion-easing-standard); }
+
+/* Successful PIN: success border and tint */
+.pin.is-success .pin__cell {
+  border-color: var(--color-success-600);
+  background: var(--color-success-50);
+  color: transparent;
+}
+
+/* Read-only / finished: dimmed */
+.pin__cell:disabled {
+  background: var(--color-neutral-100);
+  border-color: var(--color-interactive-disabled-border);
+  color: var(--color-interactive-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Step label above the cells */
+.pin-step__label {
+  display: block;
+  margin: 0 0 var(--space-12) 0;
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  letter-spacing: var(--type-heading-section-tracking);
+  color: var(--color-text-secondary);
+}
+
+/* Status line */
+.pin-status {
+  min-height: 24px;
+  margin-top: var(--space-12);
+}
+.pin-status__msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--color-text-secondary);
+}
+.pin-status__msg .ds-icon {
+  width: var(--icon-size-16);
+  height: var(--icon-size-16);
+  stroke-width: var(--icon-stroke-16);
+  margin-top: 2px;
+}
+.pin-status__msg.is-error { color: var(--color-error-600); }
+.pin-status__msg.is-success { color: var(--color-success-600); }
+
+/* Transition between create and confirm steps */
+.pin-step {
+  animation: pin-step-fade 240ms var(--motion-easing-decelerate);
+}
+
+/* ==================== BIOMETRIC SECTION ==================== */
+.bio-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  margin-top: var(--space-40);
+  text-align: center;
+  animation: pin-step-fade 320ms var(--motion-easing-decelerate);
+}
+
+.bio-illustration {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bio-illustration__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bio-heading {
+  margin: 0;
+  font-size: var(--type-heading-section-size);
+  line-height: var(--type-heading-section-line);
+  font-weight: var(--type-heading-section-weight);
+  letter-spacing: var(--type-heading-section-tracking);
+  color: var(--color-text-primary);
+}
+
+.bio-lede {
+  margin: 0;
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-line);
+  color: var(--color-text-secondary);
+  padding: 0 var(--space-8);
+}
+
+.bio-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-12);
+  width: 100%;
+  margin-top: var(--space-16);
+}
+
+/* ==================== SUCCESS / DONE STATE ==================== */
+.pin-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  margin-top: var(--space-40);
+  animation: pin-fade 240ms var(--motion-easing-decelerate);
+}
+.pin-done__title:focus { outline: none; }
+
+/* Toast host, pinned inside the screen frame */
+.pin-toast {
+  position: absolute;
+  left: var(--space-16);
+  right: var(--space-16);
+  bottom: max(var(--space-24), env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  pointer-events: none;
+}
+.pin-toast .ds-toast { pointer-events: auto; animation: pin-fade 200ms var(--motion-easing-decelerate); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes pin-pop {
+  0%   { transform: scale(0.92); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+@keyframes pin-step-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pin-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin__cell, .pin__cell:focus { transform: none; transition: none; }
+  .pin__cell.is-pop, .pin.is-shake, .pin-step, .pin-done, .pin-toast .ds-toast { animation: none; }
+}
+
+/* Desktop preview: phone-sized card */
+@media (min-width: 600px) {
+  .prg-body { display: grid; place-items: center; padding: var(--space-40) 0; }
+  .prg {
+    width: 390px;
+    height: 844px;
+    min-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+  }
+}
