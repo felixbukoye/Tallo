@@ -436,33 +436,29 @@
   background: var(--color-surface-default);
   border-top: 1px solid var(--color-border-default);
 }
-/* Bottom navigation: inactive tabs are plain grey; the active tab is a filled
-   chip in its feature accent (data-tone), with white icon and label. The fill
-   replaces the old top indicator line. */
+/* Bottom navigation: the active tab's icon and label are brand pink; inactive
+   tabs stay neutral grey. No chip or pill behind the icon — the icon colour
+   itself is the state, and it is always pink regardless of the screen. */
 .tabbar__item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  margin: 8px 6px;
   min-height: 44px;
-  padding: 6px 4px;
-  border-radius: var(--radius-full);
   color: var(--color-neutral-500);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   text-decoration: none;
-  transition: background 200ms var(--motion-easing-standard), color 200ms var(--motion-easing-standard);
+  transition: color 200ms var(--motion-easing-standard);
 }
 .tabbar__item .ds-icon { color: inherit; }
 .tabbar__item[aria-current="page"] {
-  background: var(--tone, var(--color-pink-600));
-  color: var(--color-neutral-0);
+  color: var(--color-pink-600);
   font-weight: 600;
 }
-.tabbar__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-full); }
+.tabbar__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-md); }
 
 /* Toast host */
 .app-toast {
