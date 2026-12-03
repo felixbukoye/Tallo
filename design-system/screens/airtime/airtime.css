@@ -42,20 +42,19 @@
 .airtime-network__input:focus-visible + .airtime-network__card { outline: none; box-shadow: var(--shadow-focus); }
 .airtime-network:hover .airtime-network__card { border-color: var(--color-neutral-600); }
 .airtime-network__input:checked + .airtime-network__card:hover { border-color: var(--color-pink-700); }
-.airtime-network__identifier {
-  display: grid;
-  place-items: center;
+/* Network provider logos: the carrier's own brand mark on a white tile. */
+.airtime-network__logo {
+  display: block;
   flex: none;
   width: 34px;
   height: 34px;
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 2px;
   border-radius: var(--radius-sm);
-  background: var(--tone-soft, var(--color-neutral-100));
-  color: var(--tone, var(--color-neutral-800));
-  font-size: var(--type-caption-size);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
 }
-.airtime-network__input:checked + .airtime-network__card .airtime-network__identifier { background: var(--tone, var(--color-pink-600)); color: var(--color-text-inverse); }
 .airtime-network__name { flex: 1; min-width: 0; overflow: hidden; color: var(--color-text-primary); font-size: var(--type-body-sm-size); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .airtime-network__check { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--color-border-control); border-radius: var(--radius-full); color: transparent; font-size: 12px; font-weight: 700; }
 .airtime-network__input:checked + .airtime-network__card .airtime-network__check { border-color: var(--color-pink-600); background: var(--color-pink-600); color: var(--color-text-inverse); }
@@ -160,6 +159,7 @@
 .airtime-receipt-card { overflow: hidden; margin-top: var(--space-20); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-surface-default); }
 .airtime-receipt-card__head { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); background: var(--color-surface-muted); }
 .airtime-receipt-card__identifier { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--tone-soft, var(--color-neutral-100)); color: var(--tone, var(--color-neutral-800)); font-size: var(--type-body-sm-size); font-weight: 700; }
+.airtime-receipt-card__identifier.airtime-receipt-card__identifier--logo { background: var(--color-surface-default); border: 1px solid var(--color-border-default); }
 .airtime-receipt-card__provider { margin: 0; color: var(--color-text-primary); font-size: var(--type-body-size); line-height: var(--type-body-line); font-weight: 600; }
 .airtime-receipt-card__label { margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
 .airtime-receipt-card__rows { margin: 0; padding: 0 var(--space-16); }
@@ -173,7 +173,7 @@
   .airtime-scroll { padding-right: var(--space-screen-x-compact); padding-left: var(--space-screen-x-compact); }
   .airtime-network-grid { gap: var(--space-4); }
   .airtime-network__card { gap: var(--space-4); padding: var(--space-8) var(--space-4); }
-  .airtime-network__identifier { width: 30px; height: 30px; }
+  .airtime-network__logo { width: 30px; height: 30px; }
   .airtime-network__name { font-size: var(--type-caption-size); }
   .airtime-quick-amounts { gap: var(--space-4); }
   .airtime-chip { padding: 0 var(--space-4); }

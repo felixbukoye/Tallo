@@ -1,8 +1,17 @@
-/* Airtime prototype: fictional network choices, explicit review, local outcomes only. */
+/* Airtime prototype: real Nigerian networks (MTN, Glo, Airtel, 9mobile) shown
+   with their brand logos; explicit review, local outcomes only. No carrier
+   lookup or airtime delivery occurs. */
 (() => {
   'use strict';
 
   const T = window.Tallo;
+  // Brand logos keyed by the network radio value; the receipt shows the mark.
+  const NETWORK_LOGOS = {
+    mtn: '/icons/logos/mtn.png',
+    glo: '/icons/logos/glo.png',
+    airtel: '/icons/logos/airtel.png',
+    '9mobile': '/icons/logos/9mobile.png',
+  };
   const UI = window.TalloUI;
   const $ = (id) => document.getElementById(id);
   const phone = $('airtime-phone');
@@ -195,7 +204,11 @@
     $('airtime-receipt-status-icon').innerHTML = T.icon(outcome.icon, 20);
     $('airtime-receipt-title').textContent = outcome.title;
     $('airtime-receipt-copy').textContent = outcome.copy;
-    $('airtime-receipt-code').textContent = receipt.networkCode;
+    const receiptLogo = NETWORK_LOGOS[receipt.networkId] || null;
+    const receiptMark = $('airtime-receipt-code');
+    receiptMark.classList.toggle('airtime-receipt-card__identifier--logo', Boolean(receiptLogo));
+    receiptMark.innerHTML = receiptLogo ? `<img class="txn__logo" src="${receiptLogo}" alt="">` : '';
+    if (!receiptLogo) receiptMark.textContent = receipt.networkCode;
     $('airtime-receipt-network').textContent = receipt.network;
     $('airtime-receipt-phone').textContent = receipt.recipient;
     $('airtime-receipt-amount').textContent = T.money(receipt.amount);
