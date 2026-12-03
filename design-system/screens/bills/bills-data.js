@@ -1,4 +1,5 @@
-/* Fictional billers and storage for the bill-payment demo. No provider API is connected. */
+/* Popular Nigerian billers (brand logos where a real company mark exists) for
+   the bill-payment demo. No provider API is connected. */
 (() => {
   'use strict';
 
@@ -6,37 +7,37 @@
   const RESULT_KEY = 'tallo.bills.demoResult';
 
   const CATEGORIES = [
-    { id: 'electricity', name: 'Electricity', icon: 'i-zap', description: 'Power and meter payments' },
-    { id: 'internet', name: 'Internet', icon: 'i-globe', description: 'Home broadband' },
-    { id: 'cable', name: 'Cable TV', icon: 'i-tv', description: 'TV subscriptions' },
-    { id: 'other', name: 'Other supported bills', icon: 'i-receipt', description: 'Water and school fees' },
+    { id: 'electricity', name: 'Electricity', icon: 'i-zap', logo: '/icons/logos/ikedc.png', description: 'Power and meter payments' },
+    { id: 'internet', name: 'Internet', icon: 'i-globe', logo: '/icons/logos/spectranet.png', description: 'Home broadband' },
+    { id: 'cable', name: 'Cable TV', icon: 'i-tv', logo: '/icons/logos/dstv.png', description: 'DStv, GOtv and more' },
+    { id: 'education', name: 'Education', icon: 'i-graduation-cap', logo: '/icons/logos/jamb.png', description: 'Exam and school fees' },
   ];
 
   const BILLERS = [
     {
-      id: 'metro-power', category: 'electricity', name: 'Metro Power', service: 'Electricity',
-      accountLabel: 'Meter number', exampleReference: 'MTR-4821',
+      id: 'ikedc', category: 'electricity', name: 'IKEDC', service: 'Electricity', logo: '/icons/logos/ikedc.png',
+      accountLabel: 'Meter number', exampleReference: 'IKD-4821',
       lastActivity: { date: 'Nov 26', amount: 62.40 },
     },
     {
-      id: 'connectnet-fibre', category: 'internet', name: 'ConnectNet Fibre', service: 'Internet',
-      accountLabel: 'Subscriber ID', exampleReference: 'NET-6038',
+      id: 'spectranet', category: 'internet', name: 'Spectranet', service: 'Internet', logo: '/icons/logos/spectranet.png',
+      accountLabel: 'Account number', exampleReference: 'SPC-6038',
     },
     {
-      id: 'viewplus-cable', category: 'cable', name: 'ViewPlus Cable', service: 'Cable TV',
-      accountLabel: 'Smartcard number', exampleReference: 'TV-4106',
+      id: 'dstv', category: 'cable', name: 'DStv', service: 'Cable TV', logo: '/icons/logos/dstv.png',
+      accountLabel: 'Smartcard number', exampleReference: 'DST-4106',
     },
     {
-      id: 'city-water', category: 'other', name: 'City Water', service: 'Water',
-      accountLabel: 'Customer number', exampleReference: 'WTR-2974',
+      id: 'gotv', category: 'cable', name: 'GOtv', service: 'Cable TV', logo: '/icons/logos/gotv.png',
+      accountLabel: 'IUC number', exampleReference: 'GOT-5128',
     },
     {
-      id: 'brightsteps-school', category: 'other', name: 'BrightSteps School', service: 'School fees',
-      accountLabel: 'Student reference', exampleReference: 'SCH-5128',
+      id: 'jamb', category: 'education', name: 'JAMB', service: 'Exam fees', logo: '/icons/logos/jamb.png',
+      accountLabel: 'Profile number', exampleReference: 'JMB-2974',
     },
   ];
 
-  const RECENT_BILLER_IDS = ['metro-power', 'connectnet-fibre', 'viewplus-cable', 'city-water'];
+  const RECENT_BILLER_IDS = ['ikedc', 'dstv', 'gotv', 'spectranet'];
 
   function read(key) {
     try { return JSON.parse(sessionStorage.getItem(key)) || null; } catch (error) { return null; }

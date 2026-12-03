@@ -83,22 +83,13 @@
       </div>
     </div>
 
-    <!-- Quick questions live in the composer tray (tali-chat.js), not in the
-         reply flow, so they never disturb an answer. -->
+    <!-- Tali greets Felix on open (tali-chat.js); the quick questions hang
+         off that greeting message and hide once a question is sent. -->
 
   </div>
 
   <!-- Bottom input -->
   <footer class="tali-input-footer">
-    <section class="tali-quicktray" id="suggestions" aria-labelledby="suggestions-label">
-      <div class="tali-quicktray__head">
-        <p class="tali-quicktray__label" id="suggestions-label">Quick questions</p>
-        <button class="ds-btn ds-btn--icon ds-btn--ghost tali-quicktray__close" type="button" id="quick-close" aria-label="Hide quick questions" title="Hide quick questions">
-          <svg class="ds-icon ds-icon--16" aria-hidden="true"><use href="../../icons/sprite.svg#i-x"/></svg>
-        </button>
-      </div>
-      <div class="tali-suggestions__list" id="suggestions-list"></div>
-    </section>
     <div class="tali-input-wrap">
       <textarea class="tali-input" id="input" placeholder="Ask about your money" rows="1" data-minrows="1" data-maxrows="4" aria-label="Ask Tali about your money"></textarea>
       <button class="ds-btn ds-btn--icon ds-btn--ghost tali-send" type="button" id="send" disabled aria-label="Send">

@@ -78,47 +78,18 @@
 .tali-nav-actions .ds-btn--icon.ds-btn--ghost:hover:not(:disabled) { --btn-bg: var(--color-pink-50); }
 .tali-btn-clear .ds-icon { color: var(--color-error-600); }
 
-/* Quick questions: a tray inside the composer that pops up whenever Tali is
-   opened and again after clearing history. It closes when a question is sent
-   or via its close button, so it never disturbs the reply flow. */
-.tali-quicktray {
-  display: grid;
-  gap: var(--space-8);
-  margin: 0 var(--space-screen-x) var(--space-12);
-  padding: var(--space-12);
-  background: var(--color-surface-default);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-}
-.tali-quicktray[hidden] { display: none; }
-.tali-quicktray__head {
+/* Quick questions hang off Tali's greeting message, appearing whenever the
+   assistant opens and again after clearing history. They hide once a question
+   is sent, so they never disturb the reply flow. */
+.tali-reply__questions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-8);
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px dashed var(--color-border-default);
 }
-.tali-quicktray__label {
-  margin: 0;
-  font-size: var(--type-label-sm-size);
-  line-height: var(--type-label-sm-line);
-  font-weight: 700;
-  letter-spacing: var(--type-label-sm-tracking);
-  text-transform: uppercase;
-  color: var(--color-pink-700);
-}
-.tali-quicktray__close {
-  width: 28px;
-  height: 28px;
-}
-.tali-suggestions__list {
-  display: flex;
-  gap: var(--space-8);
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-.tali-suggestions__list::-webkit-scrollbar { display: none; }
+.tali-reply__questions[hidden] { display: none; }
 .tali-suggestion {
   display: flex;
   align-items: center;
@@ -446,7 +417,7 @@
   align-items: flex-end;
   gap: var(--space-8);
   padding: var(--space-4);
-  background: var(--color-surface-default);
+  background: var(--color-surface-muted);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-sm);
@@ -509,7 +480,7 @@
 .tali-msg--assistant { animation-duration: var(--motion-duration-slow); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tali-msg, .tali-thinking__dot, .tali-brand__mark, .tali-suggestions.is-resurfaced { animation: none; }
+  .tali-msg, .tali-thinking__dot, .tali-brand__mark, .tali-reply__questions { animation: none; }
   .tali-thinking__dot { opacity: 0.55; transform: none; }
   .tali-input-wrap, .tali-send, .tali-reply__tool { transition: none; }
   .tali-suggestion:active:not(:disabled), .tali-send:not([disabled]):active, .tali-reply__tool:active { transform: none; }

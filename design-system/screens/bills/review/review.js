@@ -25,7 +25,10 @@
   $('review-amount').textContent = T.money(amount);
   $('review-fee').textContent = T.money(fee);
   $('review-total').textContent = T.money(total);
-  $('review-icon').innerHTML = T.icon(category.icon, 24);
+  $('review-icon').innerHTML = biller.logo
+    ? `<img class="txn__logo" src="${biller.logo}" alt="">`
+    : T.icon(category.icon, 24);
+  $('review-icon').classList.toggle('bill-review-card__icon--logo', Boolean(biller.logo));
   $('edit-bill').href = draft.formUrl || `/screens/bills/form/index.html?category=${encodeURIComponent(category.id)}&biller=${encodeURIComponent(biller.id)}`;
   $('review-back').href = $('edit-bill').href;
 

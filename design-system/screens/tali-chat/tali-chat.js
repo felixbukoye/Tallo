@@ -23,16 +23,12 @@
     history: $('history'),
     privacy: $('privacy'),
     clear: $('clear'),
-    suggestions: $('suggestions'),
-    suggestionsLabel: $('suggestions-label'),
-    suggestionsList: $('suggestions-list'),
     content: $('content'),
     conversation: $('conversation'),
     scroller: $('scroller'),
     thinking: $('thinking'),
     input: $('input'),
     send: $('send'),
-    quickClose: $('quick-close'),
     footer: document.querySelector('.tali-input-footer'),
     skeleton: $('tali-skeleton'),
   };
@@ -46,6 +42,10 @@
     { q: 'What bills are coming up?', icon: 'i-bell', tone: 'amber' },
     { q: 'Help me build a budget', icon: 'i-wallet', tone: 'teal' },
   ];
+
+  // Tali greets Felix as soon as the assistant opens, and the quick questions
+  // hang off that greeting message.
+  const GREETING = 'Hi Felix, I am Tali, your AI assistant \u2014 and I am here to explain everything about how your money has been going. I can break down what you have been spending on, watch your bills and subscriptions, and help you plan what comes next. Ask me anything, or start with one of these quick questions:';
 
   // Reply states that carry a chip and a tinted card.
   const REPLY_VARIANTS = ['action', 'support', 'insufficient', 'unavailable'];
@@ -424,15 +424,18 @@
 
   function restoreConversation() {
     els.scroller.replaceChildren();
-    currentConversation.messages.forEach((message) => addMessage(message.text, message.kind, {
-      time: message.time,
-      actions: message.actions,
-      variant: message.variant,
-      followUps: message.followUps,
-      artifact: message.artifact,
-      animate: false,
-      persist: false,
-    }));
+    currentConversation.messages.forEach((message) => {
+      const wrapper = addMessage(message.text, message.kind, {
+        time: message.time,
+        actions: message.actions,
+        variant: message.variant,
+        followUps: message.followUps,
+        artifact: message.artifact,
+        animate: false,
+        persist: false,
+      });
+      if (message.kind === 'assistant' && message.text === GREETING) greetingWrapper = wrapper;
+    });
     state.historyEnabled = currentConversation.messages.length > 0;
   }
 
@@ -463,19 +466,14 @@
     }
   });
 
-  /* Quick questions pop up in the composer whenever Tali opens, so they are
-     ready by default. The tray closes when a question is sent or via its close
-     button, so suggestions never disturb the reply flow. */
-  function openQuickTray() {
-    els.suggestions.hidden = false;
-  }
+  /* Tali greets Felix the moment the assistant opens, and the quick questions
+     live on that greeting message. They hide once a question is sent, so the
+     suggestions never disturb the reply flow, and there is no toggle. */
+  let greetingWrapper = null;
+  let questionsHost = null;
 
-  function closeQuickTray() {
-    els.suggestions.hidden = true;
-  }
-
-  function renderSuggestions() {
-    els.suggestionsList.replaceChildren();
+  function renderQuickQuestions(host) {
+    host.replaceChildren();
     SUGGESTIONS.forEach(({ q: question, icon, tone }) => {
       const button = document.createElement('button');
       button.className = 'tali-suggestion';
@@ -495,8 +493,36 @@
         updateSendState();
         submitQuestion(question);
       });
-      els.suggestionsList.appendChild(button);
+      host.appendChild(button);
     });
+  }
+
+  function showGreetingQuestions() {
+    if (!greetingWrapper) return;
+    if (!questionsHost || !questionsHost.isConnected) {
+      questionsHost = document.createElement('div');
+      questionsHost.className = 'tali-reply__questions';
+      renderQuickQuestions(questionsHost);
+      (greetingWrapper.querySelector('.tali-reply') || greetingWrapper).appendChild(questionsHost);
+    }
+    questionsHost.hidden = false;
+    scrollToBottom();
+  }
+
+  function hideGreetingQuestions() {
+    if (questionsHost) questionsHost.hidden = true;
+  }
+
+  function greetUser() {
+    greetingWrapper = addMessage(GREETING, 'assistant');
+    showGreetingQuestions();
+  }
+
+  function ensureGreeting() {
+    const hasAsked = currentConversation.messages.some((message) => message.kind === 'user');
+    if (hasAsked) return;
+    if (!greetingWrapper) greetUser();
+    else showGreetingQuestions();
   }
 
   function submitQuestion(text) {
@@ -506,7 +532,7 @@
     resizeTextarea();
     updateSendState();
     state.historyEnabled = true;
-    closeQuickTray();
+    hideGreetingQuestions();
     showThinking(true);
     responseTimer = window.setTimeout(() => {
       responseTimer = null;
@@ -1060,14 +1086,15 @@
     els.scroller.replaceChildren();
     els.input.value = '';
     resizeTextarea();
-    openQuickTray();
     updateSendState();
     conversations = [];
     currentConversation = newConversation();
     state.historyEnabled = false;
     state.cleared = true;
+    greetingWrapper = null;
+    questionsHost = null;
     try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Clear the visible chat even if storage is unavailable. */ }
-    renderSuggestions();
+    greetUser();
     toast('Tali history cleared', 'Saved chats were removed.');
   }
 
@@ -1136,7 +1163,7 @@
 
   function revealConversation() {
     els.skeleton.hidden = true;
-    openQuickTray();
+    ensureGreeting();
     els.conversation.hidden = false;
     els.footer.hidden = false;
     showThinking(false);
@@ -1150,14 +1177,12 @@
   }
 
   function init() {
-    renderSuggestions();
     restoreConversation();
     updateSendState();
     setGreeting();
     restoreBackLink();
 
     els.send.addEventListener('click', () => submitQuestion(els.input.value.trim()));
-    els.quickClose.addEventListener('click', closeQuickTray);
     els.clear.addEventListener('click', clearConversation);
     els.history.addEventListener('click', openHistory);
     if (els.privacy) els.privacy.addEventListener('click', openPrivacy);
@@ -1166,7 +1191,6 @@
     if (previewLoading) {
       els.skeleton.replaceChildren(UI.skeleton('tali'));
       els.skeleton.hidden = false;
-      els.suggestions.hidden = true;
       els.conversation.hidden = true;
       els.footer.hidden = true;
       window.setTimeout(revealConversation, 900);

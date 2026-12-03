@@ -13,7 +13,7 @@
   const requestedBiller = B.billerById(params.get('biller'));
   const initialBiller = requestedBiller && requestedBiller.category === category.id
     ? requestedBiller
-    : (category.id === 'other' ? null : choices[0] || null);
+    : (choices.length === 1 ? choices[0] : null);
   const state = {
     biller: initialBiller,
     customerReference: initialBiller ? initialBiller.exampleReference : '',
@@ -56,7 +56,7 @@
   function renderProviders() {
     els.providers.innerHTML = choices.map((biller) => `
       <button class="bill-provider" type="button" data-biller="${biller.id}" aria-pressed="${Boolean(state.biller && state.biller.id === biller.id)}">
-        <span class="bill-provider__icon"><svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#${category.icon}"/></svg></span>
+        <span class="bill-provider__icon${biller.logo ? ' bill-provider__icon--logo' : ''}">${biller.logo ? `<img class="txn__logo" src="${biller.logo}" alt="">` : `<svg class="ds-icon ds-icon--20" aria-hidden="true"><use href="/icons/sprite.svg#${category.icon}"/></svg>`}</span>
         <span class="bill-provider__copy"><span class="bill-provider__name">${biller.name}</span><span class="bill-provider__meta">${biller.service}</span></span>
         <span class="bill-provider__mark" aria-hidden="true"><svg class="ds-icon ds-icon--16"><use href="/icons/sprite.svg#i-check"/></svg></span>
       </button>`).join('');
@@ -73,10 +73,8 @@
   function render() {
     document.title = `${category.name} bill · Tallo`;
     els.title.textContent = `Pay ${category.name.toLowerCase()}.`;
-    els.copy.textContent = category.id === 'other'
-      ? 'Choose a supported service, then enter a reference and amount.'
-      : 'Choose a biller and enter a reference and amount.';
-    els.selectedCategory.innerHTML = `${T.icon(category.icon, 20)}<span>${category.name}</span>`;
+    els.copy.textContent = 'Choose a biller and enter a reference and amount.';
+    els.selectedCategory.innerHTML = `${category.logo ? `<span class="bill-category-selected__logo"><img class="txn__logo" src="${category.logo}" alt=""></span>` : T.icon(category.icon, 20)}<span>${category.name}</span>`;
     renderProviders();
     els.customerLabel.textContent = state.biller ? state.biller.accountLabel : 'Customer or account reference';
     if (els.customerReference.value !== state.customerReference) els.customerReference.value = state.customerReference;
