@@ -166,15 +166,33 @@
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close('edit'); });
   dialog.addEventListener('close', () => { if (!entry.hidden && dialog.returnValue !== 'complete') continueButton.focus(); });
 
+  const NETWORK_SHORT = { mtn: 'MTN', glo: 'Glo', airtel: 'Airtel', '9mobile': '9mobile' };
+
   function createReceipt(details, retryCount = 0) {
     const lastDigit = Math.floor(details.amount) % 10;
     const status = lastDigit === 7 ? 'pending' : lastDigit === 9 ? 'failed' : 'success';
+    const reference = `AIR-${T.makeReference().replace(/^TLO-/, '')}`;
+    // Record the demo top-up in the shared ledger so it shows in recent
+    // activity and moves spending and the sample balance. Failed attempts
+    // record nothing; the reference keeps replays idempotent.
+    if (status !== 'failed') {
+      T.recordActivity({
+        ref: reference,
+        merchant: `${NETWORK_SHORT[details.networkId] || details.networkCode} Airtime`,
+        merchantId: `${details.networkId}-airtime`,
+        category: 'Airtime',
+        icon: 'i-smartphone',
+        amount: -details.total,
+        type: 'payment',
+        status: status === 'pending' ? 'pending' : 'posted',
+      });
+    }
     return {
       ...details,
       status,
       retryable: status === 'failed',
       attempt: retryCount + 1,
-      reference: `AIR-${T.makeReference().replace(/^TLO-/, '')}`,
+      reference,
       createdAt: Date.now(),
       outcomeRule: 'whole-dollar digit: 7 pending, 9 failed, otherwise success',
     };
@@ -193,9 +211,9 @@
     $('airtime-top-title').textContent = 'Result';
 
     const outcome = {
-      success: { badge: 'Successful', icon: 'i-circle-check', title: 'Airtime top-up successful.', copy: 'This is a result. No airtime was delivered and no balance was debited.' },
-      pending: { badge: 'Pending', icon: 'i-clock', title: 'Your airtime top-up is still pending.', copy: 'Your top-up is still being processed. No balance was debited.' },
-      failed: { badge: 'Failed', icon: 'i-circle-x', title: 'This top-up failed.', copy: 'We couldn’t complete this top-up. No balance was debited.' },
+      success: { badge: 'Successful', icon: 'i-circle-check', title: 'Airtime top-up successful.', copy: 'This is a demo result — no real airtime was delivered and no real money moved. It is recorded in your recent activity and the sample balance.' },
+      pending: { badge: 'Pending', icon: 'i-clock', title: 'Your airtime top-up is still pending.', copy: 'Your top-up is still being processed. It is recorded in your recent activity as pending.' },
+      failed: { badge: 'Failed', icon: 'i-circle-x', title: 'This top-up failed.', copy: 'We couldn’t complete this top-up. Your balance wasn’t debited and nothing was recorded.' },
     }[receipt.status];
     const status = $('airtime-receipt-status');
     status.textContent = outcome.badge;

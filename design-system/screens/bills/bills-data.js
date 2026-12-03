@@ -15,24 +15,24 @@
 
   const BILLERS = [
     {
-      id: 'ikedc', category: 'electricity', name: 'IKEDC', service: 'Electricity', logo: '/icons/logos/ikedc.png',
+      id: 'ikedc', category: 'electricity', name: 'IKEDC', service: 'Electricity', logo: '/icons/logos/ikedc.png', txnCategory: 'Utilities', txnIcon: 'i-zap',
       accountLabel: 'Meter number', exampleReference: 'IKD-4821',
       lastActivity: { date: 'Nov 26', amount: 62.40 },
     },
     {
-      id: 'spectranet', category: 'internet', name: 'Spectranet', service: 'Internet', logo: '/icons/logos/spectranet.png',
+      id: 'spectranet', category: 'internet', name: 'Spectranet', service: 'Internet', logo: '/icons/logos/spectranet.png', txnCategory: 'Utilities', txnIcon: 'i-globe',
       accountLabel: 'Account number', exampleReference: 'SPC-6038',
     },
     {
-      id: 'dstv', category: 'cable', name: 'DStv', service: 'Cable TV', logo: '/icons/logos/dstv.png',
+      id: 'dstv', category: 'cable', name: 'DStv', service: 'Cable TV', logo: '/icons/logos/dstv.png', txnCategory: 'Entertainment', txnIcon: 'i-tv',
       accountLabel: 'Smartcard number', exampleReference: 'DST-4106',
     },
     {
-      id: 'gotv', category: 'cable', name: 'GOtv', service: 'Cable TV', logo: '/icons/logos/gotv.png',
+      id: 'gotv', category: 'cable', name: 'GOtv', service: 'Cable TV', logo: '/icons/logos/gotv.png', txnCategory: 'Entertainment', txnIcon: 'i-tv',
       accountLabel: 'IUC number', exampleReference: 'GOT-5128',
     },
     {
-      id: 'jamb', category: 'education', name: 'JAMB', service: 'Exam fees', logo: '/icons/logos/jamb.png',
+      id: 'jamb', category: 'education', name: 'JAMB', service: 'Exam fees', logo: '/icons/logos/jamb.png', txnCategory: 'Education', txnIcon: 'i-graduation-cap',
       accountLabel: 'Profile number', exampleReference: 'JMB-2974',
     },
   ];

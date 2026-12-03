@@ -57,6 +57,21 @@
         createdAt: Date.now(),
         outcomeRule: 'whole-dollar digit: 7 pending, 9 failed, otherwise success',
       });
+      // Record the demo payment in the shared ledger: it shows up in recent
+      // activity and moves the sample balance and spending. Failed attempts
+      // record nothing. The reference makes replays idempotent.
+      if (saved && status !== 'failed') {
+        T.recordActivity({
+          ref: reference,
+          merchant: biller.name,
+          merchantId: biller.id,
+          category: biller.txnCategory,
+          icon: biller.txnIcon,
+          amount: -total,
+          type: 'bill payment',
+          status: status === 'pending' ? 'pending' : 'posted',
+        });
+      }
       if (!saved) {
         confirm.disabled = false;
         confirm.removeAttribute('aria-busy');
