@@ -46,7 +46,7 @@
     },
     {
       id: 'bill-pending', tone: 'pending', icon: 'i-clock',
-      title: 'Metro Power payment is pending',
+      title: 'IKEDC payment is pending',
       body: 'A $62.40 payment is pending. It is not counted in Insights until it posts.',
       time: 'Nov 26 · 8:05 AM', group: 'This week',
       href: '/screens/activity/transaction/index.html?id=t5&from=%2Fscreens%2Fhome%2Findex.html',

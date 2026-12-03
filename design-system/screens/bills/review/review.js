@@ -25,7 +25,10 @@
   $('review-amount').textContent = T.money(amount);
   $('review-fee').textContent = T.money(fee);
   $('review-total').textContent = T.money(total);
-  $('review-icon').innerHTML = T.icon(category.icon, 24);
+  $('review-icon').innerHTML = biller.logo
+    ? `<img class="txn__logo" src="${biller.logo}" alt="">`
+    : T.icon(category.icon, 24);
+  $('review-icon').classList.toggle('bill-review-card__icon--logo', Boolean(biller.logo));
   $('edit-bill').href = draft.formUrl || `/screens/bills/form/index.html?category=${encodeURIComponent(category.id)}&biller=${encodeURIComponent(biller.id)}`;
   $('review-back').href = $('edit-bill').href;
 
@@ -54,6 +57,21 @@
         createdAt: Date.now(),
         outcomeRule: 'whole-dollar digit: 7 pending, 9 failed, otherwise success',
       });
+      // Record the demo payment in the shared ledger: it shows up in recent
+      // activity and moves the sample balance and spending. Failed attempts
+      // record nothing. The reference makes replays idempotent.
+      if (saved && status !== 'failed') {
+        T.recordActivity({
+          ref: reference,
+          merchant: biller.name,
+          merchantId: biller.id,
+          category: biller.txnCategory,
+          icon: biller.txnIcon,
+          amount: -total,
+          type: 'bill payment',
+          status: status === 'pending' ? 'pending' : 'posted',
+        });
+      }
       if (!saved) {
         confirm.disabled = false;
         confirm.removeAttribute('aria-busy');

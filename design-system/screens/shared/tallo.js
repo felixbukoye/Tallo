@@ -30,6 +30,16 @@
     lastUpdated: 'today at 9:41 AM',
   };
 
+  // The sample balance follows whatever is recorded in this browser, so demo
+  // payments made in the app keep Home, Insights and validation in step.
+  try {
+    const savedAccount = JSON.parse(localStorage.getItem('tallo.account.v1'));
+    if (savedAccount && typeof savedAccount.balance === 'number') {
+      ACCOUNT.balance = savedAccount.balance;
+      ACCOUNT.lastUpdated = 'just now';
+    }
+  } catch (error) { /* Storage can be unavailable in a restricted browser. */ }
+
   // Mock transfer fee. Real pricing comes from the product spec.
   const FEE = 1.5;
 
@@ -74,9 +84,17 @@
     netflix: '/icons/logos/netflix.png',
     spotify: '/icons/logos/spotify.png',
     'mtn-airtime': '/icons/logos/mtn.png',
+    'glo-airtime': '/icons/logos/glo.png',
+    'airtel-airtime': '/icons/logos/airtel.png',
+    '9mobile-airtime': '/icons/logos/9mobile.png',
     bolt: '/icons/logos/bolt.png',
     jumia: '/icons/logos/jumia.png',
     'chicken-republic': '/icons/logos/chicken-republic.png',
+    ikedc: '/icons/logos/ikedc.png',
+    dstv: '/icons/logos/dstv.png',
+    gotv: '/icons/logos/gotv.png',
+    spectranet: '/icons/logos/spectranet.png',
+    jamb: '/icons/logos/jamb.png',
   };
   const merchantLogo = (merchantId) => MERCHANT_LOGOS[merchantId] || null;
 
@@ -101,6 +119,47 @@
     };
   };
 
+  /* ---------- Recorded activity ----------
+     Anything the user does in the demo money flows (paying a bill, buying
+     airtime, sending money) is recorded here, so recent activity, Insights
+     spending and Tali all reflect it and the sample balance moves with it.
+     Records live in this browser only; nothing leaves the device, and no real
+     money ever moves. Replaying the same result (same reference) never
+     double-counts. */
+  const ACTIVITY_KEY = 'tallo.activity.v1';
+  const readActivity = () => {
+    try { return JSON.parse(localStorage.getItem(ACTIVITY_KEY)) || []; } catch (error) { return []; }
+  };
+  const writeActivity = (items) => {
+    try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(items.slice(0, 100))); } catch (error) { /* Storage can be unavailable in a restricted browser. */ }
+  };
+
+  function recordActivity({ ref, merchant, merchantId, category, icon, amount, type, status }) {
+    const items = readActivity();
+    const existing = items.find((item) => item.reference === ref);
+    if (existing) return existing;
+    const created = new Date();
+    const time = created.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const date = `${created.getFullYear()}-${String(created.getMonth() + 1).padStart(2, '0')}-${String(created.getDate()).padStart(2, '0')}`;
+    const txn = transaction({
+      id: `u${Date.now()}`,
+      merchantId, merchant, category, icon,
+      amount: round2(amount),
+      date, time,
+      when: `Today, ${time}`,
+      type: type || 'payment',
+      status: status || 'posted',
+      reference: ref,
+    });
+    items.unshift(txn);
+    writeActivity(items);
+    TRANSACTIONS.unshift(txn);
+    ACCOUNT.balance = round2(ACCOUNT.balance + txn.amount);
+    ACCOUNT.lastUpdated = 'just now';
+    try { localStorage.setItem('tallo.account.v1', JSON.stringify({ balance: ACCOUNT.balance })); } catch (error) { /* Same as above. */ }
+    return txn;
+  }
+
   // The prototype ledger: the original five rows plus recorded history back to
   // Aug 2026, so Tali and Insights have real patterns to read. Dates translate
   // relative labels against Tallo's 2 Dec 2026 date. Everything stays mock data;
@@ -111,7 +170,7 @@
     transaction({ id: 't3', merchantId: 'netflix', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Yesterday, 6:00 AM', amount: -15.49, date: '2026-12-01', time: '6:00 AM', type: 'subscription' }),
     transaction({ id: 't4', merchantId: 'northwind-refund', merchant: 'Northwind Refund', category: 'Income', icon: 'i-banknote', when: 'Nov 28, 11:20 AM', amount: 458.90, date: '2026-11-28', time: '11:20 AM' }),
     // Pending until it posts: not counted in Insights spending until then.
-    transaction({ id: 't5', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM', status: 'pending', type: 'bill payment' }),
+    transaction({ id: 't5', merchantId: 'ikedc', merchant: 'IKEDC', category: 'Utilities', icon: 'i-zap', when: 'Nov 26, 8:05 AM', amount: -62.40, date: '2026-11-26', time: '8:05 AM', status: 'pending', type: 'bill payment' }),
     transaction({ id: 't6', merchantId: 'chicken-republic', merchant: 'Chicken Republic', category: 'Dining', icon: 'i-utensils', when: 'Nov 22, 1:24 PM', amount: -12.75, date: '2026-11-22', time: '1:24 PM' }),
     transaction({ id: 't7', merchantId: 'bolt', merchant: 'Bolt', category: 'Transport', icon: 'i-car', when: 'Nov 20, 8:05 PM', amount: -18.40, date: '2026-11-20', time: '8:05 PM' }),
     transaction({ id: 't8', merchantId: 'spotify', merchant: 'Spotify', category: 'Entertainment', icon: 'i-tv', when: 'Nov 18, 5:30 AM', amount: -9.99, date: '2026-11-18', time: '5:30 AM', type: 'subscription' }),
@@ -119,15 +178,18 @@
     transaction({ id: 't10', merchantId: 'st-marys-clinic', merchant: "St. Mary's Clinic", category: 'Health', icon: 'i-heart-pulse', when: 'Nov 10, 11:00 AM', amount: -45.00, date: '2026-11-10', time: '11:00 AM' }),
     transaction({ id: 't11', merchantId: 'payroll', merchant: 'Monthly Salary', category: 'Income', icon: 'i-banknote', when: 'Nov 5, 9:00 AM', amount: 2850.00, date: '2026-11-05', time: '9:00 AM' }),
     transaction({ id: 't12', merchantId: 'netflix', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Nov 1, 6:00 AM', amount: -15.49, date: '2026-11-01', time: '6:00 AM', type: 'subscription' }),
-    transaction({ id: 't13', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Oct 26, 8:05 AM', amount: -58.90, date: '2026-10-26', time: '8:05 AM', type: 'bill payment' }),
+    transaction({ id: 't13', merchantId: 'ikedc', merchant: 'IKEDC', category: 'Utilities', icon: 'i-zap', when: 'Oct 26, 8:05 AM', amount: -58.90, date: '2026-10-26', time: '8:05 AM', type: 'bill payment' }),
     transaction({ id: 't14', merchantId: 'quickmart', merchant: 'Quickmart Groceries', category: 'Groceries', icon: 'i-shopping-cart', when: 'Oct 24, 11:30 AM', amount: -61.20, date: '2026-10-24', time: '11:30 AM' }),
     transaction({ id: 't15', merchantId: 'spotify', merchant: 'Spotify', category: 'Entertainment', icon: 'i-tv', when: 'Oct 18, 5:30 AM', amount: -9.99, date: '2026-10-18', time: '5:30 AM', type: 'subscription' }),
     transaction({ id: 't16', merchantId: 'mtn-airtime', merchant: 'MTN Airtime', category: 'Airtime', icon: 'i-smartphone', when: 'Oct 14, 12:40 PM', amount: -10.00, date: '2026-10-14', time: '12:40 PM' }),
     transaction({ id: 't17', merchantId: 'netflix', merchant: 'Netflix', category: 'Entertainment', icon: 'i-tv', when: 'Oct 1, 6:00 AM', amount: -15.49, date: '2026-10-01', time: '6:00 AM', type: 'subscription' }),
-    transaction({ id: 't18', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Sep 26, 8:05 AM', amount: -58.90, date: '2026-09-26', time: '8:05 AM', type: 'bill payment' }),
+    transaction({ id: 't18', merchantId: 'ikedc', merchant: 'IKEDC', category: 'Utilities', icon: 'i-zap', when: 'Sep 26, 8:05 AM', amount: -58.90, date: '2026-09-26', time: '8:05 AM', type: 'bill payment' }),
     transaction({ id: 't19', merchantId: 'spotify', merchant: 'Spotify', category: 'Entertainment', icon: 'i-tv', when: 'Sep 18, 5:30 AM', amount: -9.99, date: '2026-09-18', time: '5:30 AM', type: 'subscription' }),
-    transaction({ id: 't20', merchantId: 'metro-power', merchant: 'Metro Power', category: 'Utilities', icon: 'i-zap', when: 'Aug 26, 8:05 AM', amount: -56.20, date: '2026-08-26', time: '8:05 AM', type: 'bill payment' }),
+    transaction({ id: 't20', merchantId: 'ikedc', merchant: 'IKEDC', category: 'Utilities', icon: 'i-zap', when: 'Aug 26, 8:05 AM', amount: -56.20, date: '2026-08-26', time: '8:05 AM', type: 'bill payment' }),
   ];
+
+  // Anything recorded from the demo money flows lands at the top of the ledger.
+  TRANSACTIONS.unshift(...readActivity());
 
   /* ---------- account-name resolution ----------
      Prototype rule: the last digit decides the outcome.
@@ -314,6 +376,18 @@
       const receipt = { ...attempt, status: attempt.outcome, settledAt: Date.now() };
       writeJSON(KEYS.receipt, receipt);
       writeJSON(KEYS.attempt, { ...attempt, status: 'settled' });
+      if (attempt.outcome !== 'failed') {
+        recordActivity({
+          ref: attempt.reference,
+          merchant: attempt.recipient.name,
+          merchantId: String(attempt.recipient.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'transfer',
+          category: 'Transfer',
+          icon: 'i-send',
+          amount: -attempt.total,
+          type: 'transfer',
+          status: attempt.outcome === 'pending' ? 'pending' : 'posted',
+        });
+      }
       resolve(receipt);
     }, wait));
   }
@@ -406,7 +480,7 @@
   window.Tallo = {
     ICON, money, moneySigned, icon, maskAccount, initials,
     USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS, toneFor,
-    merchantLogo, merchantMark,
+    merchantLogo, merchantMark, recordActivity,
     resolveAccount, getDraft, setDraft, clearDraft,
     copyText, toast,
     DEVICE, AUTH, MOCK_ERROR, round2, dateTime, makeReference,

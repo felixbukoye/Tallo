@@ -53,7 +53,7 @@
       mark: RING_TICK,
       badge: ['rcpt-badge--success', 'Successful'],
       title: 'Transfer successful.',
-      copy: `Your transfer of ${T.money(receipt.amount)} to ${receipt.recipient.name} is complete.`,
+      copy: `Your transfer of ${T.money(receipt.amount)} to ${receipt.recipient.name} is complete and recorded in your recent activity.`,
     },
     pending: {
       mark: iconMark('i-clock', 'rcpt-icon--pending'),
