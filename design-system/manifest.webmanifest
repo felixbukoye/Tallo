@@ -1,0 +1,42 @@
+{
+  "name": "Tallo",
+  "short_name": "Tallo",
+  "description": "Tallo — a friendly money companion. Design-system prototype; mock data only.",
+  "id": "/",
+  "start_url": "/screens/welcome/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#D90D72",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask Tali",
+      "short_name": "Tali",
+      "description": "Open the Tali assistant",
+      "url": "/screens/tali-chat/index.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Insights",
+      "short_name": "Insights",
+      "description": "See where your money goes",
+      "url": "/screens/insights/index.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Send money",
+      "short_name": "Send",
+      "description": "Start the Send Money flow",
+      "url": "/screens/send/recipient/index.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

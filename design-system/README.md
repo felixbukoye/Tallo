@@ -187,6 +187,13 @@ Flow: review → **demo authorization** → **local processing** → **demo resu
 - The share sheet can copy explicitly labeled demo details. Messages, email and file actions are not connected.
 - `screens/shared/secure.css`: styles for demo authorization, processing and result screens.
 
+## Installable app (PWA)
+
+- The prototype installs as an app from desktop and mobile browsers. `manifest.webmanifest` names the app, starts at the welcome screen, pins the pink brand theme and offers quick actions (Tali, Insights, Send money) in the launcher.
+- `icons/` holds the app icons generated from the welcome-screen brand mark: 192/512 rounded icons, a 512 maskable variant, an apple-touch icon and favicons.
+- `sw.js` is a network-first service worker, registered on every page through `screens/shared/pwa.js`. It keeps pages fresh while online and falls back to a cached shell (welcome screen + core styles) offline, which also satisfies the browsers' installability requirements.
+- Install from the browser's install prompt or Add to Home Screen. The app opens in standalone display with the Tallo icon.
+
 ## Deploying to Vercel
 
 - The app is static. It needs no build step, and `design-system/` is the site root. The repo-root `vercel.json` sets `outputDirectory` to `design-system`, and `design-system/vercel.json` holds the same redirects for projects whose root directory is set to `design-system`.
