@@ -846,7 +846,9 @@
 .ds-tabbar__item:active, .ds-tabbar__item.is-pressed { transform: scale(var(--motion-press-scale-icon)); }
 .ds-tabbar__item:focus-visible, .ds-tabbar__item.is-focus { outline: none; box-shadow: var(--shadow-focus); }
 .ds-tabbar__item.is-active, .ds-tabbar__item[aria-current="page"] { color: var(--color-pink-700); font-weight: 600; }
-.ds-tabbar__item.is-active .ds-tabbar__icon, .ds-tabbar__item[aria-current="page"] .ds-tabbar__icon { background: var(--color-pink-50); color: var(--color-pink-600); }
+/* No chip behind the active icon: the icon itself takes the pink fill, and
+   never any other colour, while inactive icons stay grey. */
+.ds-tabbar__item.is-active .ds-tabbar__icon, .ds-tabbar__item[aria-current="page"] .ds-tabbar__icon { background: transparent; color: var(--color-pink-600); }
 .ds-tabbar__item .ds-icon { width: var(--icon-size-24); height: var(--icon-size-24); stroke-width: var(--icon-stroke-24); }
 .ds-tabbar__item.is-active .ds-icon { stroke-width: 2; }
 .ds-tabbar__badge { position: absolute; top: 2px; left: calc(50% + 8px); }
