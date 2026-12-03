@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="/screens/shared/app.css">
   <link rel="stylesheet" href="/screens/shared/analytics.css">
   <script src="/screens/shared/nav-dir.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tallo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="/screens/shared/pwa.js" defer></script>
 </head>
 <body data-tone="amber" class="ds-root app-body">
 <div class="app" id="app">
@@ -55,7 +64,6 @@
   </main>
 
   <nav class="tabbar" aria-label="Main">
-    <span class="tabbar__indicator" data-tone="amber" style="--i:1" aria-hidden="true"></span>
     <a class="tabbar__item" data-tone="pink" href="/screens/home/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-house"/></svg><span>Home</span></a>
     <a class="tabbar__item" data-tone="amber" href="/screens/insights/index.html" aria-current="page"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-chart-column"/></svg><span>Insights</span></a>
     <a class="tabbar__item" data-tone="violet" href="/screens/activity/index.html"><svg class="ds-icon ds-icon--24" aria-hidden="true"><use href="/icons/sprite.svg#i-receipt"/></svg><span>Activity</span></a>

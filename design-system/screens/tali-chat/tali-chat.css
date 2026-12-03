@@ -78,9 +78,9 @@
 .tali-nav-actions .ds-btn--icon.ds-btn--ghost:hover:not(:disabled) { --btn-bg: var(--color-pink-50); }
 .tali-btn-clear .ds-icon { color: var(--color-error-600); }
 
-/* Quick questions: a toggle tray inside the composer, never in the reply flow.
-   Pops open on first use and after clearing history; afterwards the sparkle
-   icon in the input row re-opens it. */
+/* Quick questions: a tray inside the composer that pops up whenever Tali is
+   opened and again after clearing history. It closes when a question is sent
+   or via its close button, so it never disturbs the reply flow. */
 .tali-quicktray {
   display: grid;
   gap: var(--space-8);
@@ -111,27 +111,6 @@
   width: 28px;
   height: 28px;
 }
-.tali-quick-toggle {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  transition:
-    background-color var(--motion-duration-fast) var(--motion-easing-standard),
-    color var(--motion-duration-fast) var(--motion-easing-standard),
-    transform var(--motion-duration-fast) var(--motion-easing-standard);
-  -webkit-tap-highlight-color: transparent;
-}
-.tali-quick-toggle:hover { background: var(--color-surface-default); color: var(--color-text-primary); }
-.tali-quick-toggle:active { transform: scale(var(--motion-press-scale-icon)); }
-.tali-quick-toggle:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-.tali-quick-toggle.is-on { background: var(--color-pink-50); color: var(--color-pink-600); }
 .tali-suggestions__list {
   display: flex;
   gap: var(--space-8);
@@ -508,10 +487,13 @@
     background-color var(--motion-duration-fast) var(--motion-easing-standard),
     opacity var(--motion-duration-fast) var(--motion-easing-standard);
 }
+.tali-send:not([disabled]) { opacity: 1; }
 .tali-send:not([disabled]):hover { --btn-bg: var(--gradient-cta); filter: brightness(1.06); }
 .tali-send:not([disabled]):active { transform: scale(var(--motion-press-scale-icon)); }
 .tali-send:not([disabled]):focus-visible { box-shadow: var(--shadow-focus); }
-.tali-send[disabled] { --btn-bg: var(--color-neutral-200); --btn-fg: var(--color-neutral-500); cursor: not-allowed; }
+/* Empty input: the pink circle and white icon stay, just dimmed, so the button
+   reads as inactive until a message is typed and it lights up as sendable. */
+.tali-send[disabled] { opacity: 0.45; cursor: default; }
 
 .tali-safety {
   margin: 0;

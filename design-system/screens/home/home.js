@@ -30,7 +30,6 @@
     notificationDot: $('notification-dot'),
     systemError: $('home-system-error'),
     tabs: [...document.querySelectorAll('.tabbar__item')],
-    indicator: $('tab-ind'),
   };
 
   const NOTIFICATION_KEY = 'tallo.notifications.read.v1';
@@ -332,17 +331,14 @@
     els.txns.innerHTML = T.TRANSACTIONS.slice(0, 5).map(row).join('');
   }
 
-  /* ---------- bottom navigation: smooth indicator, then navigate ---------- */
+  /* ---------- bottom navigation: fill the tapped tab, then navigate ---------- */
 
-  const active = Math.max(0, els.tabs.findIndex((tab) => tab.getAttribute('aria-current') === 'page'));
-  els.indicator.style.setProperty('--i', String(active));
-  els.tabs.forEach((tab, index) => {
+  els.tabs.forEach((tab) => {
     tab.addEventListener('click', (event) => {
       event.preventDefault();
       if (tab.getAttribute('aria-current') === 'page') return;
       els.tabs.forEach((item) => item.removeAttribute('aria-current'));
       tab.setAttribute('aria-current', 'page');
-      els.indicator.style.setProperty('--i', String(index));
       setTimeout(() => { window.location.href = tab.href; }, 300);
     });
   });
