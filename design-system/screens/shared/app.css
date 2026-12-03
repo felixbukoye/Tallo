@@ -385,6 +385,25 @@
   background: var(--tone-soft, var(--color-neutral-100));
   color: var(--tone, var(--color-neutral-700));
 }
+/* Brand logos (icons/logos/): a plain white rounded tile with the mark
+   contained, wherever a real company logo replaces the category icon. */
+.txn__icon.txn__icon--logo,
+.transaction-row__icon.transaction-row__icon--logo,
+.category-icon.category-icon--logo,
+.receipt-hero__icon.receipt-hero__icon--logo {
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+.txn__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  box-sizing: border-box;
+}
 .txn__body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .txn__merchant { font-size: var(--type-body-sm-size); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .txn__meta { font-size: var(--type-caption-size); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

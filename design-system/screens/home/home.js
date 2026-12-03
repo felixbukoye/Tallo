@@ -314,7 +314,7 @@
 
   const row = (t) => `
     <a class="txn" href="/screens/activity/transaction/index.html?id=${encodeURIComponent(t.id)}&amp;from=%2Fscreens%2Fhome%2Findex.html">
-      <span class="txn__icon" data-tone="${t.tone}">${T.icon(t.icon, 20)}</span>
+      ${T.merchantMark(t, 'txn__icon', 20)}
       <span class="txn__body">
         <span class="txn__merchant">${t.merchant}</span>
         <span class="txn__meta">${t.category} · ${t.when}${t.status !== 'posted' ? ' · Pending' : ''}</span>

@@ -68,6 +68,25 @@
   };
   const toneFor = (category) => TONE_BY_CATEGORY[category] || 'neutral';
 
+  // Brand logos where a real company mark exists; everything else keeps its
+  // category icon. Files live in icons/logos/.
+  const MERCHANT_LOGOS = {
+    netflix: '/icons/logos/netflix.png',
+    spotify: '/icons/logos/spotify.png',
+    'mtn-airtime': '/icons/logos/mtn.png',
+    bolt: '/icons/logos/bolt.png',
+    jumia: '/icons/logos/jumia.png',
+    'chicken-republic': '/icons/logos/chicken-republic.png',
+  };
+  const merchantLogo = (merchantId) => MERCHANT_LOGOS[merchantId] || null;
+
+  /* Row tile: the brand logo where one exists (plain white tile), otherwise     the category icon on its accent tile. */
+  const merchantMark = (item, tileClass = 'txn__icon', size = 20, withTone = true) => {
+    const logo = merchantLogo(item.merchantId);
+    if (logo) return `<span class="${tileClass} ${tileClass}--logo"><img class="txn__logo" src="${logo}" alt=""></span>`;
+    return `<span class="${tileClass}"${withTone ? ` data-tone="${item.tone}"` : ''}>${icon(item.icon, size)}</span>`;
+  };
+
   const transaction = (data) => {
     const isIncoming = data.amount > 0;
     const reference = data.reference || `TLO-${data.id.toUpperCase()}`;
@@ -387,6 +406,7 @@
   window.Tallo = {
     ICON, money, moneySigned, icon, maskAccount, initials,
     USER, ACCOUNT, FEE, BANKS, RECIPIENTS, NAMES, TRANSACTIONS, toneFor,
+    merchantLogo, merchantMark,
     resolveAccount, getDraft, setDraft, clearDraft,
     copyText, toast,
     DEVICE, AUTH, MOCK_ERROR, round2, dateTime, makeReference,

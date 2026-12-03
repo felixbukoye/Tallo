@@ -30,6 +30,7 @@ Set `PORT` to change the port (`PORT=3000 npm start`).
 | `screens/motion/` | Motion documentation page with live examples of every pattern. |
 | `styles/docs.css` | Documentation chrome only. |
 | `icons/sprite.svg` | Lucide icon sprite (ISC). Generated. |
+| `icons/logos/` | Brand logos for recognised companies (Netflix, Spotify, MTN, Bolt, Jumia, Chicken Republic). Used in place of category icons where a real company mark exists; fictional demo companies keep their category icons. |
 | `fonts/` | Self-hosted Inter variable font (OFL). |
 | `js/docs.js` | Renders token specimens and the live contrast audit; wires interactive demos. |
 | `index.html` | The design system documentation (sections 01–19). |
@@ -174,7 +175,7 @@ The brand palette is kept as specified. Where a brand value fails WCAG for the r
 - `screens/insights/trends/`: period selector comparing recorded incoming, outgoing, net cash-flow and category totals across the ledger's months; months without recorded activity show a clear insufficient-history state instead of implying zero. A contextual Tali entry remains available. Preview the empty state with `?state=empty`.
 - `screens/activity/`: searchable, date-grouped transaction history with date, category and money-in/out filters. Loading skeleton preview: `?state=loading`.
 - `screens/activity/transaction/`: receipt-style transaction detail, copy reference, share sheet and contextual Ask Tali. Account/card labels are shown generically; no full account number is exposed.
-- Spending, category and merchant figures describe only recorded mock activity, not a complete monthly total. Incoming amounts are labelled and green; outgoing amounts stay neutral/dark. Posted purchases and bills count as spending; transfers are excluded. The Metro Power bill is pending, so it is labelled pending everywhere (Home, Activity, transaction details, notifications) and is not counted in spending until it posts.
+- Spending, category and merchant figures describe only recorded mock activity, not a complete monthly total. Incoming amounts are labelled and green; outgoing amounts stay neutral/dark. Posted purchases and bills count as spending; transfers are excluded. The Metro Power bill is pending, so it is labelled pending everywhere (Home, Activity, transaction details, notifications) and is not counted in spending until it posts. Transaction rows use the real brand logo for recognised companies (via `T.merchantMark` in `shared/tallo.js`), on a plain white tile; fictional demo companies keep their category icons.
 
 ## Screens: transfer authorization, processing and receipt
 

@@ -129,7 +129,7 @@
     const href = `/screens/activity/transaction/index.html?id=${encodeURIComponent(transaction.id)}&from=${encodeURIComponent(from)}`;
     return `
       <a class="transaction-row" href="${href}" aria-label="${esc(transaction.merchant)}, ${isIncoming ? 'money in' : 'money out'}, ${T.moneySigned(transaction.amount)}, ${esc(transaction.category)}, ${A.formatDate(transaction.date, { year: true })}${transaction.status !== 'posted' ? `, ${transaction.status}` : ''}">
-        <span class="transaction-row__icon" data-tone="${transaction.tone}">${T.icon(transaction.icon, 20)}</span>
+        ${T.merchantMark(transaction, 'transaction-row__icon', 20)}
         <span class="transaction-row__body"><span class="transaction-row__name">${esc(transaction.merchant)}</span><span class="transaction-row__meta">${esc(transaction.category)} · ${esc(transaction.time)}</span></span>
         <span class="transaction-row__right"><span class="transaction-row__amount${isIncoming ? ' is-in' : ''}">${T.moneySigned(transaction.amount)}</span><span class="transaction-row__direction">${isIncoming ? 'Money in' : 'Money out'}</span>${status}</span>
       </a>`;

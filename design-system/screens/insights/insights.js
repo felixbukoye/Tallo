@@ -20,8 +20,6 @@
     monthOptions: $('month-options'),
     monthClose: $('month-close'),
     spendTotal: $('spend-total'),
-    spendChange: $('spend-change'),
-    spendFoot: $('spend-foot'),
     weeklyCaption: $('weekly-caption'),
     weeklyChart: $('weekly-chart'),
     categoryCount: $('category-count'),
@@ -58,15 +56,6 @@
         closeMonthSheet();
       });
     });
-  }
-
-  function renderChange() {
-    els.spendChange.textContent = 'Not enough history to compare';
-    els.spendChange.className = 'change-pill change-pill--neutral';
-    const purchases = A.monthTransactions(selectedMonth).filter(A.isSpending).length;
-    els.spendFoot.textContent = purchases
-      ? `${purchases} recorded ${purchases === 1 ? 'purchase' : 'purchases'} · ${A.historyDisclosure(selectedMonth)}`
-      : A.historyDisclosure(selectedMonth);
   }
 
   function renderWeeklyChart() {
@@ -134,7 +123,6 @@
   function render() {
     els.monthLabel.textContent = A.monthLabel(selectedMonth);
     els.spendTotal.textContent = T.money(A.spendTotal(selectedMonth));
-    renderChange();
     renderWeeklyChart();
     renderCategories();
     renderTopMerchants();
