@@ -49,10 +49,10 @@
   background: linear-gradient(135deg, var(--color-pink-50), var(--color-surface-default) 76%);
 }
 .spend-summary::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--color-pink-600); }
-.spend-summary__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+/* Recorded spending sits inline: label left, amount right, one clean row. */
+.spend-summary { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
 .spend-summary__label { margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-sm-size); font-weight: 600; }
-.spend-summary__amount { margin: var(--space-8) 0 var(--space-4); color: var(--color-text-primary); font-size: var(--type-amount-hero-size); line-height: var(--type-amount-hero-line); font-weight: var(--type-amount-hero-weight); letter-spacing: var(--type-amount-hero-tracking); font-variant-numeric: tabular-nums; }
-.spend-summary__foot { margin: 0; color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); }
+.spend-summary__amount { margin: 0; color: var(--color-text-primary); font-size: var(--type-amount-hero-size); line-height: var(--type-amount-hero-line); font-weight: var(--type-amount-hero-weight); letter-spacing: var(--type-amount-hero-tracking); font-variant-numeric: tabular-nums; }
 .change-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: var(--space-4) var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-neutral-50); color: var(--color-text-secondary); font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: 600; text-align: center; }
 .change-pill--neutral { border-color: var(--color-border-default); background: var(--color-neutral-50); color: var(--color-text-secondary); }
 .change-pill--good { border-color: var(--color-success-100); background: var(--color-success-50); color: var(--color-success-600); }

@@ -69,7 +69,9 @@
     document.title = 'Transaction details · Tallo';
     $('transaction-detail').hidden = false;
     $('transaction-not-found').hidden = true;
-    $('detail-icon').innerHTML = T.icon(transaction.icon, 24);
+    const detailLogo = T.merchantLogo(transaction.merchantId);
+    $('detail-icon').innerHTML = detailLogo ? `<img class="txn__logo" src="${detailLogo}" alt="">` : T.icon(transaction.icon, 24);
+    $('detail-icon').classList.toggle('receipt-hero__icon--logo', Boolean(detailLogo));
     $('detail-amount').textContent = amount;
     $('detail-amount').classList.toggle('is-in', transaction.amount > 0);
     $('transaction-merchant').textContent = transaction.merchant;

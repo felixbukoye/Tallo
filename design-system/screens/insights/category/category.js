@@ -76,7 +76,7 @@
     const largest = [...transactions].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount)).slice(0, 3);
     els.largest.innerHTML = largest.length ? largest.map((transaction) => `
       <a class="transaction-row" href="${detailUrl(transaction)}" aria-label="${esc(transaction.merchant)}, ${money(transaction.amount)}, ${A.formatDate(transaction.date, { year: true })}">
-        <span class="transaction-row__icon">${T.icon(transaction.icon, 20)}</span>
+        ${T.merchantMark(transaction, 'transaction-row__icon', 20, false)}
         <span class="transaction-row__body"><span class="transaction-row__name">${esc(transaction.merchant)}</span><span class="transaction-row__meta">${A.formatDate(transaction.date)} · ${esc(transaction.time)}</span></span>
         <span class="transaction-row__right"><span class="transaction-row__amount">${T.moneySigned(transaction.amount)}</span></span>
       </a>`).join('') : '<div class="analytics-empty analytics-empty--compact"><p>No transactions in this category for the selected month.</p></div>';

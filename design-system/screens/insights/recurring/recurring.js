@@ -43,7 +43,7 @@
       const category = A.getCategory(item.category);
       return `
         <a class="recurring-row" href="/screens/activity/index.html?merchant=${encodeURIComponent(item.id)}&amp;recurring=1" aria-label="${item.name}, typically ${T.money(item.typicalAmount)} monthly, last charged ${lastDate}${nextDate ? `, ${nextDate.replace(' · ', '')}` : ''}">
-          <span class="category-icon" data-tone="${category.tone}">${T.icon(item.icon, 20)}</span>
+          ${T.merchantMark({ merchantId: item.id, tone: category.tone, icon: item.icon }, 'category-icon', 20)}
           <span class="recurring-row__main"><span class="recurring-row__name">${item.name}</span><span class="recurring-row__meta">${item.frequency} · ${category.name}</span><span class="recurring-row__dates">Last transaction ${lastDate}${nextDate}</span></span>
           <span class="recurring-row__amount">${T.money(item.typicalAmount)}<br><span class="recurring-row__meta">typical</span></span>
         </a>`;
